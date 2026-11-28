@@ -394,9 +394,7 @@
   .hero {
     padding: 26px 0 38px;
     border-bottom: 1px solid var(--sn-grid);
-    background:
-      linear-gradient(rgba(218, 217, 211, 0.5) 1px, transparent 1px) 0 0 / 100% 32px,
-      var(--sn-paper);
+    background: var(--sn-paper);
   }
 
   .hero-grid {
@@ -410,13 +408,13 @@
   .hero-copy h1 {
     max-width: 820px;
     margin: 12px 0 14px;
-    font-size: clamp(38px, 5.4vw, 72px);
-    line-height: 0.96;
+    font-size: clamp(34px, 4.5vw, 57px);
+    line-height: 1.08;
   }
 
   .intro {
-    max-width: 680px;
-    font-size: 14px;
+    max-width: 62ch;
+    font-size: 17px;
     line-height: 1.6;
     color: var(--sn-muted);
   }
@@ -429,7 +427,7 @@
     padding-top: 14px;
     border-top: 1px solid var(--sn-grid);
     font-family: var(--sn-mono);
-    font-size: 10px;
+    font-size: var(--sn-small);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--sn-muted);
@@ -457,7 +455,7 @@
     justify-content: space-between;
     padding: 10px 13px;
     border-bottom: 1px solid var(--sn-grid);
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -501,7 +499,7 @@
 
   .block-head .sn-mono {
     color: var(--sn-ink);
-    font-size: 10px;
+    font-size: var(--sn-small);
   }
 
   .block h2 {
@@ -511,8 +509,9 @@
 
   .p {
     margin-bottom: 12px;
-    font-size: 14.5px;
-    line-height: 1.72;
+    max-width: 68ch;
+    font-size: 17px;
+    line-height: 1.65;
     color: var(--sn-ink-2);
   }
 
@@ -525,7 +524,8 @@
     max-width: 100%;
     margin: 20px 0;
     padding: 16px 18px;
-    border: 1px solid var(--sn-ink);
+    border: 1px solid var(--sn-grid-strong);
+    border-radius: var(--sn-radius);
     background: var(--sn-white);
     overflow-x: auto;
   }
@@ -593,11 +593,11 @@
     flex: none;
     padding-top: 2px;
     color: var(--sn-ink);
-    font-size: 10px;
+    font-size: var(--sn-small);
   }
 
   .note p {
-    font-size: 12.5px;
+    font-size: var(--sn-text);
     line-height: 1.55;
     color: var(--sn-muted);
   }
@@ -619,12 +619,12 @@
   .step .sn-mono {
     flex: none;
     color: var(--sn-dim);
-    font-size: 10px;
+    font-size: var(--sn-small);
     padding-top: 2px;
   }
 
   .step p {
-    font-size: 13px;
+    font-size: var(--sn-text);
     line-height: 1.5;
   }
 
@@ -633,7 +633,7 @@
     padding: 12px 14px;
     background: var(--sn-ink);
     color: var(--sn-paper);
-    font-size: 12.5px;
+    font-size: var(--sn-text);
   }
 
   .check-task {
@@ -654,7 +654,7 @@
 
   .article-footer p {
     margin-top: 6px;
-    font-size: 12px;
+    font-size: var(--sn-text);
     color: var(--sn-muted);
   }
 
@@ -685,12 +685,12 @@
   .toc h3,
   .related h3 {
     font-family: var(--sn-body);
-    font-size: 13px;
+    font-size: var(--sn-text);
     font-weight: 600;
   }
 
   .toc .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -719,7 +719,7 @@
     border: 0;
     background: none;
     text-align: left;
-    font-size: 10.5px;
+    font-size: var(--sn-small);
     line-height: 1.35;
     color: var(--sn-muted);
     cursor: pointer;
@@ -731,7 +731,7 @@
 
   .toc button .sn-mono {
     flex: none;
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
     padding-top: 1px;
   }
@@ -755,19 +755,19 @@
   }
 
   .coach strong {
-    font-size: 12px;
+    font-size: var(--sn-text);
   }
 
   .coach p {
     margin: 4px 0 6px;
-    font-size: 10px;
+    font-size: var(--sn-small);
     line-height: 1.45;
     color: var(--sn-muted);
   }
 
   .coach a {
     font-family: var(--sn-mono);
-    font-size: 10px;
+    font-size: var(--sn-small);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--sn-orange-ink);
@@ -799,7 +799,7 @@
   }
 
   .side-cta .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-orange-ink);
   }
 
@@ -868,7 +868,7 @@
 
     .formula .mono {
       white-space: normal;
-      font-size: 13px;
+      font-size: var(--sn-text);
     }
 
     .copy {

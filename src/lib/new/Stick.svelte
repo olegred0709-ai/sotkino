@@ -14,6 +14,8 @@
     scale = 1,
     flip = false,
     rotate = 0,
+    armPaths,
+    legPaths,
   }: {
     pose?: Pose;
     x?: number;
@@ -21,6 +23,8 @@
     scale?: number;
     flip?: boolean;
     rotate?: number;
+    armPaths?: [string, string];
+    legPaths?: [string, string];
   } = $props();
 
   const POSES: Record<Pose, { arms: [string, string]; legs: [string, string] }> = {
@@ -34,7 +38,7 @@
     },
     sled: {
       arms: ['M-4 -42 L-20 -46 L-34 -36', 'M4 -42 L20 -46 L34 -36'],
-      legs: ['M-3 0 L14 8 L26 16', 'M3 0 L16 14 L30 22'],
+      legs: ['M-3 0 L16 -12 L27 5', 'M3 0 L24 -9 L34 7'],
     },
     hang: {
       arms: ['M-4 -42 L-18 -64 L-20 -86', 'M4 -42 L18 -64 L20 -86'],
@@ -63,11 +67,11 @@
 </script>
 
 <g class="stick {pose}" transform="translate({x} {y}) scale({mirror} {scale}) rotate({rotate})">
-  {#each parts.legs as d, i (i)}
+  {#each legPaths ?? parts.legs as d, i (i)}
     <path class="limb leg" d={d} />
   {/each}
   <path class="limb torso" d="M0 -45V0" />
-  {#each parts.arms as d, i (i)}
+  {#each armPaths ?? parts.arms as d, i (i)}
     <path class="limb arm" d={d} />
   {/each}
   <circle class="head" cx="0" cy="-58" r="13" />

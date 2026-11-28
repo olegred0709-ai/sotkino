@@ -1,10 +1,10 @@
 <script lang="ts">
   import { subjectById, type Subject } from '../lib/data';
   import { href } from '../lib/router.svelte';
-  import Reveal from '../lib/new/Reveal.svelte';
   import Button from '../lib/new/Button.svelte';
   import Ring from '../lib/new/Ring.svelte';
   import Crumbs from '../lib/new/Crumbs.svelte';
+  import SceneMotionToggle from '../lib/new/SceneMotionToggle.svelte';
   import SubjectScene from '../lib/new/SubjectScene.svelte';
 
   let { id }: { id: 'math' | 'physics' | 'cs' } = $props();
@@ -69,12 +69,8 @@
         </div>
 
         <div class="art">
-          <div class="art-head">
-            <span class="sn-mono">science / {id}</span>
-            <span class="sn-mono">01 — 04</span>
-          </div>
           <div class="graphic-wrap">
-            <SubjectScene id={id} active label={`Иллюстрация: ${subject.name}`} />
+            <SubjectScene {id} label={`Иллюстрация: ${subject.name}`} />
           </div>
           <div class="art-foot">
             <Ring value={avgProgress} size={58} />
@@ -82,7 +78,7 @@
               <strong>Программа освоена на {avgProgress}%</strong>
               <p>{done} из {subject.topicsList.length} тем закрыто полностью</p>
             </div>
-            <span class="sn-mono">{subject.exam.split(' · ')[0]}</span>
+            <SceneMotionToggle />
           </div>
         </div>
       </div>
@@ -108,7 +104,7 @@
 
       <div class="filters" role="group" aria-label="Фильтр по модулям">
         {#each modules as module (module)}
-          <button class="chip" class:active={filter === module} onclick={() => (filter = module)}>
+          <button class="chip" class:active={filter === module} aria-pressed={filter === module} onclick={() => (filter = module)}>
             {module}
             {#if module !== 'Все'}<span>{subject.topicsList.filter((t) => t.module === module).length}</span>{/if}
           </button>
@@ -118,27 +114,25 @@
 
       <div class="layout">
         <div class="topic-list">
-          {#each topics as topic, i (topic.title)}
-            <Reveal delay={Math.min(i * 35, 280)}>
-              <a class="topic" href={href('/trainer')}>
-                <Ring value={topic.progress} size={48} color={topic.progress === 100 ? 'var(--sn-ink)' : 'var(--sn-orange)'} />
-                <div class="topic-main">
-                  <div class="topic-top">
-                    <span class="sn-mono">{topic.module}</span>
-                    <span class="level" class:hard={topic.level === 'Профи'}>{topic.level}</span>
-                  </div>
-                  <h3>{topic.title}</h3>
-                  <div class="topic-meta">
-                    <span>{topic.tasks} задач</span>
-                    <span>{topic.theory} мин теории</span>
-                    <span class="status">
-                      {topic.progress === 100 ? 'закрыто' : topic.progress > 0 ? 'в процессе' : 'не начато'}
-                    </span>
-                  </div>
+          {#each topics as topic (topic.title)}
+            <a class="topic" href={href('/trainer')}>
+              <Ring value={topic.progress} size={48} color={topic.progress === 100 ? 'var(--sn-ink)' : 'var(--sn-orange)'} />
+              <div class="topic-main">
+                <div class="topic-top">
+                  <span class="sn-mono">{topic.module}</span>
+                  <span class="level" class:hard={topic.level === 'Профи'}>{topic.level}</span>
                 </div>
-                <span class="topic-arrow" aria-hidden="true">→</span>
-              </a>
-            </Reveal>
+                <h3>{topic.title}</h3>
+                <div class="topic-meta">
+                  <span>{topic.tasks} задач</span>
+                  <span>{topic.theory} мин теории</span>
+                  <span class="status">
+                    {topic.progress === 100 ? 'закрыто' : topic.progress > 0 ? 'в процессе' : 'не начато'}
+                  </span>
+                </div>
+              </div>
+              <span class="topic-arrow" aria-hidden="true">→</span>
+            </a>
           {/each}
         </div>
 
@@ -229,16 +223,6 @@
     overflow: hidden;
   }
 
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: linear-gradient(90deg, rgba(218, 217, 211, 0.35) 1px, transparent 1px);
-    background-size: 32px 32px;
-    pointer-events: none;
-    mask-image: linear-gradient(180deg, #000, transparent 78%);
-  }
-
   .hero :global(.sn-container) {
     position: relative;
     z-index: 1;
@@ -254,8 +238,8 @@
 
   .copy h1 {
     margin: 14px 0 10px;
-    font-size: clamp(56px, 8vw, 112px);
-    line-height: 0.88;
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 1.08;
     letter-spacing: -0.065em;
   }
 
@@ -311,7 +295,7 @@
 
   .stats span {
     font-family: var(--sn-mono);
-    font-size: 10px;
+    font-size: var(--sn-small);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--sn-dim);
@@ -321,22 +305,20 @@
     justify-self: end;
     width: min(100%, 560px);
     border: 1px solid var(--sn-grid);
+    border-radius: var(--sn-radius);
+    overflow: clip;
     background: var(--sn-white);
   }
 
-  .art-head,
   .art-foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 12px 16px;
-    font-size: 10px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 10px 14px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
-  }
-
-  .art-head {
-    border-bottom: 1px solid var(--sn-grid);
   }
 
   .graphic-wrap {
@@ -357,13 +339,12 @@
 
   .art-foot p {
     margin-top: 2px;
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
-  .art-foot > .sn-mono {
+  .art-foot :global(.motion-toggle) {
     margin-left: auto;
-    color: var(--sn-dim);
   }
 
   .strip {
@@ -388,12 +369,12 @@
   }
 
   .strip strong {
-    font-size: 12.5px;
+    font-size: var(--sn-text);
     font-weight: 600;
   }
 
   .strip .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -417,7 +398,7 @@
   .section-head > p {
     max-width: 390px;
     justify-self: end;
-    font-size: 13.5px;
+    font-size: var(--sn-text);
     line-height: 1.55;
     color: var(--sn-muted);
   }
@@ -446,7 +427,7 @@
 
   .chip span {
     font-family: var(--sn-mono);
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -467,7 +448,7 @@
 
   .shown {
     margin-left: auto;
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -490,7 +471,8 @@
     gap: 14px;
     padding: 14px 16px;
     border: 1px solid var(--sn-grid);
-    background: transparent;
+    border-radius: var(--sn-radius);
+    background: var(--sn-white);
     color: var(--sn-ink);
     transition:
       background 0.2s,
@@ -499,9 +481,8 @@
   }
 
   .topic:hover {
-    border-color: var(--sn-ink);
+    border-color: var(--sn-orange-ink);
     background: var(--sn-white);
-    transform: translateX(3px);
   }
 
   .topic-main {
@@ -517,13 +498,13 @@
   }
 
   .topic-top .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-orange-ink);
   }
 
   .level {
     font-family: var(--sn-mono);
-    font-size: 10px;
+    font-size: var(--sn-small);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--sn-dim);
@@ -593,7 +574,7 @@
   }
 
   .side-card .between .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-orange-ink);
   }
 
@@ -620,7 +601,7 @@
     flex: none;
     margin-top: 1px;
     border: 1px solid var(--sn-grid-strong);
-    font-size: 10px;
+    font-size: var(--sn-small);
   }
 
   .plan-row.done .check {
@@ -641,7 +622,7 @@
   }
 
   .plan-row span {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -662,7 +643,7 @@
     gap: 12px;
     margin: 12px 0;
     font-family: var(--sn-mono);
-    font-size: 10px;
+    font-size: var(--sn-small);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--sn-dim);
@@ -700,7 +681,7 @@
 
   .formula-copy p {
     margin-bottom: 18px;
-    font-size: 12.5px;
+    font-size: var(--sn-text);
     line-height: 1.55;
     color: var(--sn-muted);
   }
@@ -731,12 +712,12 @@
 
   .formula-row .mono {
     font-family: var(--sn-mono);
-    font-size: 13px;
+    font-size: var(--sn-text);
     color: var(--sn-ink);
   }
 
   .formula-row .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -762,7 +743,7 @@
   }
 
   .cta p {
-    font-size: 13px;
+    font-size: var(--sn-text);
     color: var(--sn-muted);
   }
 
@@ -802,7 +783,7 @@
 
   @media (max-width: 760px) {
     .copy h1 {
-      font-size: clamp(52px, 14vw, 82px);
+      font-size: clamp(36px, 10.5vw, 60px);
     }
 
     .stats > div {

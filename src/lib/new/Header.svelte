@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { href } from '../router.svelte';
+  import { href, showHomeSection } from '../router.svelte';
+  import { HOME_SUBJECTS } from './subjects';
   import Logo from './Logo.svelte';
 
   let { onvariant }: { onvariant: () => void } = $props();
@@ -18,7 +19,7 @@
 
   const scrollTo = (id: string): void => {
     closeAll();
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    void showHomeSection(id);
   };
 
   const variant = (): void => {
@@ -59,26 +60,13 @@
       <details class="sn-drop">
         <summary>Предметы <span class="chev">⌄</span></summary>
         <div class="menu subjects">
-          <a href={href('/math')} onclick={closeAll}>
-            <span class="mi-index">01</span>
-            <span class="mi-main"><strong>Математика</strong><small>24 темы · 640 заданий</small></span>
-          </a>
-          <a href={href('/physics')} onclick={closeAll}>
-            <span class="mi-index">02</span>
-            <span class="mi-main"><strong>Физика</strong><small>21 тема · 480 заданий</small></span>
-          </a>
-          <span class="mi soon">
-            <span class="mi-index">03</span>
-            <span class="mi-main"><strong>Химия</strong><small>скоро</small></span>
-          </span>
-          <span class="mi soon">
-            <span class="mi-index">04</span>
-            <span class="mi-main"><strong>Биология</strong><small>скоро</small></span>
-          </span>
-          <a class="mi old" href={href('/cs')} onclick={closeAll}>
-            <span class="mi-index">05</span>
-            <span class="mi-main"><strong>Информатика</strong><small>текущий раздел</small></span>
-          </a>
+          {#each HOME_SUBJECTS as subject (subject.id)}
+            {#if subject.href}
+              <a href={subject.href} onclick={closeAll}>{subject.title}</a>
+            {:else}
+              <span class="soon">{subject.title}<small>Скоро</small></span>
+            {/if}
+          {/each}
         </div>
       </details>
 
@@ -89,8 +77,6 @@
         <summary>Ещё <span class="chev">⌄</span></summary>
         <div class="menu small">
           <a href={href('/theory/math')} onclick={closeAll}>Теория</a>
-          <a href={href('/dashboard')} onclick={closeAll}>Мой прогресс</a>
-          <a href={href('/trainer')} onclick={closeAll}>Тренажёр</a>
           <button onclick={() => scrollTo('method')}>О платформе</button>
           <button onclick={() => scrollTo('support')}>Поддержка</button>
         </div>
@@ -98,7 +84,7 @@
     </nav>
 
     <div class="right">
-      <a class="login" href={href('/dashboard')} onclick={closeAll}>
+      <a class="login" aria-label="Личный кабинет" href={href('/dashboard')} onclick={closeAll}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.5" />
           <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
@@ -118,17 +104,13 @@
 {#if mobile}
   <div class="mobile">
     <nav class="mobile-nav" aria-label="Мобильная навигация">
-      <button class="mob-link" onclick={() => scrollTo('subjects')}><span>Предметы</span><em>04</em></button>
+      <button class="mob-link" onclick={() => scrollTo('subjects')}><span>Предметы</span></button>
       <a class="mob-link" href={href('/trainer')} onclick={closeAll}><span>Задания</span></a>
       <button class="mob-link" onclick={variant}><span>Номер варианта</span></button>
       <a class="mob-link" href={href('/theory/math')} onclick={closeAll}><span>Теория</span></a>
       <a class="mob-link" href={href('/dashboard')} onclick={closeAll}><span>Личный кабинет</span></a>
       <button class="mob-link" onclick={() => scrollTo('method')}><span>О платформе</span></button>
     </nav>
-    <div class="mobile-foot">
-      <span class="sn-mono">2027 · подготовка к ЕГЭ</span>
-      <span class="sn-mono">соткино</span>
-    </div>
   </div>
 {/if}
 
@@ -138,9 +120,8 @@
     top: 0;
     z-index: 60;
     height: var(--sn-header);
-    background: rgba(247, 246, 242, 0.9);
+    background: var(--sn-paper);
     border-bottom: 1px solid var(--sn-grid);
-    backdrop-filter: blur(16px);
   }
 
   .bar {
@@ -224,11 +205,11 @@
   }
 
   .menu.subjects {
-    min-width: 340px;
+    min-width: 230px;
   }
 
   .menu a,
-  .menu .mi,
+  .menu .soon,
   .menu > button {
     display: flex;
     align-items: center;
@@ -254,40 +235,14 @@
     font-weight: 500;
   }
 
-  .mi-index {
-    width: 22px;
-    flex: none;
-    font-family: var(--sn-mono);
-    font-size: 10px;
+  .menu .soon {
+    justify-content: space-between;
     color: var(--sn-dim);
-  }
-
-  .mi-main strong {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-
-  .mi-main small {
-    display: block;
-    margin-top: 2px;
-    font-family: var(--sn-mono);
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--sn-dim);
-  }
-
-  .mi.soon {
-    opacity: 0.42;
     cursor: default;
   }
 
-  .mi.old {
-    border-top: 1px solid var(--sn-grid);
-    margin-top: 4px;
-    padding-top: 12px;
+  .soon small {
+    font-size: var(--sn-small);
   }
 
   .right {
@@ -322,13 +277,12 @@
     display: none;
     align-items: center;
     gap: 10px;
-    padding: 0;
+    padding: 10px 0 10px 8px;
     border: 0;
     background: none;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.02em;
-    text-transform: uppercase;
   }
 
   .burger-icon {
@@ -396,27 +350,10 @@
     background: none;
     text-align: left;
     font-family: var(--sn-display);
-    font-size: clamp(24px, 8vw, 34px);
-    font-weight: 800;
-    letter-spacing: -0.045em;
+    font-size: clamp(20px, 5vw, 26px);
+    font-weight: 650;
+    letter-spacing: -0.025em;
     line-height: 1;
-  }
-
-  .mob-link em {
-    font-family: var(--sn-mono);
-    font-size: 10px;
-    font-style: normal;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    color: var(--sn-orange-ink);
-  }
-
-  .mobile-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 26px;
-    color: var(--sn-dim);
   }
 
   @keyframes menu-in {
@@ -433,7 +370,7 @@
     }
   }
 
-  @media (max-width: 1040px) {
+  @media (max-width: 860px) {
     .desktop {
       display: none;
     }

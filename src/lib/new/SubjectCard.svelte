@@ -4,267 +4,144 @@
 
   let { subject }: { subject: HomeSubject } = $props();
 
-  const Tag = $derived(subject.href ? 'a' : 'article');
+  const tag = $derived(subject.href ? 'a' : 'article');
 </script>
 
-<svelte:element
-  this={Tag}
-  class="sn-subject"
-  class:soon={subject.soon}
-  href={subject.href}
-  aria-label={subject.soon ? `${subject.title} — раздел готовится` : undefined}
->
-  <div class="top">
-    <span class="index">{subject.index}</span>
-    {#if subject.soon}
-      <span class="status">скоро</span>
-    {:else}
-      <span class="status open">доступно</span>
-    {/if}
-  </div>
-
+<svelte:element this={tag} class="subject" class:soon={subject.soon} href={subject.href}>
   <div class="art" aria-hidden="true">
     <SubjectScene id={subject.id} />
   </div>
-
   <div class="body">
-    <div class="head">
+    <div class="heading">
       <h3>{subject.title}</h3>
-      <span class="arrow" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      {#if subject.href}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-      </span>
-    </div>
-    <p>{subject.description}</p>
-    <div class="foot">
-      <span class="meta">{subject.meta}</span>
-      {#if subject.soon}
-        <span class="hint">следующий этап</span>
-      {:else}
-        <span class="hint">24 темы внутри</span>
       {/if}
     </div>
+    {#if subject.soon}<p class="status">Скоро</p>{/if}
+    <p>{subject.description}</p>
   </div>
 </svelte:element>
 
 <style>
-  .sn-subject {
-    position: relative;
+  .subject {
+    grid-column: span 2;
     display: flex;
+    min-width: 0;
     flex-direction: column;
-    min-height: 500px;
     border: 1px solid var(--sn-grid);
-    background: rgba(252, 251, 248, 0.5);
-    color: var(--sn-ink);
-    overflow: hidden;
-    transition:
-      background 0.45s var(--sn-ease),
-      border-color 0.45s var(--sn-ease),
-      transform 0.45s var(--sn-ease);
-  }
-
-  .sn-subject[href] {
-    cursor: pointer;
-  }
-
-  .sn-subject:hover,
-  .sn-subject:focus-visible {
+    border-radius: var(--sn-radius);
     background: var(--sn-white);
-    border-color: var(--sn-ink);
-    transform: translateY(-3px);
+    overflow: clip;
   }
 
-  .sn-subject::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 3px;
-    background: var(--sn-orange);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.55s var(--sn-ease);
+  .subject[href] {
+    transition: border-color 0.2s, background-color 0.2s;
   }
 
-  .sn-subject:hover::after,
-  .sn-subject:focus-visible::after {
-    transform: scaleX(1);
+  .subject[href]:hover {
+    border-color: var(--sn-orange-ink);
   }
 
-  .top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 22px 26px 0;
+  .subject[href]:hover .art {
+    background: color-mix(in srgb, var(--sn-paper-2) 70%, var(--sn-orange-soft));
   }
 
-  .index {
-    font-family: var(--sn-mono);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    color: var(--sn-dim);
-  }
-
-  .status {
-    font-family: var(--sn-mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--sn-orange-ink);
-  }
-
-  .status.open {
-    color: var(--sn-muted);
-  }
-
-  .status.open::before {
-    content: '';
-    display: inline-block;
-    width: 5px;
-    height: 5px;
-    margin-right: 7px;
-    border-radius: 50%;
-    background: var(--sn-orange);
-    vertical-align: 1px;
-  }
-
-  .art {
-    height: 230px;
-    margin: 6px 10px 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.6s var(--sn-ease);
-  }
-
-  .sn-subject:hover .art {
-    transform: translateY(-3px);
-  }
-
-  .body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 16px 26px 24px;
-    border-top: 1px solid var(--sn-grid);
-  }
-
-  .head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  h3 {
-    font-size: clamp(28px, 2.6vw, 38px);
-    font-weight: 900;
-    letter-spacing: -0.055em;
-    line-height: 1;
-  }
-
-  .arrow {
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    flex: none;
-    border: 1px solid var(--sn-grid);
-    color: var(--sn-ink);
-    transition:
-      background 0.3s var(--sn-ease),
-      border-color 0.3s var(--sn-ease),
-      color 0.3s var(--sn-ease),
-      transform 0.4s var(--sn-ease);
-  }
-
-  .sn-subject:hover .arrow {
-    background: var(--sn-ink);
-    border-color: var(--sn-ink);
-    color: var(--sn-paper);
+  .subject[href]:hover .heading svg {
     transform: translateX(3px);
   }
 
-  .body p {
-    max-width: 460px;
-    font-size: 14.5px;
-    line-height: 1.55;
-    color: var(--sn-muted);
-  }
-
-  .foot {
+  .art {
     display: flex;
     align-items: center;
+    justify-content: center;
+    height: clamp(118px, 13.8vw, 176px);
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--sn-grid);
+    background: var(--sn-paper-2);
+    transition: background-color 0.2s;
+  }
+
+  .art :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .body {
+    padding: clamp(14px, 2vw, 22px);
+  }
+
+  .heading {
+    display: flex;
     justify-content: space-between;
-    gap: 12px;
-    margin-top: auto;
-    padding-top: 20px;
+    align-items: center;
+    gap: 8px;
   }
 
-  .meta {
-    font-family: var(--sn-mono);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: var(--sn-ink);
-    text-transform: uppercase;
+  .heading svg {
+    flex: none;
+    color: var(--sn-orange-ink);
+    transition: transform 0.2s var(--sn-ease);
   }
 
-  .hint {
-    font-family: var(--sn-mono);
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--sn-dim);
+  h3 {
+    font-size: clamp(19px, 2.2vw, 27px);
   }
 
-  .soon .body p {
-    color: var(--sn-dim);
+  .body p {
+    margin-top: 8px;
+    color: var(--sn-muted);
+    font-size: 15px;
   }
 
-  @media (max-width: 900px) {
-    .sn-subject {
-      min-height: 440px;
+  .soon {
+    grid-column: span 3;
+    display: grid;
+    grid-template-columns: minmax(0, 145px) minmax(0, 1fr);
+    align-items: center;
+    background: transparent;
+  }
+
+  .soon .art {
+    height: 100%;
+    min-height: 100px;
+    border: 0;
+    background: transparent;
+  }
+
+  .soon .art :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  .body .status {
+    margin-top: 4px;
+    color: var(--sn-orange-ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 760px) {
+    .subject {
+      grid-column: auto;
+      display: grid;
+      grid-template-columns: minmax(85px, 32%) minmax(0, 1fr);
+      align-items: center;
     }
 
     .art {
-      height: 200px;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .sn-subject {
-      min-height: 410px;
+      height: 100%;
+      min-height: 92px;
+      padding-inline: 4px;
+      border-bottom: 0;
+      border-inline-end: 1px solid var(--sn-grid);
     }
 
-    .top {
-      padding: 18px 20px 0;
-    }
-
-    .art {
-      height: 185px;
-      margin-inline: 0;
-    }
-
-    .body {
-      padding: 14px 20px 20px;
-    }
-
-    h3 {
-      font-size: 31px;
-    }
-
-    .body p {
-      font-size: 13.5px;
-    }
-
-    .foot {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
+    .art :global(svg) {
+      width: 100%;
+      height: auto;
     }
   }
 </style>

@@ -1,3 +1,5 @@
+import { tick } from 'svelte';
+
 export type Route =
   | { name: 'home' }
   | { name: 'subject'; id: 'math' | 'physics' | 'cs' }
@@ -43,3 +45,19 @@ export const isActive = (path: string): boolean => {
   if (path === '/') return current === '#/' || current === '#' || current === '';
   return current.startsWith(`#${path}`);
 };
+
+export async function showHomeSection(id: string): Promise<void> {
+  if (nav.route.name !== 'home') {
+    await new Promise<void>((resolve) => {
+      window.addEventListener('hashchange', () => resolve(), { once: true });
+      navigate('/');
+    });
+  }
+
+  await tick();
+  const section = document.getElementById(id);
+  section?.querySelector<HTMLElement>('[tabindex="-1"]')?.focus({ preventScroll: true });
+  section?.scrollIntoView({
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+  });
+}

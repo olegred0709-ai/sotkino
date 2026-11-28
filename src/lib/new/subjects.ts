@@ -1,9 +1,7 @@
 export type HomeSubject = {
-  id: 'math' | 'physics' | 'chemistry' | 'biology';
-  index: string;
+  id: 'math' | 'physics' | 'cs' | 'chemistry' | 'biology';
   title: string;
   description: string;
-  meta: string;
   href?: string;
   soon?: boolean;
 };
@@ -11,34 +9,32 @@ export type HomeSubject = {
 export const HOME_SUBJECTS: HomeSubject[] = [
   {
     id: 'math',
-    index: '01',
     title: 'Математика',
-    description: 'Функции, геометрия и логика — от первой формулы до последней задачи.',
-    meta: '24 темы · 640 заданий',
+    description: 'Функции, уравнения и геометрия.',
     href: '#/math',
   },
   {
     id: 'physics',
-    index: '02',
     title: 'Физика',
-    description: 'Механика, электричество и оптика — с моделями, векторами и опытами.',
-    meta: '21 тема · 480 заданий',
+    description: 'Механика, электричество и оптика.',
     href: '#/physics',
   },
   {
+    id: 'cs',
+    title: 'Информатика',
+    description: 'Логика, алгоритмы и программирование.',
+    href: '#/cs',
+  },
+  {
     id: 'chemistry',
-    index: '03',
     title: 'Химия',
-    description: 'Структуры, реакции и расчёты — без зубрёжки и случайных формул.',
-    meta: '18 тем',
+    description: 'Строение веществ, реакции и расчёты.',
     soon: true,
   },
   {
     id: 'biology',
-    index: '04',
     title: 'Биология',
-    description: 'От клетки до экосистемы — схемы, которые действительно запоминаются.',
-    meta: '16 тем',
+    description: 'От строения клетки до экосистем.',
     soon: true,
   },
 ];

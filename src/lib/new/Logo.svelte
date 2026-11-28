@@ -13,7 +13,7 @@
       <span class="letter" style:--i={i}>{letter}</span>
     {/each}
   </span>
-  <span class="mark" aria-hidden="true"></span>
+  <span class="logo-mark" aria-hidden="true"></span>
 </a>
 
 <style>
@@ -42,7 +42,7 @@
     animation-delay: calc(var(--i) * 28ms);
   }
 
-  .mark {
+  .logo-mark {
     width: 6px;
     height: 6px;
     margin-bottom: 2px;
@@ -51,7 +51,7 @@
     transition: transform 0.35s var(--sn-ease);
   }
 
-  .sn-logo:hover .mark {
+  .sn-logo:hover .logo-mark {
     transform: rotate(45deg);
   }
 
@@ -60,11 +60,11 @@
   }
 
   .lg .letters {
-    font-size: clamp(38px, 5vw, 66px);
+    font-size: clamp(26px, 3vw, 40px);
     letter-spacing: 0.02em;
   }
 
-  .lg .mark {
+  .lg .logo-mark {
     width: 10px;
     height: 10px;
     margin-bottom: 5px;

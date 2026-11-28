@@ -66,7 +66,7 @@
   }
 </script>
 
-<dialog bind:this={dialog} onclose={close} onclick={(e) => e.target === dialog && close()}>
+<dialog bind:this={dialog} onclose={close} aria-labelledby="variant-title" onclick={(e) => e.target === dialog && close()}>
   <div class="dialog-panel">
     {#if done}
       <div class="success" role="status">
@@ -75,13 +75,12 @@
             <path d="m4.5 12.5 5 5L19.5 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </span>
-        <p class="sn-mono">вариант найден</p>
-        <h2>№ {formatted}</h2>
-        <p class="text">Открываем задания. Номер сохранён в этом браузере.</p>
+        <p class="sn-mono">Номер сохранён</p>
+        <h2 id="variant-title">№ {formatted}</h2>
+        <p class="text">Открываем демо-тренажёр.</p>
       </div>
     {:else}
       <header class="head">
-        <span class="sn-mono">вход по номеру</span>
         <button class="x" onclick={close} aria-label="Закрыть">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
@@ -89,8 +88,8 @@
         </button>
       </header>
 
-      <h2>Войти по номеру варианта</h2>
-      <p class="text">Введите восьмизначный номер — откроем вариант с заданиями, таймером и проверкой.</p>
+      <h2 id="variant-title">Войти по номеру варианта</h2>
+      <p class="text">Введи 8 цифр. Номер сохранится в этом браузере, затем откроется демо-тренажёр.</p>
 
       <form onsubmit={submit}>
         <label class="sn-mono" for="variant-number">номер варианта</label>
@@ -122,7 +121,6 @@
           <button class="cancel" type="button" onclick={close}>Отмена</button>
         </div>
       </form>
-      <p class="tiny">Демо-прототип: номер сохраняется локально и открывает тренажёр.</p>
     {/if}
   </div>
 </dialog>
@@ -134,7 +132,7 @@
     border: 1px solid var(--sn-ink);
     background: var(--sn-paper);
     color: var(--sn-ink);
-    border-radius: 0;
+    border-radius: var(--sn-radius);
     overflow: hidden;
   }
 
@@ -149,21 +147,14 @@
 
   .dialog-panel {
     padding: clamp(24px, 5vw, 42px);
-    background:
-      linear-gradient(rgba(218, 217, 211, 0.45) 1px, transparent 1px) 0 0 / 100% 28px,
-      var(--sn-paper);
+    background: var(--sn-white);
   }
 
   .head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    margin-bottom: 28px;
-  }
-
-  .head .sn-mono {
-    color: var(--sn-dim);
-    font-size: 10px;
+    justify-content: flex-end;
+    margin-bottom: 8px;
   }
 
   .x {
@@ -280,8 +271,8 @@
   }
 
   .submit:hover:not(:disabled) {
-    background: var(--sn-orange);
-    border-color: var(--sn-orange);
+    background: var(--sn-orange-ink);
+    border-color: var(--sn-orange-ink);
   }
 
   .submit:disabled {
@@ -300,13 +291,6 @@
 
   .cancel:hover {
     color: var(--sn-ink);
-  }
-
-  .tiny {
-    margin-top: 22px;
-    font-size: 10px;
-    color: var(--sn-dim);
-    line-height: 1.45;
   }
 
   .success {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { subjectMotion } from './subject-motion.svelte';
   import Character from './Character.svelte';
   import { mascot, setMascot } from './mascot.svelte';
 
@@ -22,18 +23,14 @@
 <section class="support" id="support" aria-label="Поддержка">
   <div class="sn-container support-grid">
     {#if mascot.enabled}
-      <div class="figure">
+      <div class="figure" class:still={subjectMotion.paused}>
         <Character pose="wave" animated={false} label="Персонаж Соткино машет рукой" />
-        <span class="caption sn-mono">ваш проводник</span>
       </div>
 
       <div class="quote-wrap">
         <span class="sn-label">поддержка</span>
         <blockquote>{phrase}</blockquote>
-        <div class="bottom">
-          <p>Персонаж появляется редко — и никогда не перекрывает задания или пробный экзамен.</p>
-          <button class="hide" onclick={() => setMascot(false)}>Скрыть сообщения</button>
-        </div>
+        <button class="hide" onclick={() => setMascot(false)}>Скрыть сообщения</button>
       </div>
     {:else}
       <div class="off">
@@ -48,82 +45,57 @@
 <style>
   .support {
     position: relative;
-    padding: clamp(58px, 8vw, 104px) 0;
+    padding: clamp(32px, 5vw, 60px) 0;
     border-top: 1px solid var(--sn-grid);
     border-bottom: 1px solid var(--sn-grid);
     background: var(--sn-paper-2);
     overflow: hidden;
   }
 
-  .support::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(218, 217, 211, 0.55) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(218, 217, 211, 0.55) 1px, transparent 1px);
-    background-size: 32px 32px;
-    mask-image: linear-gradient(90deg, #000, transparent 70%);
-    pointer-events: none;
-  }
-
   .support-grid {
     position: relative;
     display: grid;
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: minmax(84px, 150px) minmax(0, 1fr);
     align-items: center;
     gap: clamp(28px, 6vw, 80px);
   }
 
   .figure {
     position: relative;
-    align-self: end;
-    max-width: 220px;
-    margin-bottom: -18px;
-  }
-
-  .caption {
-    display: block;
-    margin-top: 8px;
-    text-align: center;
-    color: var(--sn-dim);
-    font-size: 10px;
+    max-width: 80px;
   }
 
   blockquote {
     max-width: 880px;
-    margin: 20px 0 30px;
+    margin: 10px 0 14px;
     font-family: var(--sn-display);
-    font-size: clamp(30px, 4.6vw, 62px);
+    font-size: clamp(24px, 3vw, 38px);
     font-weight: 800;
     line-height: 1.02;
     letter-spacing: -0.055em;
   }
 
-  .bottom {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    max-width: 760px;
-    padding-top: 20px;
-    border-top: 1px solid var(--sn-grid-strong);
+  .figure :global(.wave .arm-right-motion) { animation: greeting 4.8s ease-in-out infinite; }
+  .figure :global(.head-motion) { animation: nod 4.8s ease-in-out infinite; }
+  .figure.still :global(.sn-character *) { animation: none !important; }
+  @keyframes greeting {
+    0%, 48%, 100% { transform: rotate(2deg); }
+    13%, 34% { transform: rotate(-22deg); }
+    24% { transform: rotate(8deg); }
   }
-
-  .bottom p {
-    max-width: 510px;
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--sn-muted);
+  @keyframes nod {
+    0%, 52%, 84%, 100% { transform: rotate(0deg); }
+    68% { transform: rotate(8deg); }
   }
-
   .hide {
     flex: none;
-    padding: 0 0 3px;
+    min-height: 44px;
+    padding: 0;
     border: 0;
-    border-bottom: 1px solid var(--sn-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
     background: none;
-    font-size: 11px;
+    font-size: var(--sn-small);
     font-weight: 500;
     cursor: pointer;
     transition: color 0.2s, border-color 0.2s;
@@ -131,7 +103,6 @@
 
   .hide:hover {
     color: var(--sn-orange-ink);
-    border-color: var(--sn-orange);
   }
 
   .off {
@@ -149,36 +120,10 @@
     color: var(--sn-muted);
   }
 
-  @media (max-width: 800px) {
-    .support-grid {
-      grid-template-columns: 120px 1fr;
-      gap: 22px;
-    }
-
-    .figure {
-      max-width: 120px;
-      margin-bottom: 0;
-    }
-
-    .bottom {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-    }
-  }
-
   @media (max-width: 560px) {
     .support-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .figure {
-      max-width: 108px;
-      margin-bottom: -6px;
-    }
-
-    blockquote {
-      margin: 16px 0 24px;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 18px;
     }
   }
 </style>

@@ -1,14 +1,10 @@
 <script lang="ts">
-  import { href } from '../router.svelte';
+  import { href, showHomeSection } from '../router.svelte';
   import MascotToggle from './MascotToggle.svelte';
   import Logo from './Logo.svelte';
 
   let { onvariant }: { onvariant: () => void } = $props();
   const year = new Date().getFullYear();
-
-  const scrollTo = (id: string): void => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
 </script>
 
 <footer class="sn-footer">
@@ -16,11 +12,10 @@
     <div class="top">
       <div class="brand">
         <Logo size="lg" />
-        <p>Платформа, которая помогает понимать, а не запоминать. Подготовка к ЕГЭ в спокойном ритме.</p>
+        <p>Бесплатная подготовка к ЕГЭ.</p>
       </div>
 
       <div class="cta">
-        <span class="sn-mono">начать можно с одной задачи</span>
         <a class="cta-link" href={href('/trainer')}>
           Перейти к заданиям
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -50,23 +45,20 @@
 
       <div class="col">
         <p class="col-title sn-mono">Помощь</p>
-        <button onclick={() => scrollTo('method')}>О платформе</button>
-        <button onclick={() => scrollTo('support')}>Поддержка</button>
+        <button onclick={() => showHomeSection('method')}>О платформе</button>
+        <button onclick={() => showHomeSection('support')}>Поддержка</button>
         <a href="#/">Политика конфиденциальности</a>
         <a href="#/">Пользовательское соглашение</a>
       </div>
 
       <div class="col mascot">
         <p class="col-title sn-mono">Персонаж</p>
-        <p class="small">Подсказки и поддержка появляются редко и никогда не мешают заданиям.</p>
         <MascotToggle />
       </div>
     </div>
 
     <div class="bottom">
       <span>© {year} Соткино</span>
-      <span>Учиться понимая</span>
-      <span class="sn-mono">ЕГЭ · 2027</span>
     </div>
   </div>
 </footer>
@@ -77,7 +69,7 @@
     margin-top: auto;
     background: var(--sn-ink);
     color: var(--sn-paper);
-    padding: 64px 0 28px;
+    padding: 36px 0 22px;
   }
 
   .top {
@@ -85,7 +77,7 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 32px;
-    padding-bottom: 54px;
+    padding-bottom: 24px;
     border-bottom: 1px solid rgba(247, 246, 242, 0.16);
   }
 
@@ -112,15 +104,11 @@
     text-align: right;
   }
 
-  .cta .sn-mono {
-    color: rgba(247, 246, 242, 0.58);
-  }
-
   .cta-link {
     display: inline-flex;
     align-items: center;
     gap: 14px;
-    font-size: clamp(20px, 2.4vw, 30px);
+    font-size: 17px;
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 1;
@@ -143,7 +131,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr 1.2fr 1.5fr;
     gap: 32px;
-    padding: 40px 0;
+    padding: 28px 0;
   }
 
   .col {
@@ -156,7 +144,7 @@
   .col-title {
     margin-bottom: 6px;
     color: rgba(247, 246, 242, 0.56);
-    font-size: 10px;
+    font-size: var(--sn-small);
   }
 
   .col a,
@@ -167,7 +155,7 @@
     background: none;
     color: rgba(247, 246, 242, 0.7);
     font-family: var(--sn-body);
-    font-size: 13px;
+    font-size: var(--sn-text);
     line-height: 1.3;
     text-align: left;
     cursor: pointer;
@@ -187,7 +175,7 @@
   .soon em {
     margin-left: 7px;
     font-family: var(--sn-mono);
-    font-size: 9px;
+    font-size: var(--sn-small);
     font-style: normal;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -198,13 +186,6 @@
     gap: 10px;
   }
 
-  .mascot .small {
-    max-width: 260px;
-    font-size: 12px;
-    line-height: 1.5;
-    color: rgba(247, 246, 242, 0.62);
-  }
-
   .bottom {
     display: flex;
     align-items: center;
@@ -212,13 +193,8 @@
     gap: 18px;
     padding-top: 22px;
     border-top: 1px solid rgba(247, 246, 242, 0.16);
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: rgba(247, 246, 242, 0.62);
-  }
-
-  .bottom .sn-mono {
-    font-size: 10px;
-    color: rgba(247, 246, 242, 0.55);
   }
 
   @media (max-width: 900px) {

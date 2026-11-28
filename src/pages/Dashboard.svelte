@@ -32,8 +32,8 @@
       <div class="greet">
         <div>
           <span class="date sn-mono">{today}</span>
-          <h1>Привет, Аня</h1>
-          <p>12 дней без пропусков. Продолжайте — до цели ближе, чем кажется.</p>
+          <h1>Прогресс подготовки</h1>
+          <p>Демонстрационные данные</p>
         </div>
         <Button arrow onclick={() => (location.hash = '#/trainer')}>Продолжить</Button>
       </div>
@@ -42,8 +42,8 @@
         <div class="hero-card">
           <div class="hero-copy">
             <span class="sn-label">серия 12 дней</span>
-            <h2>Вы на середине пути.<br />Это лучше, чем «с понедельника».</h2>
-            <p>Средний темп — 47 минут в день. Если не сбавлять, к маю программа будет закрыта.</p>
+            <h2>Баллы за пробник</h2>
+            <p>В среднем 47 минут занятий в день.</p>
             <div class="goals">
               <div><span class="sn-mono">цель</span><strong>85+</strong></div>
               <div><span class="sn-mono">сейчас</span><strong>76</strong></div>
@@ -51,7 +51,7 @@
             </div>
           </div>
           <div class="hero-art">
-            <Character pose="point" height={240} />
+            <Character pose="point" height={240} animated={false} />
             <div class="score-ring">
               <Ring value={76} size={100} stroke={6} />
               <span class="sn-mono">баллов</span>
@@ -200,17 +200,17 @@
   .date {
     display: block;
     margin-bottom: 8px;
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
   .greet h1 {
-    font-size: clamp(36px, 5vw, 64px);
+    font-size: clamp(34px, 4.5vw, 54px);
   }
 
   .greet p {
     margin-top: 8px;
-    font-size: 13px;
+    font-size: var(--sn-text);
     color: var(--sn-muted);
   }
 
@@ -244,7 +244,7 @@
 
   .hero-copy p {
     max-width: 350px;
-    font-size: 12px;
+    font-size: var(--sn-text);
     line-height: 1.5;
     color: var(--sn-muted);
   }
@@ -259,7 +259,7 @@
 
   .goals .sn-mono {
     display: block;
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -300,7 +300,7 @@
   }
 
   .score-ring .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -322,7 +322,7 @@
 
   .today .sn-mono,
   .card .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -350,7 +350,7 @@
     height: 17px;
     flex: none;
     border: 1px solid var(--sn-grid-strong);
-    font-size: 10px;
+    font-size: var(--sn-small);
   }
 
   .today-row.done .check {
@@ -365,7 +365,7 @@
 
   .today-row strong {
     display: block;
-    font-size: 10.5px;
+    font-size: var(--sn-small);
   }
 
   .today-row.done strong {
@@ -374,7 +374,7 @@
   }
 
   .today-row span {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -394,7 +394,7 @@
 
   .stats .sn-mono {
     display: block;
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -409,14 +409,14 @@
   }
 
   .stats strong small {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-muted);
   }
 
   .stats em {
     font-style: normal;
     font-family: var(--sn-mono);
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-ink);
   }
 
@@ -467,7 +467,7 @@
 
   .week-total .sn-mono {
     display: block;
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -489,7 +489,7 @@
   }
 
   .bar-val {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
     opacity: 0;
     transition: opacity 0.2s;
@@ -520,7 +520,7 @@
   }
 
   .bar-day {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -531,13 +531,13 @@
     margin-top: 12px;
     padding-top: 10px;
     border-top: 1px solid var(--sn-grid);
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-muted);
   }
 
   .chart-foot .sn-mono {
     margin-left: auto;
-    font-size: 10px;
+    font-size: var(--sn-small);
   }
 
   .chart-foot .dot {
@@ -548,7 +548,7 @@
 
   .link {
     font-family: var(--sn-mono);
-    font-size: 10px;
+    font-size: var(--sn-small);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--sn-orange-ink);
@@ -580,7 +580,7 @@
   }
 
   .subj-main .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
   }
 
   .track {
@@ -596,7 +596,7 @@
   }
 
   .subj-left {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -610,11 +610,11 @@
   }
 
   .exam .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
   }
 
   .exam strong {
-    font-size: 10px;
+    font-size: var(--sn-small);
   }
 
   .ach-grid {
@@ -651,7 +651,7 @@
 
   .ach-icon {
     font-family: var(--sn-mono);
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-orange-ink);
   }
 
@@ -665,14 +665,14 @@
   }
 
   .ach p {
-    font-size: 10px;
+    font-size: var(--sn-small);
     line-height: 1.3;
     color: var(--sn-dim);
   }
 
   .ach-state {
     font-family: var(--sn-mono);
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-orange-ink);
   }
 
@@ -696,7 +696,7 @@
   .place {
     width: 18px;
     font-family: var(--sn-mono);
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -708,7 +708,7 @@
     flex: none;
     background: var(--sn-ink);
     color: var(--sn-paper);
-    font-size: 10px;
+    font-size: var(--sn-small);
     font-weight: 700;
   }
 
@@ -718,7 +718,7 @@
 
   .l-main strong {
     display: block;
-    font-size: 10px;
+    font-size: var(--sn-small);
   }
 
   .l-main em {
@@ -726,18 +726,18 @@
     padding: 1px 4px;
     background: var(--sn-ink);
     color: var(--sn-paper);
-    font-size: 10px;
+    font-size: var(--sn-small);
     font-style: normal;
   }
 
   .l-main .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
   .score {
     font-family: var(--sn-mono);
-    font-size: 10px;
+    font-size: var(--sn-small);
   }
 
   .heat {
@@ -776,7 +776,7 @@
   }
 
   .legend .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
   }
 
   @media (max-width: 1000px) {

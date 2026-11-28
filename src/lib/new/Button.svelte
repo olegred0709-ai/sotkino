@@ -13,7 +13,7 @@
     ariaLabel,
   }: {
     children: Snippet;
-    variant?: 'primary' | 'ghost' | 'text';
+    variant?: 'primary' | 'ghost' | 'text' | 'accent';
     href?: string;
     onclick?: (e: MouseEvent) => void;
     arrow?: boolean;
@@ -64,10 +64,10 @@
     align-items: center;
     justify-content: center;
     gap: 12px;
-    min-height: 54px;
+    min-height: 48px;
     padding: 14px 24px;
     border: 1px solid var(--btn-bg);
-    border-radius: 2px;
+    border-radius: var(--sn-radius);
     background: var(--btn-bg);
     color: var(--btn-fg);
     font-family: var(--sn-body);
@@ -85,23 +85,10 @@
       transform 0.35s var(--sn-ease);
   }
 
-  .sn-btn::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--sn-orange);
-    transform: translateY(102%);
-    transition: transform 0.45s var(--sn-ease);
-    z-index: 0;
-  }
-
-  .sn-btn:hover::after {
-    transform: translateY(0);
-  }
-
   .sn-btn:hover {
-    border-color: var(--sn-orange);
-    color: #fff;
+    border-color: var(--sn-orange-ink);
+    background: var(--sn-orange-ink);
+    color: var(--sn-white);
   }
 
   .sn-btn:active {
@@ -152,14 +139,20 @@
     transform: translateX(4px);
   }
 
-  .ghost {
-    --btn-bg: transparent;
-    --btn-fg: var(--sn-ink);
+  .accent {
+    --btn-bg: var(--sn-orange-ink);
+    --btn-fg: var(--sn-white);
+  }
+
+  .accent:hover {
+    background: var(--sn-ink);
     border-color: var(--sn-ink);
   }
 
-  .ghost:hover {
-    color: #fff;
+  .ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--sn-ink);
+    border-color: var(--sn-grid-strong);
   }
 
   .text {
@@ -171,11 +164,9 @@
     justify-content: flex-start;
   }
 
-  .text::after {
-    display: none;
-  }
-
   .text:hover {
+    border-color: transparent;
+    background: transparent;
     color: var(--sn-orange-ink);
   }
 

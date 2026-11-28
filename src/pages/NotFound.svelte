@@ -41,8 +41,8 @@
 
   h1 {
     margin: 16px 0 18px;
-    font-size: clamp(52px, 8vw, 116px);
-    line-height: 0.9;
+    font-size: clamp(46px, 7vw, 88px);
+    line-height: 1.08;
   }
 
   p {

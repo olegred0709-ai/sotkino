@@ -52,38 +52,25 @@
       <Crumbs items={[{ label: 'Главная', href: href('/') }, { label: 'Тренажёр' }]} />
 
       <div class="head">
-        <div>
-          <p class="sn-label">практика</p>
-          <h1>Тренажёр <span class="demo">демо</span></h1>
-          <p class="sub">Настоящие задания ЕГЭ. Выбирайте ответ, проверяйте и читайте разбор.</p>
-        </div>
-
-        <div class="stats">
-          <div><strong>12</strong><span>дней серия</span></div>
-          <div><strong>{solved} / 10</strong><span>задач сегодня</span></div>
-          <div><strong>+340</strong><span>опыта</span></div>
-        </div>
+        <h1>Тренажёр</h1>
+        <p class="sub">В демо по одному заданию на предмет, с подсказкой и разбором.</p>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Предмет">
+      <div class="tabs" role="group" aria-label="Предмет">
         {#each SUBJECTS as s, i (s.id)}
           <button
             class="tab"
             class:active={active === i}
-            role="tab"
-            aria-selected={active === i}
+            aria-pressed={active === i}
             onclick={() => {
               active = i;
               seconds = 240;
               running = true;
             }}
           >
-            <span class="tab-index">0{i + 1}</span>
             {s.name}
-            <span class="tab-meta">{i === active ? 'сейчас' : '10 заданий'}</span>
           </button>
         {/each}
-        <span class="tabs-note sn-mono">в демо по одному заданию на предмет</span>
       </div>
     </div>
   </section>
@@ -94,7 +81,6 @@
         <div class="bar">
           <div class="bar-left">
             <span class="tag">{task.exam}</span>
-            <span class="tag">№ {task.number.replace('Задание ', '')}</span>
           </div>
           <div class="timer" class:low={seconds < 30}>
             <span class="sn-mono">осталось</span>
@@ -133,10 +119,9 @@
         <div class="coach">
           <div class="coach-head">
             <span class="sn-mono">ваш проводник</span>
-            <span class="sn-mono online">на связи</span>
           </div>
           <div class="coach-art">
-            <Character pose="think" height={210} label="Персонаж Соткино задумался" />
+            <Character pose="think" height={134} animated={false} label="Персонаж Соткино задумался" />
           </div>
           <div class="bubble">
             <p>{task.hint.split('.')[0]}.</p>
@@ -197,79 +182,38 @@
   }
 
   .head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 28px;
-    margin-top: 24px;
+    margin-top: 20px;
   }
 
   h1 {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 12px;
-    font-size: clamp(44px, 6vw, 82px);
-    line-height: 0.9;
-  }
-
-  .demo {
-    padding: 4px 8px;
-    border: 1px solid var(--sn-orange);
-    color: var(--sn-ink);
-    font-family: var(--sn-mono);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: clamp(36px, 5vw, 60px);
   }
 
   .sub {
     margin-top: 10px;
-    font-size: 13.5px;
+    font-size: var(--sn-text);
     color: var(--sn-muted);
-  }
-
-  .stats {
-    display: flex;
-    gap: 26px;
-    padding-bottom: 4px;
-  }
-
-  .stats strong {
-    display: block;
-    font-family: var(--sn-display);
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1.1;
-  }
-
-  .stats span {
-    font-family: var(--sn-mono);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--sn-dim);
   }
 
   .tabs {
     display: flex;
     align-items: center;
-    gap: 2px;
-    margin-top: 24px;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 14px;
   }
 
   .tab {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 12px 14px;
+    min-height: 44px;
+    padding: 8px clamp(7px, 1.7vw, 14px);
     border: 0;
     border-bottom: 2px solid transparent;
     background: none;
     color: var(--sn-muted);
-    font-size: 12.5px;
+    font-size: var(--sn-text);
     white-space: nowrap;
     cursor: pointer;
   }
@@ -281,35 +225,6 @@
   .tab.active {
     color: var(--sn-ink);
     border-color: var(--sn-orange);
-  }
-
-  .tab-index {
-    font-family: var(--sn-mono);
-    font-size: 10px;
-    color: var(--sn-dim);
-  }
-
-  .tab-meta {
-    padding: 2px 5px;
-    border: 1px solid var(--sn-grid);
-    font-family: var(--sn-mono);
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--sn-dim);
-  }
-
-  .tab.active .tab-meta {
-    border-color: var(--sn-orange);
-    color: var(--sn-ink);
-  }
-
-  .tabs-note {
-    margin-left: auto;
-    padding-left: 16px;
-    font-size: 10px;
-    color: var(--sn-dim);
-    white-space: nowrap;
   }
 
   .workspace {
@@ -341,7 +256,7 @@
     padding: 5px 9px;
     border: 1px solid var(--sn-grid);
     font-family: var(--sn-mono);
-    font-size: 10px;
+    font-size: var(--sn-small);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--sn-muted);
@@ -356,13 +271,13 @@
   }
 
   .timer .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
   .timer strong {
     font-family: var(--sn-mono);
-    font-size: 12px;
+    font-size: var(--sn-text);
   }
 
   .timer.low strong {
@@ -377,7 +292,7 @@
     padding: 0;
     border: 1px solid var(--sn-grid);
     background: transparent;
-    font-size: 10px;
+    font-size: var(--sn-small);
     cursor: pointer;
   }
 
@@ -413,7 +328,7 @@
   }
 
   .progress .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -440,7 +355,8 @@
 
   .task-card {
     padding: clamp(20px, 3vw, 30px);
-    border: 1px solid var(--sn-ink);
+    border: 1px solid var(--sn-grid-strong);
+    border-radius: var(--sn-radius);
     background: var(--sn-white);
   }
 
@@ -459,7 +375,7 @@
   }
 
   .a-num {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-ink);
   }
 
@@ -498,12 +414,8 @@
   }
 
   .coach-head .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
-  }
-
-  .online {
-    color: var(--sn-ink) !important;
   }
 
   .coach-art {
@@ -538,7 +450,7 @@
     padding: 7px;
     border: 0;
     background: transparent;
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
     cursor: pointer;
   }
@@ -557,7 +469,7 @@
     align-items: center;
     gap: 7px;
     padding: 4px 0;
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-muted);
   }
 
@@ -584,7 +496,7 @@
   }
 
   .side-card .between .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -598,7 +510,7 @@
     gap: 7px;
     padding: 6px 0;
     border-bottom: 1px dashed var(--sn-grid);
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-muted);
   }
 
@@ -625,7 +537,7 @@
   }
 
   .p-row .sn-mono {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
@@ -643,24 +555,24 @@
   }
 
   .ach > span {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-ink);
   }
 
   .ach strong {
     display: block;
-    font-size: 10.5px;
+    font-size: var(--sn-small);
   }
 
   .ach p {
-    font-size: 10px;
+    font-size: var(--sn-small);
     color: var(--sn-dim);
   }
 
   .note {
     padding: 10px;
     border: 1px dashed var(--sn-grid-strong);
-    font-size: 10px;
+    font-size: var(--sn-small);
     line-height: 1.5;
     color: var(--sn-dim);
   }
@@ -686,19 +598,6 @@
   }
 
   @media (max-width: 760px) {
-    .head {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .tabs {
-      flex-wrap: wrap;
-    }
-
-    .tabs-note {
-      display: none;
-    }
-
     .side {
       grid-template-columns: 1fr;
     }

@@ -1,34 +1,33 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { subjectMotion } from './subject-motion.svelte';
   import Stick from './Stick.svelte';
 
-  /**
-   * Иллюстрации предметов: один и тот же пустой стикмен в маленькой сценке.
-   * Математика — запускает бумажный самолётик по параболе, физика — качается
-   * на маятнике, информатика — жонглирует нулём и единицей, химия — держит
-   * колбу, биология — лезет по спирали ДНК. Рисуется в координатах 360×220.
-   */
   type Id = 'math' | 'physics' | 'cs' | 'chemistry' | 'biology';
 
-  let {
-    id,
-    active = false,
-    label = '',
-  }: {
-    id: Id;
-    active?: boolean;
-    label?: string;
-  } = $props();
+  let { id, label = '' }: { id: Id; label?: string } = $props();
+  let scene: SVGSVGElement;
+  let playing = $state(false);
+
+  onMount(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      playing = entry?.isIntersecting === true;
+    });
+
+    observer.observe(scene);
+    return () => observer.disconnect();
+  });
 
   /** Спираль ДНК: две синусоиды и перекладины между ними. */
   const helixX = (y: number, dir: number): number =>
     258 + dir * 23 * Math.cos(((y - 30) / 150) * Math.PI * 2);
   const helix = (dir: number): string =>
     Array.from({ length: 101 }, (_, i) => {
-      const y = -140 + i * 5;
+      const y = -170 + i * 5;
       return `${i === 0 ? 'M' : 'L'}${helixX(y, dir).toFixed(1)} ${y}`;
     }).join(' ');
-  const rungs = Array.from({ length: 33 }, (_, i) => {
-    const y = -130 + i * 15;
+  const rungs = Array.from({ length: 36 }, (_, i) => {
+    const y = -175 + i * 15;
     const a = helixX(y, 1);
     const b = helixX(y, -1);
     return { y, x1: Math.min(a, b).toFixed(1), x2: Math.max(a, b).toFixed(1) };
@@ -39,13 +38,18 @@
 
 <svg
   class="scene {id}"
-  class:active
+  bind:this={scene}
+  class:playing
+  class:still={subjectMotion.paused}
   viewBox="0 0 360 220"
   fill="none"
   role={label ? 'img' : undefined}
   aria-hidden={label ? undefined : 'true'}
 >
-  {#if label}<title>{label}</title>{/if}
+  {#if label}
+    <title>{label}</title>
+    {#if id === 'math'}<desc>Прямоугольный треугольник со сторонами 3, 4 и 5. 3² + 4² = 5².</desc>{/if}
+  {/if}
 
   <g class="grid" aria-hidden="true">
     {#each [36, 76, 116, 156, 196] as y (y)}
@@ -57,32 +61,20 @@
   </g>
 
   {#if id === 'math'}
-    <g class="axis">
-      <line x1="28" y1="190" x2="338" y2="190" />
-      <line x1="28" y1="190" x2="28" y2="32" />
-      <path class="solid" d="M338 190l-9-4v8l9-4Z" />
-      <path class="solid" d="M28 32l-4 9h8l-4-9Z" />
+    <Stick pose="reach" x={92} y={147} />
+    <line class="ground" x1="42" y1="193" x2="127" y2="193" />
+    <path class="triangle" pathLength="1" d="M164 154V82l96 72Z" />
+    <g class="proof">
+      <path class="right-angle" d="M164 142h12v12" />
+      <text class="measure" x="149" y="121">3</text>
+      <text class="measure" x="213" y="173">4</text>
+      <text class="measure hypotenuse" x="223" y="115">5</text>
     </g>
-
-    <path class="curve" d="M 44 184 Q 180 -4 318 184" />
-    <line class="drop-line" x1="181" y1="94" x2="181" y2="188" />
-    <circle class="point" cx="181" cy="91" r="3.6" />
-
-    <g class="plane">
-      <path class="paper" d="M176 74 L206 88 L176 100 L183 88 Z" />
-      <path class="fold" d="M183 88 H206" />
-      <text class="mono" x="212" y="82">x₀</text>
+    <text class="equation" x="211" y="204">3² + 4² = 5²</text>
+    <g class="pencil">
+      <path d="M0 0l5-13 22-22 8 8-22 22Z" />
+      <path class="pencil-detail" d="m5-13 8 8m10-26 8 8M0 0l7-3-4-4Z" />
     </g>
-
-    <g class="speed">
-      <path d="M 154 96 L 166 101" />
-      <path d="M 146 106 L 158 111" />
-      <path d="M 158 118 L 170 123" />
-    </g>
-
-    <Stick pose="reach" x={80} y={146} />
-    <text class="mono" x="40" y="26">y = x²</text>
-    <text class="mono" x="40" y="212">функция · график · парабола</text>
   {:else if id === 'physics'}
     <g class="hill">
       <path class="hill-fill" d="M 26 100 C 130 104 200 140 334 180 L334 198 L26 198 Z" />
@@ -108,11 +100,11 @@
       <circle cx="314" cy="72" r="2" />
     </g>
 
-    <g transform="translate(88 76)">
+    <g transform="translate(88 96)">
       <g class="sled-run">
-        <path class="sled-board" d="M-34 26H30q10 0 13-8" />
-        <path class="sled-runner" d="M-30 32H28q9 0 12-6" />
-        <path class="sled-post" d="M-20 26v6M18 26v6" />
+        <path class="sled-board" d="M-24 4H34q10 0 13-8" />
+        <path class="sled-runner" d="M-27 13H33q12 0 16-10" />
+        <path class="sled-post" d="M-16 4v9M23 4v9" />
         <Stick pose="sled" x={0} y={0} />
       </g>
     </g>
@@ -126,28 +118,27 @@
     <text class="mono" x="248" y="30">mgh = mv²/2</text>
     <text class="mono" x="40" y="212">горка · энергия · трение</text>
   {:else if id === 'cs'}
-    <path class="brace" d="M64 34q-18 0-18 30v20q0 18-16 22 16 4 16 22v20q0 30 18 30" />
-    <path class="brace" d="M296 34q18 0 18 30v20q0 18 16 22-16 4-16 22v20q0 30-18 30" />
-
-    <g class="arcs">
-      <path d="M150 116q-22-20-12-36" />
-      <path d="M210 116q22-20 12-36" />
-    </g>
-
-    <g class="ball b0">
-      <circle cx="138" cy="76" r="11" />
-      <text class="ball-text" x="138" y="80">0</text>
-    </g>
-    <g class="ball b1">
-      <circle class="orange-ball" cx="222" cy="70" r="11" />
-      <text class="ball-text light" x="222" y="74">1</text>
-    </g>
-
-    <Stick pose="juggle" x={180} y={152} />
-
-    <line class="ground" x1="34" y1="196" x2="330" y2="196" />
-    <text class="mono" x="38" y="28">while (true) {'{'}</text>
-    <text class="mono" x="38" y="212">цикл · рекурсия · биты</text>
+    <text class="logic-title" x="30" y="32">Исключающее ИЛИ</text>
+    <Stick pose="reach" x={53} y={145} scale={0.82} />
+    <path class="wire" d="M116 79h31v18h22m-53 35h31v-18h22m57-9h43" />
+    <path class="gate" d="M165 78q23 27 0 54 42 0 63-27-21-27-63-27Z" />
+    <path class="wire" d="M156 78q23 27 0 54" />
+    {#each [[0,0],[1,0],[1,1],[0,1]] as bits, i}
+      <g class="logic-frame" class:poster={i === 1} style:animation-delay={-((4-i)%4)*1.6 + 's'}>
+        {#each bits as bit, row}
+          <g class="switch" class:on={bit === 1} transform="translate(86 {65 + row * 53})">
+            <rect width="31" height="28" rx="5" />
+            <text x="15.5" y="20">{bit}</text>
+          </g>
+        {/each}
+        <g class="bulb" class:lit={bits[0] !== bits[1]}>
+          <circle cx="283" cy="99" r="16" />
+          <path class="wire" d="M276 116v6h14v-6m-12 10h10" />
+          {#if bits[0] !== bits[1]}<path class="rays" d="M283 71v-8m-22 17-6-6m50 6 6-6m-1 25h8" />{/if}
+        </g>
+        <text class="logic-result" x="207" y="180">{bits[0]} ⊕ {bits[1]} = {bits[0] ^ bits[1]}</text>
+      </g>
+    {/each}
   {:else if id === 'chemistry'}
     <line class="ground" x1="34" y1="198" x2="330" y2="198" />
 
@@ -172,9 +163,9 @@
     </g>
 
     <g class="bubbles">
-      <circle class="bubble" style="animation-delay: -0.4s" cx="272" cy="158" r="3" />
-      <circle class="bubble" style="animation-delay: -1.4s" cx="288" cy="146" r="4" />
-      <circle class="bubble" style="animation-delay: -2.4s" cx="278" cy="132" r="2.6" />
+      <circle class="bubble" style="animation-delay: 2.65s" cx="272" cy="158" r="3" />
+      <circle class="bubble" style="animation-delay: 2.83s" cx="288" cy="146" r="4" />
+      <circle class="bubble" style="animation-delay: 3.01s" cx="278" cy="132" r="2.6" />
     </g>
 
     <Stick pose="reach" x={150} y={130} />
@@ -234,7 +225,7 @@
   .scene {
     width: 100%;
     height: 100%;
-    overflow: visible;
+    overflow: hidden;
   }
 
   .grid line {
@@ -243,50 +234,60 @@
     opacity: 0.55;
   }
 
-  .axis line,
-  .axis .solid {
-    stroke: var(--sn-ink);
-    stroke-width: 1.4;
+  .math {
+    --proof-cycle: 6.2s;
   }
 
-  .axis .solid {
-    fill: var(--sn-ink);
-    stroke: none;
-  }
-
-  .curve {
+  .triangle {
     stroke: var(--sn-ink);
-    stroke-width: 2.6;
+    stroke-width: 3;
     stroke-linecap: round;
-  }
-
-  .drop-line {
-    stroke: var(--sn-orange);
-    stroke-width: 1.3;
-    stroke-dasharray: 3 5;
-  }
-
-  .point {
-    fill: var(--sn-orange);
-  }
-
-  .plane {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: glide 4.4s ease-in-out infinite;
-  }
-
-  .paper {
-    fill: var(--sn-orange);
-    stroke: var(--sn-ink);
-    stroke-width: 1.6;
     stroke-linejoin: round;
+    animation: draw-triangle var(--proof-cycle) linear infinite;
   }
 
-  .fold {
+  .right-angle {
+    stroke: var(--sn-orange-ink);
+    stroke-width: 1.8;
+  }
+
+  .proof {
+    animation: show-measures var(--proof-cycle) ease-out infinite;
+  }
+
+  .measure,
+  .equation {
+    font-family: var(--sn-mono);
+    font-weight: 700;
+    text-anchor: middle;
+    fill: var(--sn-ink);
+  }
+
+  .measure {
+    font-size: 17px;
+  }
+
+  .hypotenuse,
+  .equation {
+    fill: var(--sn-orange-ink);
+  }
+
+  .equation {
+    font-size: 19px;
+    animation: show-equation var(--proof-cycle) ease-out infinite;
+  }
+
+  .pencil {
+    fill: var(--sn-orange);
     stroke: var(--sn-ink);
-    stroke-width: 1.2;
-    stroke-linecap: round;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+    opacity: 0;
+    animation: draw-with-pencil var(--proof-cycle) linear infinite;
+  }
+
+  .pencil-detail {
+    fill: var(--sn-ink);
   }
 
   .speed path {
@@ -375,7 +376,7 @@
   }
 
   .sled-run {
-    animation: sled-run 5s cubic-bezier(0.4, 0.03, 0.7, 0.6) infinite;
+    animation: sled-run 5.6s linear infinite;
   }
 
   .snow-speed path {
@@ -389,57 +390,23 @@
   }
 
   /* Информатика */
-  .brace {
-    stroke: var(--sn-ink);
-    stroke-width: 3;
-    stroke-linecap: round;
-    opacity: 0.14;
+  .logic-title, .logic-result, .switch text { font: 16px var(--sn-mono); fill: var(--sn-ink); }
+  .logic-result, .switch text { text-anchor: middle; }
+  .wire, .rays, .gate, .switch rect, .bulb circle {
+    stroke: var(--sn-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
   }
-
-  .arcs path {
-    stroke: var(--sn-muted);
-    stroke-width: 1.2;
-    stroke-dasharray: 2 5;
-  }
-
-  .ball circle {
-    fill: var(--sn-paper);
-    stroke: var(--sn-ink);
-    stroke-width: 1.8;
-  }
-
-  .ball .orange-ball {
-    fill: var(--sn-orange);
-    stroke: var(--sn-ink);
-  }
-
-  .ball {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .b0 {
-    animation: juggle-a 2.4s ease-in-out infinite;
-  }
-
-  .b1 {
-    animation: juggle-b 2.4s ease-in-out infinite;
-  }
-
-  .ball-text {
-    font-family: var(--sn-mono);
-    font-size: 11px;
-    font-weight: 700;
-    fill: var(--sn-ink);
-    text-anchor: middle;
-    dominant-baseline: middle;
-  }
-
-  .ball-text.light {
-    fill: var(--sn-ink);
-  }
+  .gate, .switch rect, .bulb circle { fill: var(--sn-white); }
+  .on rect, .lit circle { fill: var(--sn-orange); }
+  .rays { stroke: var(--sn-orange-ink); }
+  .logic-frame { opacity: 0; animation: logic 6.4s steps(1, end) infinite; }
+  .logic-frame.poster { opacity: 1; }
+  @keyframes logic { 0%, 100% { opacity: 1; } 25% { opacity: 0; } }
 
   /* Химия */
+  .chemistry {
+    --reaction-cycle: 5.2s;
+  }
+
   .flask-body {
     fill: var(--sn-white);
     stroke: var(--sn-ink);
@@ -472,7 +439,7 @@
     stroke-width: 1.8;
     transform-box: fill-box;
     transform-origin: center;
-    animation: rise 3.2s ease-in infinite;
+    animation: rise var(--reaction-cycle) linear infinite backwards;
   }
 
   .ladder line {
@@ -499,13 +466,13 @@
   .toss {
     transform-box: fill-box;
     transform-origin: center;
-    animation: toss 4.2s cubic-bezier(0.3, 0.7, 0.5, 1) infinite;
+    animation: toss var(--reaction-cycle) cubic-bezier(0.3, 0.7, 0.5, 1) infinite;
   }
 
   .boom {
     transform-box: view-box;
     transform-origin: 280px 88px;
-    animation: boom 4.2s ease-out infinite;
+    animation: boom var(--reaction-cycle) ease-out infinite;
     opacity: 0;
   }
 
@@ -534,12 +501,8 @@
   }
 
   /* Биология */
-  .scene.biology {
-    overflow: hidden;
-  }
-
   .dna {
-    animation: dna-scroll 7s linear infinite;
+    animation: dna-scroll 4.6s linear infinite;
   }
 
   .climber {
@@ -602,14 +565,30 @@
     opacity: 0.55;
   }
 
-  @keyframes glide {
-    0%,
-    100% {
-      transform: translate(0, 0) rotate(0deg);
-    }
-    50% {
-      transform: translate(3px, -3px) rotate(2deg);
-    }
+  @keyframes draw-triangle {
+    0%, 8% { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    56%, 100% { stroke-dasharray: 1; stroke-dashoffset: 0; }
+    0%, 92% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes draw-with-pencil {
+    0% { opacity: 0; transform: translate(164px, 154px); }
+    8% { opacity: 1; transform: translate(164px, 154px); }
+    20% { transform: translate(164px, 82px); }
+    40% { transform: translate(260px, 154px); }
+    56% { opacity: 1; transform: translate(164px, 154px); }
+    64%, 100% { opacity: 0; transform: translate(164px, 154px); }
+  }
+
+  @keyframes show-measures {
+    0%, 56%, 100% { opacity: 0; }
+    64%, 92% { opacity: 1; }
+  }
+
+  @keyframes show-equation {
+    0%, 64%, 100% { opacity: 0; }
+    72%, 92% { opacity: 1; }
   }
 
   @keyframes dashes {
@@ -623,72 +602,19 @@
   }
 
   @keyframes sled-run {
-    0% {
-      transform: translate(0, 0) rotate(-2deg);
-      opacity: 0;
-    }
-    5% {
-      opacity: 1;
-    }
-    25% {
-      transform: translate(34px, 6px) rotate(0deg);
-    }
-    50% {
-      transform: translate(82px, 17px) rotate(3deg);
-    }
-    75% {
-      transform: translate(130px, 40px) rotate(8deg);
-    }
-    78% {
-      transform: translate(178px, 62px) rotate(12deg);
-      opacity: 1;
-    }
-    90% {
-      transform: translate(178px, 62px) rotate(12deg);
-      opacity: 1;
-    }
-    98%,
-    100% {
-      transform: translate(178px, 62px) rotate(12deg);
-      opacity: 0;
-    }
-  }
-
-  @keyframes juggle-a {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(14px);
-    }
-  }
-
-  @keyframes juggle-b {
-    0%,
-    100% {
-      transform: translateY(-12px);
-    }
-    50% {
-      transform: translateY(2px);
-    }
+    0%, 12% { transform: translate(0, 0) rotate(-2deg); }
+    25% { transform: translate(28px, 4px); }
+    40% { transform: translate(70px, 14px) rotate(7deg); }
+    55% { transform: translate(124px, 32px) rotate(14deg); }
+    72%, 100% { transform: translate(182px, 56px) rotate(15deg); }
+    0%, 100% { opacity: 0; }
+    9%, 88% { opacity: 1; }
   }
 
   @keyframes rise {
-    0% {
-      transform: translateY(0) scale(0.6);
-      opacity: 0;
-    }
-    20% {
-      opacity: 0.9;
-    }
-    65% {
-      opacity: 0.8;
-    }
-    100% {
-      transform: translateY(-58px) scale(1.15);
-      opacity: 0;
-    }
+    0% { transform: translateY(0) scale(0.65); opacity: 0; }
+    8%, 18% { opacity: 0.9; }
+    31%, 100% { transform: translateY(-58px) scale(1.15); opacity: 0; }
   }
 
   @keyframes toss {
@@ -759,17 +685,16 @@
     }
   }
 
+  .scene:not(.playing) * {
+    animation-play-state: paused;
+  }
+
+  .scene.still * {
+    animation: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .plane,
-    .speed path,
-    .sled-run,
-    .b0,
-    .b1,
-    .bubble,
-    .toss,
-    .boom,
-    .dna,
-    .climber {
+    .scene * {
       animation: none !important;
     }
   }
