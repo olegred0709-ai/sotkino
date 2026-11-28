@@ -1,0 +1,190 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Соткино 2.0 — новая дизайн-система
+   Молочная бумага, графит, оранжевый акцент, тетрадная сетка.
+   Все классы и токены новой системы живут под .sn, чтобы не ломать
+   существующие страницы во время постепенного редизайна.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.sn {
+  --sn-paper: #f7f6f2;
+  --sn-paper-2: #f0efe9;
+  --sn-white: #fcfbf8;
+  --sn-ink: #171717;
+  --sn-ink-2: #2e2d2a;
+  --sn-orange: #ff6036;
+  --sn-orange-ink: #c7471e;
+  --sn-orange-soft: rgba(255, 96, 54, 0.1);
+  --sn-grid: #dad9d3;
+  --sn-grid-strong: #c9c8c1;
+  --sn-muted: #605e57;
+  --sn-dim: #6f6d66;
+  --sn-line: rgba(23, 23, 23, 0.14);
+  --sn-line-strong: rgba(23, 23, 23, 0.28);
+  --sn-display: 'Golos Text', system-ui, sans-serif;
+  --sn-body: 'Golos Text', system-ui, sans-serif;
+  --sn-mono: 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --sn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sn-ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --sn-header: 78px;
+
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sn-paper);
+  color: var(--sn-ink);
+  font-family: var(--sn-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body:has(.sn) {
+  background: #f7f6f2;
+}
+
+.sn *,
+.sn *::before,
+.sn *::after {
+  box-sizing: border-box;
+}
+
+.sn ::selection {
+  background: var(--sn-orange);
+  color: #fff;
+}
+
+.sn a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sn button {
+  font: inherit;
+  color: inherit;
+}
+
+.sn img,
+.sn svg,
+.sn canvas {
+  display: block;
+  max-width: 100%;
+}
+
+.sn h1,
+.sn h2,
+.sn h3,
+.sn h4,
+.sn p,
+.sn figure,
+.sn blockquote {
+  margin: 0;
+}
+
+.sn h1,
+.sn h2,
+.sn h3,
+.sn h4 {
+  font-family: var(--sn-display);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+}
+
+.sn a:focus-visible,
+.sn button:focus-visible,
+.sn summary:focus-visible {
+  outline: 2px solid var(--sn-orange);
+  outline-offset: 4px;
+}
+
+.sn input:focus-visible {
+  outline: none;
+}
+
+.sn-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.sn-container {
+  width: min(1280px, 100% - 64px);
+  margin-inline: auto;
+}
+
+.sn-mono {
+  font-family: var(--sn-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sn-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sn-muted);
+}
+
+.sn-label::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--sn-orange);
+}
+
+.sn-rule {
+  height: 1px;
+  background: var(--sn-grid);
+  border: 0;
+  margin: 0;
+}
+
+.sn-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s var(--sn-ease),
+    transform 0.8s var(--sn-ease);
+  transition-delay: var(--sn-delay, 0ms);
+}
+
+.sn-reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .sn-container {
+    width: calc(100% - 40px);
+  }
+}
+
+@media (max-width: 560px) {
+  .sn-container {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn *,
+  .sn *::before,
+  .sn *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .sn-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,30 @@
+import '@fontsource/unbounded/cyrillic-500.css';
+import '@fontsource/unbounded/latin-500.css';
+import '@fontsource/unbounded/cyrillic-600.css';
+import '@fontsource/unbounded/latin-600.css';
+import '@fontsource/unbounded/cyrillic-700.css';
+import '@fontsource/unbounded/latin-700.css';
+import '@fontsource/unbounded/cyrillic-800.css';
+import '@fontsource/unbounded/latin-800.css';
+import '@fontsource/unbounded/cyrillic-900.css';
+import '@fontsource/unbounded/latin-900.css';
+import '@fontsource/golos-text/cyrillic-400.css';
+import '@fontsource/golos-text/latin-400.css';
+import '@fontsource/golos-text/cyrillic-500.css';
+import '@fontsource/golos-text/latin-500.css';
+import '@fontsource/golos-text/cyrillic-600.css';
+import '@fontsource/golos-text/latin-600.css';
+import '@fontsource/golos-text/cyrillic-700.css';
+import '@fontsource/golos-text/latin-700.css';
+import '@fontsource/golos-text/cyrillic-800.css';
+import '@fontsource/golos-text/latin-800.css';
+import '@fontsource/golos-text/cyrillic-900.css';
+import '@fontsource/golos-text/latin-900.css';
+import './app.css';
+import './styles/new.css';
+import { mount } from 'svelte';
+import App from './App.svelte';
+
+const app = mount(App, { target: document.getElementById('app')! });
+
+export default app;
