@@ -379,7 +379,7 @@
     }
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 960px) {
     .desktop {
       display: none;
     }
