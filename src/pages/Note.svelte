@@ -15,6 +15,7 @@
   const next = $derived(index >= 0 ? siblings[index + 1] : undefined);
 
   let copied = $state('');
+  let pngBusy = $state(false);
 
   function copyValue(value: string, key: string): void {
     void navigator.clipboard?.writeText(value).catch(() => undefined);
@@ -24,6 +25,35 @@
 
   function printNote(): void {
     window.print();
+  }
+
+  async function downloadPng(): Promise<void> {
+    if (!note || pngBusy) return;
+    pngBusy = true;
+    try {
+      const image = new Image();
+      image.src = note.image;
+      await image.decode();
+      const scale = 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = 1400 * scale;
+      canvas.height = 1980 * scale;
+      const context = canvas.getContext('2d');
+      if (!context) return;
+      context.fillStyle = '#F7F6F2';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `sotkino-${note.slug}.png`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } finally {
+      pngBusy = false;
+    }
   }
 
   function host(url: string): string {
@@ -69,7 +99,6 @@
               <span class="dim">{note.updated}</span>
             </div>
             <div class="actions">
-              <Button size="sm" arrow onclick={printNote}>Распечатать</Button>
               <Button size="sm" variant="ghost" href={href(`/theory/${subject}`)}>Подробная теория</Button>
               <Button size="sm" variant="ghost" href={href(`/trainer/${subject}`)}>К заданиям</Button>
             </div>
@@ -83,10 +112,37 @@
       </div>
     </section>
 
-    <section class="body">
-      <div class="sn-container layout">
-        <article class="sheet">
-          <p class="intro">{note.intro}</p>
+  <section class="poster-section" aria-labelledby="poster-title">
+    <div class="sn-container">
+      <div class="poster-head">
+        <div>
+          <span class="sn-label">конспект-картинка</span>
+          <h2 id="poster-title">Готовый постер</h2>
+          <p>Одна страница со всеми формулами. Можно скачать PNG или SVG, открыть отдельно и распечатать.</p>
+        </div>
+        <div class="poster-actions">
+          <Button size="sm" arrow onclick={downloadPng} disabled={pngBusy}>{pngBusy ? 'Готовим PNG…' : 'Скачать PNG'}</Button>
+          <a class="poster-link" href={note.image} download={`sotkino-${note.slug}.svg`}>Скачать SVG</a>
+          <a class="poster-link" href={note.image} target="_blank" rel="noopener noreferrer">Открыть картинку</a>
+          <Button size="sm" variant="ghost" onclick={printNote}>Распечатать</Button>
+        </div>
+      </div>
+
+      <figure class="poster-frame">
+        <img src={note.image} alt={`Конспект-картинка: ${note.title}. ${note.subtitle}`} />
+        <figcaption class="sn-mono">SVG · 1400 × 1980 · по материалам ФИПИ-2026</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="body">
+    <div class="sn-container layout">
+      <article class="sheet">
+        <div class="text-head">
+          <span class="sn-label">текстовая версия</span>
+          <h2>Тот же конспект текстом</h2>
+        </div>
+        <p class="intro">{note.intro}</p>
 
           {#each note.blocks as block, i (block.id)}
             <section class="block" id={block.id}>
@@ -254,6 +310,91 @@
 {/if}
 
 <style>
+  .poster-section {
+    padding: 30px 0 38px;
+    border-bottom: 1px solid var(--sn-grid);
+    background: var(--sn-paper);
+  }
+
+  .poster-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 18px;
+  }
+
+  .poster-head h2 {
+    margin: 6px 0 6px;
+    font-size: clamp(24px, 3vw, 34px);
+  }
+
+  .poster-head p {
+    max-width: 54ch;
+    font-size: var(--sn-small);
+    line-height: 1.5;
+    color: var(--sn-muted);
+  }
+
+  .poster-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px 16px;
+    flex: none;
+  }
+
+  .poster-link {
+    padding: 8px 0;
+    font-family: var(--sn-mono);
+    font-size: var(--sn-small);
+    letter-spacing: 0.04em;
+    color: var(--sn-muted);
+    text-decoration: underline;
+    text-decoration-color: var(--sn-grid-strong);
+    text-underline-offset: 4px;
+    transition: color 0.2s;
+  }
+
+  .poster-link:hover {
+    color: var(--sn-orange-ink);
+    text-decoration-color: currentColor;
+  }
+
+  .poster-frame {
+    max-width: 940px;
+    margin: 0 auto;
+    border: 1px solid var(--sn-grid-strong);
+    background: #ffffff;
+  }
+
+  .poster-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .poster-frame figcaption {
+    padding: 8px 12px;
+    border-top: 1px solid var(--sn-grid);
+    color: var(--sn-dim);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .text-head {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--sn-grid);
+  }
+
+  .text-head h2 {
+    margin-top: 6px;
+    font-size: clamp(22px, 2.6vw, 30px);
+  }
+
   .hero {
     padding: 26px 0 34px;
     border-bottom: 1px solid var(--sn-grid);
@@ -762,6 +903,16 @@
   }
 
   @media (max-width: 1000px) {
+    .poster-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .poster-actions {
+      justify-content: flex-start;
+    }
+
     .hero-grid {
       grid-template-columns: 1fr;
     }
@@ -827,37 +978,39 @@
 
   @media print {
     :global(.sn-header),
-    :global(.sn-footer),
-    :global(.read-progress) {
+    :global(.sn-footer) {
       display: none !important;
     }
 
-    .hero {
-      padding: 0 0 16px;
-      border-bottom: 1px solid #000;
-    }
-
-    .body {
-      padding: 16px 0 0;
-    }
-
-    .layout {
-      display: block;
-    }
-
+    .hero,
+    .poster-head,
+    .body,
     .side,
     .actions,
     .tags,
-    .copy {
+    .copy,
+    .sheet-footer,
+    .next {
       display: none !important;
     }
 
-    .block {
-      break-inside: avoid;
+    .poster-section {
+      padding: 0;
+      border: 0;
+      background: #ffffff;
     }
 
-    .sheet-footer,
-    .next {
+    .poster-frame {
+      max-width: none;
+      margin: 0;
+      border: 0;
+    }
+
+    .poster-frame img {
+      width: 100%;
+    }
+
+    .poster-frame figcaption {
       display: none;
     }
   }

@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1980" viewBox="0 0 1400 1980" role="img" aria-labelledby="title desc">
+  <title id="title">Конспект: анализ, геометрия и вероятность</title>
+  <desc id="desc">Визуальная шпаргалка: тригонометрия, производная, планиметрия, стереометрия, вероятность и статистика.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#E2E0D8" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1400" height="1980" fill="#F7F6F2"/>
+  <rect width="1400" height="1980" fill="url(#grid)" opacity="0.55"/>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="80" y="88" font-size="28" font-weight="800" letter-spacing="1.5" fill="#171717">СОТКИНО</text>
+    <rect x="260" y="66" width="13" height="13" fill="#FF6036"/>
+    <text x="1320" y="86" text-anchor="end" font-size="15" letter-spacing="3" fill="#6F6D66">КОНСПЕКТ · 02 / 06</text>
+
+    <g opacity="0.10" fill="none" stroke="#171717" stroke-width="3">
+      <circle cx="1165" cy="220" r="118"/>
+      <path d="M1047 220H1283M1165 102V338"/>
+      <path d="M1165 220L1248 162" stroke="#FF6036" stroke-width="5"/>
+    </g>
+
+    <text x="80" y="190" font-size="62" font-weight="900" letter-spacing="-2.5" fill="#171717">Анализ, геометрия</text>
+    <text x="80" y="256" font-size="62" font-weight="900" letter-spacing="-2.5" fill="#171717">и вероятность</text>
+    <text x="80" y="304" font-size="20" fill="#605E57">Тригонометрия · производная · планиметрия · стереометрия · вероятность</text>
+    <line x1="80" y1="340" x2="1320" y2="340" stroke="#171717" stroke-width="2"/>
+  </g>
+
+  <!-- 01 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="376" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="376" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="414" font-size="13" letter-spacing="2.4" fill="#C7471E">01 · ТРИГОНОМЕТРИЯ</text>
+    <text x="104" y="454" font-size="27" font-weight="700" fill="#171717">Тождества</text>
+    <line x1="104" y1="474" x2="656" y2="474" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="18" fill="#171717">
+      <text x="104" y="512">sin²α + cos²α = 1</text>
+      <text x="104" y="546">tg α = sin α / cos α</text>
+      <text x="104" y="580">1 + tg²α = 1 / cos²α</text>
+      <text x="104" y="614">sin 2α = 2 sin α cos α</text>
+      <text x="104" y="648">cos 2α = cos²α − sin²α</text>
+    </g>
+    <text x="104" y="690" font-size="14" fill="#6F6D66">sin(α ± β) = sin α cos β ± cos α sin β</text>
+    <text x="104" y="716" font-size="14" fill="#6F6D66">cos(α ± β) = cos α cos β ∓ sin α sin β</text>
+  </g>
+
+  <!-- 02 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="376" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="376" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="414" font-size="13" letter-spacing="2.4" fill="#C7471E">02 · УРАВНЕНИЯ</text>
+    <text x="744" y="454" font-size="27" font-weight="700" fill="#171717">Тригонометрические уравнения</text>
+    <line x1="744" y1="474" x2="1296" y2="474" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="16" fill="#171717">
+      <text x="744" y="512">sin x = a ⇒ x = (−1)ⁿ arcsin a + πn</text>
+      <text x="744" y="545">cos x = a ⇒ x = ± arccos a + 2πk</text>
+      <text x="744" y="578">tg x = a ⇒ x = arctg a + πk</text>
+      <text x="744" y="611">|a| ≤ 1 для sin x и cos x</text>
+      <text x="744" y="644">2 sin x = 1 ⇒ x = (−1)ⁿ π/6 + πn</text>
+    </g>
+    <text x="744" y="690" font-size="13" fill="#6F6D66">Не сокращай на sin x или cos x — теряются корни.</text>
+    <g fill="none" stroke="#171717" stroke-width="1.5">
+      <circle cx="1240" cy="700" r="38"/>
+      <path d="M1202 700H1278M1240 662V738"/>
+      <path d="M1240 700L1267 673" stroke="#FF6036" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- 03 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="798" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="798" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="836" font-size="13" letter-spacing="2.4" fill="#C7471E">03 · ПРОИЗВОДНАЯ</text>
+    <text x="104" y="876" font-size="27" font-weight="700" fill="#171717">Таблица и правила</text>
+    <line x1="104" y1="896" x2="656" y2="896" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="17" fill="#171717">
+      <text x="104" y="934">(xⁿ)′ = n · xⁿ⁻¹</text>
+      <text x="104" y="967">(sin x)′ = cos x</text>
+      <text x="104" y="1000">(cos x)′ = −sin x</text>
+      <text x="104" y="1033">(eˣ)′ = eˣ · (ln x)′ = 1/x</text>
+      <text x="104" y="1066">(uv)′ = u′v + uv′</text>
+      <text x="104" y="1099">(u/v)′ = (u′v − uv′) / v²</text>
+      <text x="104" y="1132">(f(g(x)))′ = f′(g(x)) · g′(x)</text>
+    </g>
+    <text x="104" y="1170" font-size="14" fill="#6F6D66">f′ &gt; 0 — возрастает · f′ &lt; 0 — убывает · f′ = 0 — экстремум</text>
+  </g>
+
+  <!-- 04 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="798" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="798" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="836" font-size="13" letter-spacing="2.4" fill="#C7471E">04 · ПЛАНИМЕТРИЯ</text>
+    <text x="744" y="876" font-size="27" font-weight="700" fill="#171717">Треугольники и круг</text>
+    <line x1="744" y1="896" x2="1296" y2="896" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="17" fill="#171717">
+      <text x="744" y="934">S = ½ · a · h</text>
+      <text x="744" y="967">S = ½ · a · b · sin γ</text>
+      <text x="744" y="1000">c² = a² + b² − 2ab cos γ</text>
+      <text x="744" y="1033">a / sin α = b / sin β = 2R</text>
+      <text x="744" y="1066">S круга = πR² · C = 2πR</text>
+      <text x="744" y="1099">S сектора = πR² · α / 360°</text>
+    </g>
+    <g fill="none" stroke="#171717" stroke-width="2">
+      <path d="M1170 1160 L1250 1020 L1290 1160 Z"/>
+      <path d="M1170 1160 L1290 1160" stroke="#FF6036" stroke-width="3"/>
+      <path d="M1210 1160 V1070" stroke="#6F6D66" stroke-width="1.5" stroke-dasharray="4 4"/>
+    </g>
+    <text x="1148" y="1180" font-size="12" fill="#6F6D66">a</text>
+    <text x="1276" y="1190" font-size="12" fill="#6F6D66">h</text>
+  </g>
+
+  <!-- 05 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="1220" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="1220" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="1258" font-size="13" letter-spacing="2.4" fill="#C7471E">05 · СТЕРЕОМЕТРИЯ</text>
+    <text x="104" y="1298" font-size="27" font-weight="700" fill="#171717">Объёмы и площади</text>
+    <line x1="104" y1="1318" x2="656" y2="1318" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="17" fill="#171717">
+      <text x="104" y="1356">V параллелепипеда = abc</text>
+      <text x="104" y="1389">V призмы = Sосн · h</text>
+      <text x="104" y="1422">V пирамиды = ⅓ · Sосн · h</text>
+      <text x="104" y="1455">V цилиндра = πR²h</text>
+      <text x="104" y="1488">V конуса = ⅓πR²h</text>
+      <text x="104" y="1521">V шара = 4/3 · πR³</text>
+      <text x="104" y="1554">S сферы = 4πR²</text>
+    </g>
+    <text x="104" y="1590" font-size="13" fill="#6F6D66">Все линейные размеры — в одних единицах.</text>
+  </g>
+
+  <!-- 06 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="1220" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="1220" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="1258" font-size="13" letter-spacing="2.4" fill="#C7471E">06 · ВЕРОЯТНОСТЬ</text>
+    <text x="744" y="1298" font-size="27" font-weight="700" fill="#171717">Вероятность и статистика</text>
+    <line x1="744" y1="1318" x2="1296" y2="1318" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="17" fill="#171717">
+      <text x="744" y="1356">P(A) = m / n</text>
+      <text x="744" y="1389">P(Ā) = 1 − P(A)</text>
+      <text x="744" y="1422">P(A∪B) = P(A) + P(B)</text>
+      <text x="744" y="1455">P(A∩B) = P(A) · P(B)</text>
+      <text x="744" y="1488">P(хотя бы один) = 1 − P(ни одного)</text>
+      <text x="744" y="1521">среднее = сумма / n</text>
+      <text x="744" y="1554">медиана · мода · размах</text>
+    </g>
+    <text x="744" y="1590" font-size="13" fill="#6F6D66">Сложение — для несовместных, умножение — для независимых.</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <line x1="80" y1="1690" x2="1320" y2="1690" stroke="#171717" stroke-width="2"/>
+    <text x="80" y="1734" font-size="15" font-weight="700" fill="#171717">СОТКИНО · КОНСПЕКТЫ</text>
+    <text x="80" y="1762" font-size="13" fill="#6F6D66">По материалам навигатора ФИПИ-2026 и школьной программы. Проверяй формулы по учебнику.</text>
+    <text x="1320" y="1734" text-anchor="end" font-size="13" fill="#6F6D66">Анализ и геометрия · 02 / 06</text>
+    <rect x="1260" y="1748" width="60" height="6" fill="#FF6036"/>
+  </g>
+</svg>

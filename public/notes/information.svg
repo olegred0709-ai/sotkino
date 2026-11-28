@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1980" viewBox="0 0 1400 1980" role="img" aria-labelledby="title desc">
+  <title id="title">Конспект: информация, системы счисления, логика</title>
+  <desc id="desc">Визуальная шпаргалка: единицы информации, формулы Хартли и Шеннона, кодирование, перевод чисел и алгебра логики.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#E2E0D8" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1400" height="1980" fill="#F7F6F2"/>
+  <rect width="1400" height="1980" fill="url(#grid)" opacity="0.55"/>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="80" y="88" font-size="28" font-weight="800" letter-spacing="1.5" fill="#171717">СОТКИНО</text>
+    <rect x="260" y="66" width="13" height="13" fill="#FF6036"/>
+    <text x="1320" y="86" text-anchor="end" font-size="15" letter-spacing="3" fill="#6F6D66">КОНСПЕКТ · 05 / 06</text>
+
+    <g opacity="0.10" font-family="'Courier New', monospace" font-size="42" font-weight="700" fill="#171717">
+      <text x="1040" y="150">0101</text>
+      <text x="1180" y="210">1010</text>
+      <text x="1040" y="270">1100</text>
+      <text x="1180" y="330">0011</text>
+    </g>
+
+    <text x="80" y="190" font-size="62" font-weight="900" letter-spacing="-2.5" fill="#171717">Информация, системы</text>
+    <text x="80" y="256" font-size="62" font-weight="900" letter-spacing="-2.5" fill="#171717">счисления, логика</text>
+    <text x="80" y="304" font-size="20" fill="#605E57">Биты и байты · Хартли и Шеннон · кодирование · переводы · алгебра логики</text>
+    <line x1="80" y1="340" x2="1320" y2="340" stroke="#171717" stroke-width="2"/>
+  </g>
+
+  <!-- 01 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="376" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="376" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="414" font-size="13" letter-spacing="2.4" fill="#C7471E">01 · ЕДИНИЦЫ</text>
+    <text x="104" y="454" font-size="27" font-weight="700" fill="#171717">Биты и байты</text>
+    <line x1="104" y1="474" x2="656" y2="474" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="18" fill="#171717">
+      <text x="104" y="512">1 бит = 0 или 1</text>
+      <text x="104" y="546">1 байт = 8 бит</text>
+      <text x="104" y="580">1 Кбайт = 1024 байта = 2¹⁰</text>
+      <text x="104" y="614">1 Мбайт = 1024 Кбайта = 2²⁰</text>
+      <text x="104" y="648">1 Гбайт = 1024 Мбайта = 2³⁰</text>
+    </g>
+    <text x="104" y="690" font-size="14" fill="#6F6D66">Время передачи = объём / скорость.</text>
+    <text x="104" y="716" font-size="14" fill="#6F6D66">Сначала переведи обе величины в одни единицы.</text>
+    <g fill="#FF6036">
+      <rect x="500" y="700" width="14" height="14"/><rect x="522" y="700" width="14" height="14"/>
+      <rect x="544" y="700" width="14" height="14"/><rect x="566" y="700" width="14" height="14"/>
+      <rect x="588" y="700" width="14" height="14"/><rect x="610" y="700" width="14" height="14"/>
+    </g>
+  </g>
+
+  <!-- 02 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="376" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="376" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="414" font-size="13" letter-spacing="2.4" fill="#C7471E">02 · КОЛИЧЕСТВО</text>
+    <text x="744" y="454" font-size="27" font-weight="700" fill="#171717">Сколько информации?</text>
+    <line x1="744" y1="474" x2="1296" y2="474" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="18" fill="#171717">
+      <text x="744" y="512">N = 2ⁱ</text>
+      <text x="744" y="546">I = log₂ N</text>
+      <text x="744" y="580">I = K · i</text>
+      <text x="744" y="614">H = −Σ pᵢ log₂ pᵢ</text>
+    </g>
+    <text x="744" y="656" font-size="14" fill="#6F6D66">N — мощность алфавита, i — вес символа, K — число символов.</text>
+    <text x="744" y="682" font-size="14" fill="#6F6D66">Формула Шеннона — для неравновероятных событий.</text>
+    <g fill="none" stroke="#171717" stroke-width="2">
+      <circle cx="1190" cy="700" r="40"/>
+      <path d="M1190 660V740M1150 700H1230"/>
+      <path d="M1190 700L1220 680" stroke="#FF6036" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- 03 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="798" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="798" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="836" font-size="13" letter-spacing="2.4" fill="#C7471E">03 · КОДИРОВАНИЕ</text>
+    <text x="104" y="876" font-size="27" font-weight="700" fill="#171717">Текст, картинка, звук</text>
+    <line x1="104" y1="896" x2="656" y2="896" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="17" fill="#171717">
+      <text x="104" y="934">текст: I = K · i</text>
+      <text x="104" y="967">изображение: V = W · H · i</text>
+      <text x="104" y="1000">звук: V = f · t · i · k</text>
+      <text x="104" y="1033">N = 2ⁱ — число цветов</text>
+      <text x="104" y="1066">глубина цвета — бит на пиксель</text>
+      <text x="104" y="1099">частота дискретизации — Гц</text>
+    </g>
+    <text x="104" y="1141" font-size="14" fill="#6F6D66">k — число каналов. Для stereo k = 2.</text>
+    <g fill="none" stroke="#171717" stroke-width="1.5">
+      <rect x="480" y="1080" width="60" height="60" fill="#F7F6F2"/>
+      <rect x="550" y="1080" width="60" height="60" fill="#F7F6F2"/>
+      <rect x="480" y="1150" width="60" height="60" fill="#F7F6F2"/>
+      <rect x="550" y="1150" width="60" height="60" fill="#FF6036" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- 04 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="798" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="798" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="836" font-size="13" letter-spacing="2.4" fill="#C7471E">04 · СИСТЕМЫ СЧИСЛЕНИЯ</text>
+    <text x="744" y="876" font-size="27" font-weight="700" fill="#171717">Переводы</text>
+    <line x1="744" y1="896" x2="1296" y2="896" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="17" fill="#171717">
+      <text x="744" y="934">N = aₙpⁿ + … + a₀p⁰</text>
+      <text x="744" y="967">1011₂ = 11₁₀</text>
+      <text x="744" y="1000">156₁₀ = 9C₁₆</text>
+      <text x="744" y="1033">2 → 8: группы по 3 бита</text>
+      <text x="744" y="1066">2 → 16: группы по 4 бита</text>
+      <text x="744" y="1099">A = 10, B = 11, … F = 15</text>
+    </g>
+    <text x="744" y="1141" font-size="14" fill="#6F6D66">Из десятичной — деление с остатком, остатки снизу вверх.</text>
+  </g>
+
+  <!-- 05 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="1220" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="1220" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="1258" font-size="13" letter-spacing="2.4" fill="#C7471E">05 · ЛОГИКА</text>
+    <text x="104" y="1298" font-size="27" font-weight="700" fill="#171717">Операции</text>
+    <line x1="104" y1="1318" x2="656" y2="1318" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="14" fill="#171717">
+      <text x="104" y="1354">A  B   ¬A   A∧B   A∨B   A→B</text>
+      <text x="104" y="1384">0  0    1     0      0      1</text>
+      <text x="104" y="1414">0  1    1     0      1      1</text>
+      <text x="104" y="1444">1  0    0     0      1      0</text>
+      <text x="104" y="1474">1  1    0     1      1      1</text>
+    </g>
+    <line x1="104" y1="1492" x2="656" y2="1492" stroke="#DAD9D3"/>
+    <text x="104" y="1524" font-size="14" fill="#6F6D66">A → B ложно только при A = 1, B = 0.</text>
+    <text x="104" y="1550" font-size="14" fill="#6F6D66">A ⊕ B истинно, когда ровно одно истинно.</text>
+    <text x="104" y="1580" font-size="14" fill="#6F6D66">Приоритет: ¬ → ∧ → ∨ → → → ↔.</text>
+  </g>
+
+  <!-- 06 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="1220" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="1220" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="1258" font-size="13" letter-spacing="2.4" fill="#C7471E">06 · ЗАКОНЫ</text>
+    <text x="744" y="1298" font-size="27" font-weight="700" fill="#171717">Алгебра логики</text>
+    <line x1="744" y1="1318" x2="1296" y2="1318" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="17" fill="#171717">
+      <text x="744" y="1356">¬(A ∧ B) = ¬A ∨ ¬B</text>
+      <text x="744" y="1389">¬(A ∨ B) = ¬A ∧ ¬B</text>
+      <text x="744" y="1422">A → B = ¬A ∨ B</text>
+      <text x="744" y="1455">A ↔ B = (A ∧ B) ∨ (¬A ∧ ¬B)</text>
+      <text x="744" y="1488">A ∨ (A ∧ B) = A</text>
+      <text x="744" y="1521">A ∧ ¬A = 0</text>
+      <text x="744" y="1554">A ∨ ¬A = 1</text>
+    </g>
+    <text x="744" y="1590" font-size="13" fill="#6F6D66">Сомневаешься — построй таблицу истинности.</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <line x1="80" y1="1690" x2="1320" y2="1690" stroke="#171717" stroke-width="2"/>
+    <text x="80" y="1734" font-size="15" font-weight="700" fill="#171717">СОТКИНО · КОНСПЕКТЫ</text>
+    <text x="80" y="1762" font-size="13" fill="#6F6D66">По материалам навигатора ФИПИ-2026 и школьной программы. Проверяй формулы по учебнику.</text>
+    <text x="1320" y="1734" text-anchor="end" font-size="13" fill="#6F6D66">Информация и логика · 05 / 06</text>
+    <rect x="1260" y="1748" width="60" height="6" fill="#FF6036"/>
+  </g>
+</svg>

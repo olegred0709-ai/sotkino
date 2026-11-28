@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { NOTES, notesBySubject, totalNoteBlocks, type Note } from '../lib/learning/notes';
+  import { NOTES, notesBySubject, totalNoteBlocks } from '../lib/learning/notes';
   import { SUBJECTS, subjectById } from '../lib/data';
   import Crumbs from '../lib/new/Crumbs.svelte';
   import Button from '../lib/new/Button.svelte';
@@ -27,11 +27,6 @@
       count: notesBySubject(item.id).length,
     })),
   ]);
-
-  const preview = (note: Note): string[] =>
-    note.blocks
-      .flatMap((block) => block.formulas ?? block.rows?.map((row) => row.value) ?? [])
-      .slice(0, 3);
 </script>
 
 <svelte:head>
@@ -58,7 +53,7 @@
           <span class="sn-label">Шпаргалки</span>
           <h1>{subject ? `Конспекты: ${subjectById(subject)?.name ?? ''}` : 'Всё главное на одном листе'}</h1>
           <p class="lead">
-            Сжатые конспекты по ключевым темам ЕГЭ: только формулы, определения и алгоритмы. Открывайте перед пробником или распечатайте и повторяйте.
+            Конспекты-картинки по ключевым темам ЕГЭ: формулы, определения и алгоритмы на одном постере. Скачайте PNG или SVG, распечатайте и повторяйте.
           </p>
           <div class="hero-actions">
             <Button arrow href={href('/theory')}>Подробная теория</Button>
@@ -81,7 +76,7 @@
           <span class="sn-label">Библиотека</span>
           <h2>{subject ? `Шпаргалки: ${subjectById(subject)?.name ?? ''}` : 'Выбери конспект'}</h2>
         </div>
-        <p>Каждый конспект можно открыть целиком или распечатать: в нём есть кнопка «Распечатать».</p>
+        <p>Каждый конспект — готовый постер: PNG, SVG и текстовая версия. Открывается и печатается без потери качества.</p>
       </div>
 
       <nav class="filters" aria-label="Фильтр конспектов по предметам">
@@ -109,20 +104,20 @@
           <div class="cards">
             {#each group.notes as note (note.slug)}
               <a class="card" href={href(`/notes/${note.subject}/${note.slug}`)}>
-                <div class="card-top">
-                  <span class="sn-mono">{note.kicker}</span>
-                  <span class="sn-mono">{note.read}</span>
+                <div class="thumb">
+                  <img src={note.image} alt={`Конспект-картинка: ${note.title}`} loading="lazy" />
                 </div>
-                <h3>{note.title}</h3>
-                <p>{note.subtitle}</p>
-                <div class="preview">
-                  {#each preview(note) as line (line)}
-                    <span>{line}</span>
-                  {/each}
-                </div>
-                <div class="card-foot">
-                  <span class="sn-mono">{note.blocks.length} блоков · {note.tags.length} темы</span>
-                  <span class="go">Открыть →</span>
+                <div class="card-body">
+                  <div class="card-top">
+                    <span class="sn-mono">{note.kicker}</span>
+                    <span class="sn-mono">{note.read}</span>
+                  </div>
+                  <h3>{note.title}</h3>
+                  <p>{note.subtitle}</p>
+                  <div class="card-foot">
+                    <span class="sn-mono">{note.blocks.length} блоков · PNG / SVG</span>
+                    <span class="go">Открыть →</span>
+                  </div>
                 </div>
               </a>
             {/each}
@@ -314,15 +309,43 @@
   .card {
     display: flex;
     flex-direction: column;
-    padding: 18px;
     border: 1px solid var(--sn-grid);
     background: var(--sn-white);
     transition: border-color 0.2s, transform 0.25s var(--sn-ease);
+    overflow: hidden;
   }
 
   .card:hover {
     border-color: var(--sn-ink);
     transform: translateY(-2px);
+  }
+
+  .thumb {
+    position: relative;
+    height: 250px;
+    border-bottom: 1px solid var(--sn-grid);
+    background: var(--sn-paper-2);
+    overflow: hidden;
+  }
+
+  .thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.5s var(--sn-ease);
+  }
+
+  .card:hover .thumb img {
+    transform: scale(1.025);
+  }
+
+  .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 18px;
   }
 
   .card-top {
@@ -352,28 +375,11 @@
   }
 
   .card p {
+    flex: 1;
     margin-bottom: 14px;
     font-size: var(--sn-small);
     line-height: 1.5;
     color: var(--sn-muted);
-  }
-
-  .preview {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    flex: 1;
-    margin-bottom: 14px;
-    padding: 10px 12px;
-    background: var(--sn-paper-2);
-    border-left: 2px solid var(--sn-orange);
-  }
-
-  .preview span {
-    font-family: var(--sn-mono);
-    font-size: 11px;
-    line-height: 1.5;
-    color: var(--sn-ink-2);
   }
 
   .card-foot {
