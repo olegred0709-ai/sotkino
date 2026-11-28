@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { SUBJECTS, type SubjectId } from '../data';
+  import { formatVariant, progress, setVariant } from '../learning/progress.svelte';
   import { navigate } from '../router.svelte';
 
   let {
@@ -8,18 +10,21 @@
 
   let dialog: HTMLDialogElement;
   let value = $state('');
+  let subject = $state<SubjectId>('math');
   let error = $state('');
   let done = $state(false);
   let timer: ReturnType<typeof setTimeout> | undefined;
 
-  const formatted = $derived(value.replace(/(\d{4})(?=\d)/, '$1 '));
+  const formatted = $derived(formatVariant(value));
+  const subjectName = $derived(SUBJECTS.find((item) => item.id === subject)?.name ?? 'Математика');
 
   $effect(() => {
     if (!dialog) return;
     if (open && !dialog.open) {
       done = false;
       error = '';
-      value = '';
+      value = progress.variant;
+      subject = progress.variantSubject;
       dialog.showModal();
       setTimeout(() => dialog.querySelector<HTMLInputElement>('input')?.focus(), 40);
     } else if (!open && dialog.open) {
@@ -48,15 +53,11 @@
       error = 'Номер варианта состоит из 8 цифр';
       return;
     }
-    try {
-      localStorage.setItem('sotkino:variant', value);
-    } catch {
-      /* приватный режим — номер просто не сохранится */
-    }
+    setVariant(value, subject);
     done = true;
     timer = setTimeout(() => {
       onclose();
-      navigate('/trainer');
+      navigate(`/variant/${value}/${subject}`);
     }, 1100);
   }
 
@@ -77,7 +78,7 @@
         </span>
         <p class="sn-mono">Номер сохранён</p>
         <h2 id="variant-title">№ {formatted}</h2>
-        <p class="text">Открываем демо-тренажёр.</p>
+        <p class="text">Открываем вариант по предмету «{subjectName}».</p>
       </div>
     {:else}
       <header class="head">
@@ -89,9 +90,24 @@
       </header>
 
       <h2 id="variant-title">Войти по номеру варианта</h2>
-      <p class="text">Введи 8 цифр. Номер сохранится в этом браузере, затем откроется демо-тренажёр.</p>
+      <p class="text">Выбери предмет и введи 8 цифр. Номер сохранится в браузере, затем откроется мини-вариант.</p>
 
       <form onsubmit={submit}>
+        <span class="sn-mono field-label">предмет</span>
+        <div class="subject-row" role="group" aria-label="Предмет">
+          {#each SUBJECTS as item (item.id)}
+            <button
+              type="button"
+              class="subject-chip"
+              class:active={subject === item.id}
+              aria-pressed={subject === item.id}
+              onclick={() => (subject = item.id)}
+            >
+              {item.name}
+            </button>
+          {/each}
+        </div>
+
         <label class="sn-mono" for="variant-number">номер варианта</label>
         <div class="input-wrap" class:invalid={!!error}>
           <input
@@ -189,7 +205,42 @@
   }
 
   form {
-    margin-top: 28px;
+    margin-top: 24px;
+  }
+
+  .field-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--sn-dim);
+    font-size: 10px;
+  }
+
+  .subject-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 18px;
+  }
+
+  .subject-chip {
+    padding: 7px 11px;
+    border: 1px solid var(--sn-grid);
+    background: var(--sn-paper);
+    color: var(--sn-muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .subject-chip:hover {
+    border-color: var(--sn-ink);
+    color: var(--sn-ink);
+  }
+
+  .subject-chip.active {
+    border-color: var(--sn-ink);
+    background: var(--sn-ink);
+    color: var(--sn-paper);
   }
 
   label {

@@ -1,23 +1,60 @@
 import { tick } from 'svelte';
 
+export type SubjectId = 'math' | 'physics' | 'cs';
+
 export type Route =
   | { name: 'home' }
-  | { name: 'subject'; id: 'math' | 'physics' | 'cs' }
-  | { name: 'trainer' }
+  | { name: 'subject'; id: SubjectId }
+  | { name: 'trainer'; subject?: SubjectId; topic?: number; review?: boolean }
+  | { name: 'variant'; number: string; subject: SubjectId }
+  | { name: 'theory' }
+  | { name: 'theoryArticle'; id: SubjectId }
   | { name: 'dashboard' }
-  | { name: 'theory'; id: 'math' | 'physics' | 'cs' }
+  | { name: 'legal' }
   | { name: 'notfound' };
 
+const SUBJECTS: SubjectId[] = ['math', 'physics', 'cs'];
+
+const isSubject = (value: string | undefined): value is SubjectId =>
+  value === 'math' || value === 'physics' || value === 'cs';
+
 const parse = (hash: string): Route => {
-  const path = hash.replace(/^#\/?/, '').replace(/\/$/, '');
+  const path = hash.replace(/^#\/?/, '').replace(/\/+$/, '');
   if (!path) return { name: 'home' };
-  if (path === 'trainer') return { name: 'trainer' };
-  if (path === 'dashboard') return { name: 'dashboard' };
-  if (path === 'math' || path === 'physics' || path === 'cs') {
-    return { name: 'subject', id: path };
+
+  const parts = path.split('/');
+  const [head, second, third] = parts;
+
+  if (head === 'trainer') {
+    if (!second) return { name: 'trainer' };
+    if (!isSubject(second)) return { name: 'notfound' };
+    if (!third) return { name: 'trainer', subject: second };
+    if (third === 'review') return { name: 'trainer', subject: second, review: true };
+    const index = Number(third);
+    if (Number.isInteger(index) && index >= 0) {
+      return { name: 'trainer', subject: second, topic: index };
+    }
+    return { name: 'notfound' };
   }
-  const theory = path.match(/^theory\/(math|physics|cs)$/);
-  if (theory) return { name: 'theory', id: theory[1] as 'math' | 'physics' | 'cs' };
+
+  if (head === 'variant') {
+    if (second && /^\d{8}$/.test(second) && isSubject(third)) {
+      return { name: 'variant', number: second, subject: third };
+    }
+    return { name: 'notfound' };
+  }
+
+  if (head === 'theory') {
+    if (!second) return { name: 'theory' };
+    return isSubject(second) ? { name: 'theoryArticle', id: second } : { name: 'notfound' };
+  }
+
+  if (head === 'dashboard' && !second) return { name: 'dashboard' };
+  if (head === 'legal' && !second) return { name: 'legal' };
+  if (!second && SUBJECTS.includes(head as SubjectId)) {
+    return { name: 'subject', id: head as SubjectId };
+  }
+
   return { name: 'notfound' };
 };
 
@@ -41,9 +78,18 @@ export const navigate = (path: string): void => {
 export const href = (path: string): string => `#${path}`;
 
 export const isActive = (path: string): boolean => {
+  void nav.route;
   const current = location.hash || '#/';
   if (path === '/') return current === '#/' || current === '#' || current === '';
   return current.startsWith(`#${path}`);
+};
+
+export const currentSubject = (): SubjectId | undefined => {
+  const route = nav.route;
+  if (route.name === 'subject') return route.id;
+  if (route.name === 'trainer' || route.name === 'variant') return route.subject;
+  if (route.name === 'theoryArticle') return route.id;
+  return undefined;
 };
 
 export async function showHomeSection(id: string): Promise<void> {
@@ -56,7 +102,6 @@ export async function showHomeSection(id: string): Promise<void> {
 
   await tick();
   const section = document.getElementById(id);
-  section?.querySelector<HTMLElement>('[tabindex="-1"]')?.focus({ preventScroll: true });
   section?.scrollIntoView({
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
   });

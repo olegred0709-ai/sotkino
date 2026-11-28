@@ -12,8 +12,12 @@
     <div class="copy">
       <span class="sn-label">404</span>
       <h1>Такой страницы<br />нет.</h1>
-      <p>Похоже, она потерялась между формулами. Вернитесь на главную — там всё на месте.</p>
-      <Button arrow onclick={() => (location.hash = '#/')}>На главную</Button>
+      <p>Похоже, она потерялась между формулами. Вернись на главную — там всё на месте.</p>
+      <div class="actions">
+        <Button arrow onclick={() => (location.hash = '#/')}>На главную</Button>
+        <a class="text-link" href="#/trainer">Тренажёр</a>
+        <a class="text-link" href="#/theory">Теория</a>
+      </div>
     </div>
     <div class="art">
       <Character pose="think" height={420} label="Персонаж Соткино задумался" />
@@ -59,6 +63,26 @@
     align-items: flex-end;
     height: 460px;
     overflow: hidden;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+
+  .text-link {
+    padding: 8px 0;
+    color: var(--sn-muted);
+    font-size: var(--sn-small);
+    text-decoration: underline;
+    text-decoration-color: var(--sn-grid-strong);
+    text-underline-offset: 4px;
+  }
+
+  .text-link:hover {
+    color: var(--sn-ink);
   }
 
   .art :global(.sn-character) {

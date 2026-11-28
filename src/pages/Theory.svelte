@@ -1,7 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { subjectById, TRAINER_TASKS, type Subject } from '../lib/data';
-  import { href } from '../lib/router.svelte';
+  import { ARTICLES, ARTICLE_LIST } from '../lib/learning/theory';
+  import { subjectById } from '../lib/data';
+  import { tasksBySubject, tasksByTopic, TOTAL_TASKS } from '../lib/learning/tasks';
+  import { href, showHomeSection, type SubjectId } from '../lib/router.svelte';
   import Icon from '../lib/components/Icon.svelte';
   import TaskWidget from '../lib/new/TaskWidget.svelte';
   import Crumbs from '../lib/new/Crumbs.svelte';
@@ -11,203 +13,24 @@
   import PhysicsGraphic from '../lib/new/PhysicsGraphic.svelte';
   import InformaticsGraphic from '../lib/new/InformaticsGraphic.svelte';
 
-  let { id }: { id: 'math' | 'physics' | 'cs' } = $props();
+  let { id }: { id: SubjectId } = $props();
 
-  const subject = $derived(subjectById(id) as Subject);
-
-  const articles = {
-    math: {
-      kicker: 'Математика · Алгебра',
-      title: 'Логарифмы: как перестать их бояться',
-      intro:
-        'Логарифм выглядит как заклинание, но на самом деле это просто вопрос: «в какую степень возвести основание, чтобы получить число?». Разбираемся за девять минут.',
-      read: '9 мин',
-      level: 'Средний',
-      author: 'Команда Соткино',
-      updated: 'обновлено вчера',
-      sections: [
-        {
-          id: 'what',
-          h: 'Что такое логарифм',
-          p: [
-            'Запись logₐ b = c читается так: «в какую степень нужно возвести a, чтобы получить b?». Ответ — c.',
-            'Например, log₂ 8 = 3, потому что 2³ = 8. И всё. Никакой магии.',
-          ],
-          formula: 'logₐ b = c  ⇔  aᶜ = b,   a > 0, a ≠ 1, b > 0',
-        },
-        {
-          id: 'rules',
-          h: 'Три правила, которые решают 80% задач',
-          p: ['Эти свойства работают при положительных a, b и c, где a ≠ 1:'],
-          list: [
-            'logₐ(xy) = logₐx + logₐy — логарифм произведения.',
-            'logₐ(x/y) = logₐx − logₐy — логарифм частного.',
-            'logₐ xⁿ = n · logₐx — степень выносится вперёд.',
-          ],
-          note: 'Отдельно запомни: logₐ a = 1 и logₐ 1 = 0. Это экономит время на пробнике.',
-        },
-        {
-          id: 'example',
-          h: 'Разбираем задачу',
-          p: ['Решим уравнение log₂(x − 3) = 4. Сначала — ОДЗ: x − 3 > 0, значит x > 3.'],
-          steps: [
-            'По определению логарифма: x − 3 = 2⁴.',
-            'Считаем степень: 2⁴ = 16.',
-            'Получаем x − 3 = 16, откуда x = 19.',
-            'Проверяем ОДЗ: 19 > 3 — корень подходит.',
-          ],
-          finish: 'Ответ: 19. Одна строка определения — и задача решена.',
-        },
-        {
-          id: 'mistakes',
-          h: 'Где обычно ошибаются',
-          list: [
-            'Забывают ОДЗ и оставляют корень, при котором выражение под логарифмом отрицательное.',
-            'Путают logₐ(x + y) с logₐx + logₐy — так делать нельзя.',
-            'Считают 2⁴ как 8 или 16 — да, банально, но на экзамене это стоит баллов.',
-          ],
-        },
-        {
-          id: 'check',
-          h: 'Проверь себя',
-          p: ['Одна задача — ровно в формате ЕГЭ. Не подглядывай в разбор до ответа.'],
-          task: 0,
-        },
-      ],
-    },
-    physics: {
-      kicker: 'Физика · Электричество',
-      title: 'Закон Ома без магии',
-      intro:
-        'Почему лампочка не сгорает, а телефон заряжается? Всё начинается с трёх величин: напряжения, тока и сопротивления. Разберёмся, как они связаны.',
-      read: '7 мин',
-      level: 'База',
-      author: 'Команда Соткино',
-      updated: 'обновлено 3 дня назад',
-      sections: [
-        {
-          id: 'what',
-          h: 'Три героя: U, I, R',
-          p: [
-            'Напряжение U — это «давление» электрического поля. Измеряется в вольтах (В).',
-            'Сила тока I — сколько заряда проходит через проводник за секунду. Амперы (А).',
-            'Сопротивление R — насколько проводник мешает току. Омы (Ом).',
-          ],
-          formula: 'I = U / R',
-        },
-        {
-          id: 'rules',
-          h: 'Как это работает на практике',
-          p: [
-            'Если увеличить напряжение, ток вырастет. Если увеличить сопротивление, ток упадёт. Всё линейно — пока проводник не нагреется слишком сильно.',
-          ],
-          list: [
-            'U = I · R — удобно, когда ищешь напряжение.',
-            'R = U / I — когда нужно сопротивление.',
-            'Последовательное соединение: R = R₁ + R₂.',
-            'Параллельное: 1/R = 1/R₁ + 1/R₂.',
-          ],
-          note: 'При параллельном соединении общее сопротивление всегда меньше самого маленького из резисторов. Это хорошая проверка ответа.',
-        },
-        {
-          id: 'example',
-          h: 'Разбираем задачу',
-          p: ['Два резистора 6 Ом и 3 Ом соединены параллельно. Найдём общее сопротивление.'],
-          steps: [
-            'Запишем формулу: 1/R = 1/6 + 1/3.',
-            'Приведём к общему знаменателю: 1/6 + 2/6 = 3/6 = 1/2.',
-            'Перевернём: R = 2 Ом.',
-            'Проверка: 2 Ом меньше 3 Ом — всё сходится.',
-          ],
-          finish: 'Ответ: 2 Ом. Такие задачи решаются за минуту, если помнить формулу.',
-        },
-        {
-          id: 'mistakes',
-          h: 'Где обычно ошибаются',
-          list: [
-            'Складывают сопротивления при параллельном соединении — так нельзя.',
-            'Забывают перевести миллиамперы в амперы.',
-            'Путают напряжение и силу тока в формуле.',
-          ],
-        },
-        {
-          id: 'check',
-          h: 'Проверь себя',
-          p: ['Задача на параллельное соединение — прямо как на экзамене.'],
-          task: 1,
-        },
-      ],
-    },
-    cs: {
-      kicker: 'Информатика · Алгоритмы',
-      title: 'Рекурсия: функция, которая зовёт себя',
-      intro:
-        'Рекурсия кажется сложной, пока не увидишь в ней обычную матрёшку: задача разбирается на такую же, но меньше. Разберём на примерах и поймём, где она ломается.',
-      read: '8 мин',
-      level: 'Средний',
-      author: 'Команда Соткино',
-      updated: 'обновлено 5 дней назад',
-      sections: [
-        {
-          id: 'what',
-          h: 'Что такое рекурсия',
-          p: [
-            'Рекурсивная функция вызывает саму себя с более простым аргументом. Главное — должен быть базовый случай, где вызов прекращается.',
-            'Пример: факториал. n! = n · (n − 1)!, а 0! = 1. Вот и вся идея.',
-          ],
-          formula: 'fact(n) = n · fact(n − 1),   fact(0) = 1',
-        },
-        {
-          id: 'rules',
-          h: 'Два обязательных условия',
-          list: [
-            'Базовый случай — когда функция перестаёт вызывать себя.',
-            'Шаг к базовому случаю — аргумент должен уменьшаться (или приближаться к границе).',
-          ],
-          note: 'Если забыть базовый случай, программа упадёт с RecursionError. Это не «магия Python», а закончившаяся память стека.',
-        },
-        {
-          id: 'example',
-          h: 'Разбираем задачу',
-          p: ['Посчитаем fact(3) по шагам.'],
-          steps: [
-            'fact(3) = 3 · fact(2).',
-            'fact(2) = 2 · fact(1).',
-            'fact(1) = 1 · fact(0).',
-            'fact(0) = 1 — базовый случай. Возвращаемся: 1 → 1 → 2 → 6.',
-          ],
-          finish: 'Ответ: 6. Каждый вызов ждёт результата следующего — это и есть стек вызовов.',
-        },
-        {
-          id: 'mistakes',
-          h: 'Где обычно ошибаются',
-          list: [
-            'Забывают базовый случай — получают бесконечную рекурсию.',
-            'Меняют аргумент в неправильную сторону и не доходят до базы.',
-            'Считают, что рекурсия всегда медленнее цикла — не всегда, но стек стоит памяти.',
-          ],
-        },
-        {
-          id: 'check',
-          h: 'Проверь себя',
-          p: ['Задача на алгоритм — проверь, как ты читаешь условие.'],
-          task: 2,
-        },
-      ],
-    },
-  } as const;
-
-  const article = $derived(articles[id]);
-  const task = $derived(TRAINER_TASKS[id === 'math' ? 0 : id === 'physics' ? 1 : 2]!);
+  const article = $derived(ARTICLES[id]);
+  const subject = $derived(subjectById(id));
+  const taskTopic = $derived(
+    id === 'math' ? 'Логарифмы и степени' : id === 'physics' ? 'Постоянный ток' : 'Рекурсия',
+  );
+  const task = $derived(tasksByTopic(id, taskTopic)[0] ?? tasksBySubject(id)[0]);
+  const others = $derived(ARTICLE_LIST.filter((item) => item.subject !== id));
 
   let progress = $state(0);
   let articleEl: HTMLElement;
-  let copied = $state(false);
+  let copied = $state('');
 
-  function copyFormula(value: string): void {
+  function copyFormula(value: string, key: string): void {
     void navigator.clipboard?.writeText(value);
-    copied = true;
-    window.setTimeout(() => (copied = false), 1400);
+    copied = key;
+    window.setTimeout(() => (copied = ''), 1400);
   }
 
   onMount(() => {
@@ -241,8 +64,8 @@
       <Crumbs
         items={[
           { label: 'Главная', href: href('/') },
-          { label: subject.name, href: href(`/${id}`) },
-          { label: 'Теория' },
+          { label: 'Теория', href: href('/theory') },
+          { label: subject?.name ?? 'Конспект' },
         ]}
       />
 
@@ -260,7 +83,10 @@
         </div>
 
         <div class="art">
-          <div class="art-head"><span class="sn-mono">{id} / теория</span><span class="sn-mono">конспект</span></div>
+          <div class="art-head">
+            <span class="sn-mono">{subject?.name ?? id} / теория</span>
+            <span class="sn-mono">конспект</span>
+          </div>
           <div class="art-graphic">
             {#if id === 'math'}<MathGraphic active />
             {:else if id === 'physics'}<PhysicsGraphic active />
@@ -281,26 +107,26 @@
               <h2>{section.h}</h2>
             </div>
 
-            {#if 'p' in section && section.p}
+            {#if section.p}
               {#each section.p as paragraph (paragraph)}
                 <p class="p">{paragraph}</p>
               {/each}
             {/if}
 
-            {#if 'formula' in section && section.formula}
+            {#if section.formula}
               <div class="formula">
                 <span class="mono">{section.formula}</span>
                 <button
                   class="copy"
-                  aria-label={copied ? 'Формула скопирована' : 'Скопировать формулу'}
-                  onclick={() => copyFormula('formula' in section ? section.formula ?? '' : '')}
+                  aria-label={copied === section.id ? 'Формула скопирована' : 'Скопировать формулу'}
+                  onclick={() => copyFormula(section.formula ?? '', section.id)}
                 >
-                  <Icon name={copied ? 'check' : 'copy'} size={14} />
+                  <Icon name={copied === section.id ? 'check' : 'copy'} size={14} />
                 </button>
               </div>
             {/if}
 
-            {#if 'list' in section && section.list}
+            {#if section.list}
               <ul class="list">
                 {#each section.list as item (item)}
                   <li><span></span>{item}</li>
@@ -308,27 +134,27 @@
               </ul>
             {/if}
 
-            {#if 'note' in section && section.note}
+            {#if section.note}
               <div class="note">
                 <span class="sn-mono">важно</span>
                 <p>{section.note}</p>
               </div>
             {/if}
 
-            {#if 'steps' in section && section.steps}
+            {#if section.steps}
               <div class="steps">
                 {#each section.steps as step, j (step)}
                   <div class="step"><span class="sn-mono">0{j + 1}</span><p>{step}</p></div>
                 {/each}
-                {#if 'finish' in section && section.finish}
+                {#if section.finish}
                   <p class="finish">{section.finish}</p>
                 {/if}
               </div>
             {/if}
 
-            {#if 'task' in section}
+            {#if section.task && task}
               <div class="check-task">
-                <TaskWidget task={task} />
+                <TaskWidget {task} />
               </div>
             {/if}
           </section>
@@ -337,9 +163,9 @@
         <div class="article-footer">
           <div>
             <span class="sn-label">тема закрыта?</span>
-            <p>Закрепите её заданиями — тренажёр подберёт похожие.</p>
+            <p>Закрепи её заданиями — тренажёр подберёт задачи по этой теме.</p>
           </div>
-          <Button arrow onclick={() => (location.hash = '#/trainer')}>К заданиям</Button>
+          <Button arrow onclick={() => (location.hash = `#/trainer/${id}`)}>К заданиям</Button>
         </div>
       </article>
 
@@ -358,21 +184,24 @@
           <Character pose="wave" width={82} label="Персонаж Соткино" />
           <div>
             <strong>Не понял?</strong>
-            <p>Перечитайте блок или напишите нам — объясним иначе.</p>
-            <a href={href('/')}>Задать вопрос →</a>
+            <p>Перечитай блок или посмотри частые вопросы — там коротко о главном.</p>
+            <button class="coach-link" onclick={() => void showHomeSection('support')}>Задать вопрос →</button>
           </div>
         </div>
 
         <div class="related">
           <h3>Другие конспекты</h3>
-          {#each (['math', 'physics', 'cs'] as const).filter((s) => s !== id) as other (other)}
-            <a href={href(`/theory/${other}`)}><span>{subjectById(other)?.name}</span><span>→</span></a>
+          {#each others as other (other.subject)}
+            <a href={href(`/theory/${other.subject}`)}>
+              <span>{other.kicker}</span>
+              <span>→</span>
+            </a>
           {/each}
         </div>
 
         <div class="side-cta">
-          <span class="sn-mono">1 600+ заданий</span>
-          <p>Бесплатно, с разбором и прогрессом.</p>
+          <span class="sn-mono">{TOTAL_TASKS} заданий в банке</span>
+          <p>С проверкой, разбором и сохранением прогресса.</p>
           <Button size="sm" onclick={() => (location.hash = '#/trainer')}>В тренажёр</Button>
         </div>
       </aside>
@@ -765,12 +594,21 @@
     color: var(--sn-muted);
   }
 
-  .coach a {
+  .coach-link {
+    padding: 0;
+    border: 0;
+    background: none;
     font-family: var(--sn-mono);
     font-size: var(--sn-small);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--sn-orange-ink);
+    cursor: pointer;
+  }
+
+  .coach-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .related {
@@ -789,7 +627,7 @@
     justify-content: space-between;
     padding: 9px 0;
     border-top: 1px dashed var(--sn-grid);
-    font-size: 11px;
+    font-size: var(--sn-small);
     color: var(--sn-ink-2);
     transition: color 0.2s;
   }
@@ -805,7 +643,7 @@
 
   .side-cta p {
     margin: 5px 0 10px;
-    font-size: 11px;
+    font-size: var(--sn-small);
     line-height: 1.45;
     color: var(--sn-muted);
   }

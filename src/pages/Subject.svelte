@@ -1,13 +1,22 @@
 <script lang="ts">
-  import { subjectById, type Subject } from '../lib/data';
-  import { href } from '../lib/router.svelte';
+  import { subjectById, type Subject, type SubjectId } from '../lib/data';
+  import {
+    subjectStats,
+    topicStats,
+    wrongTasks,
+    nextTopic,
+    progress,
+    newVariantNumber,
+  } from '../lib/learning/progress.svelte';
+  import { SUBJECT_TASK_COUNT } from '../lib/learning/tasks';
+  import { href, navigate } from '../lib/router.svelte';
   import Button from '../lib/new/Button.svelte';
   import Ring from '../lib/new/Ring.svelte';
   import Crumbs from '../lib/new/Crumbs.svelte';
   import SceneMotionToggle from '../lib/new/SceneMotionToggle.svelte';
   import SubjectScene from '../lib/new/SubjectScene.svelte';
 
-  let { id }: { id: 'math' | 'physics' | 'cs' } = $props();
+  let { id }: { id: SubjectId } = $props();
 
   const subject = $derived(subjectById(id) as Subject);
   let filter = $state('Все');
@@ -15,10 +24,20 @@
   const topics = $derived(
     filter === 'Все' ? subject.topicsList : subject.topicsList.filter((t) => t.module === filter),
   );
-  const done = $derived(subject.topicsList.filter((t) => t.progress === 100).length);
-  const avgProgress = $derived(
-    Math.round(subject.topicsList.reduce((sum, t) => sum + t.progress, 0) / subject.topicsList.length),
+  const stats = $derived(subjectStats(id));
+  const goal = $derived(nextTopic(id));
+  const wrong = $derived(wrongTasks(id).length);
+  const done = $derived(
+    subject.topicsList.filter((topic) => {
+      const t = topicStats(id, topic.title);
+      return t.total > 0 && t.solved === t.total;
+    }).length,
   );
+  const avgProgress = $derived(stats.percent);
+  const startHref = $derived(
+    goal ? `/trainer/${id}/${subject.topicsList.indexOf(goal)}` : `/trainer/${id}`,
+  );
+  const goalStats = $derived(goal ? topicStats(id, goal.title) : null);
 
   const formulas: Record<string, string[]> = {
     math: ['sin²α + cos²α = 1', 'logₐ(xy) = logₐx + logₐy', 'x = (−b ± √D) / 2a', 'S = ½ab·sin γ'],
@@ -26,16 +45,10 @@
     cs: ['N = 2ⁱ', 'O(n log n)', 'A ∧ B = ¬(¬A ∨ ¬B)', 'F(n) = F(n−1) + F(n−2)'],
   };
 
-  const plan = [
-    { day: 'Сегодня', title: 'Повторить формулы', meta: '10 мин', done: true },
-    { day: 'Сегодня', title: 'Решить 10 задач', meta: '20 мин', done: false },
-    { day: 'Завтра', title: 'Мини-пробник', meta: '35 мин', done: false },
-    { day: 'Суббота', title: 'Разбор ошибок', meta: '15 мин', done: false },
-  ];
-
-  const nextTopic = $derived(
-    subject.topicsList.find((t) => t.progress < 100 && t.progress > 0)?.title ?? 'первую тему',
-  );
+  function openVariant(): void {
+    const number = progress.variant || newVariantNumber();
+    navigate(`/variant/${number}/${id}`);
+  }
 </script>
 
 <svelte:head>
@@ -56,15 +69,17 @@
           <p class="lead">{subject.description}</p>
 
           <div class="actions">
-            <Button arrow onclick={() => (location.hash = '#/trainer')}>Начать подготовку</Button>
-            <Button variant="ghost" onclick={() => (location.hash = `#/theory/${id}`)}>Смотреть теорию</Button>
+            <Button arrow onclick={() => navigate(startHref)}>
+              {stats.solved > 0 ? 'Продолжить подготовку' : 'Начать подготовку'}
+            </Button>
+            <Button variant="ghost" onclick={() => navigate(`/theory/${id}`)}>Смотреть теорию</Button>
           </div>
 
           <div class="stats">
-            <div><strong>{subject.tasks}</strong><span>заданий</span></div>
-            <div><strong>{subject.topics}</strong><span>в программе</span></div>
-            <div><strong>{subject.avg}</strong><span>средний балл</span></div>
-            <div><strong>{subject.students}</strong><span>учеников</span></div>
+            <div><strong>{SUBJECT_TASK_COUNT[id]}</strong><span>заданий</span></div>
+            <div><strong>{subject.topicsList.length}</strong><span>тем</span></div>
+            <div><strong>{stats.solved}</strong><span>решено</span></div>
+            <div><strong>{stats.accuracy > 0 ? `${stats.accuracy}%` : '—'}</strong><span>точность</span></div>
           </div>
         </div>
 
@@ -87,7 +102,7 @@
         <div><span class="sn-mono">до экзамена</span><strong>{subject.days} дней</strong></div>
         <div><span class="sn-mono">в день</span><strong>~45 минут</strong></div>
         <div><span class="sn-mono">темп</span><strong>1 тема / 2 дня</strong></div>
-        <div><span class="sn-mono">следующая цель</span><strong>{nextTopic}</strong></div>
+        <div><span class="sn-mono">следующая цель</span><strong>{goal ? goal.title : 'всё закрыто'}</strong></div>
       </div>
     </div>
   </section>
@@ -115,8 +130,10 @@
       <div class="layout">
         <div class="topic-list">
           {#each topics as topic (topic.title)}
-            <a class="topic" href={href('/trainer')}>
-              <Ring value={topic.progress} size={48} color={topic.progress === 100 ? 'var(--sn-ink)' : 'var(--sn-orange)'} />
+            {@const ts = topicStats(id, topic.title)}
+            {@const index = subject.topicsList.indexOf(topic)}
+            <a class="topic" href={href(`/trainer/${id}/${index}`)}>
+              <Ring value={ts.percent} size={48} color={ts.total > 0 && ts.solved === ts.total ? 'var(--sn-ink)' : 'var(--sn-orange)'} />
               <div class="topic-main">
                 <div class="topic-top">
                   <span class="sn-mono">{topic.module}</span>
@@ -124,10 +141,10 @@
                 </div>
                 <h3>{topic.title}</h3>
                 <div class="topic-meta">
-                  <span>{topic.tasks} задач</span>
+                  <span>{ts.solved} из {ts.total} решено</span>
                   <span>{topic.theory} мин теории</span>
                   <span class="status">
-                    {topic.progress === 100 ? 'закрыто' : topic.progress > 0 ? 'в процессе' : 'не начато'}
+                    {ts.total > 0 && ts.solved === ts.total ? 'закрыто' : ts.solved > 0 ? 'в процессе' : 'не начато'}
                   </span>
                 </div>
               </div>
@@ -139,29 +156,51 @@
         <aside class="side">
           <div class="side-card plan-card">
             <div class="between">
-              <h3>План на неделю</h3>
-              <span class="sn-mono">2 / 4</span>
+              <h3>Твой план</h3>
+              <span class="sn-mono">{stats.solved} / {stats.total}</span>
             </div>
             <div class="plan">
-              {#each plan as item (item.title)}
-                <div class="plan-row" class:done={item.done}>
-                  <span class="check">{#if item.done}✓{/if}</span>
-                  <div><strong>{item.title}</strong><span>{item.day} · {item.meta}</span></div>
+              <a class="plan-row" href={href(startHref)}>
+                <span class="check">→</span>
+                <div>
+                  <strong>{goal ? `Продолжить: ${goal.title}` : 'Повторить пройденное'}</strong>
+                  <span>{goalStats ? `${goalStats.solved} из ${goalStats.total} задач` : 'всё решено'}</span>
                 </div>
-              {/each}
+              </a>
+              <a class="plan-row" href={href(`/trainer/${id}/review`)}>
+                <span class="check">{wrong === 0 ? '✓' : '!'}</span>
+                <div>
+                  <strong>Работа над ошибками</strong>
+                  <span>{wrong === 0 ? 'ошибок пока нет' : `${wrong} заданий ждут разбора`}</span>
+                </div>
+              </a>
+              <a class="plan-row" href={href(`/theory/${id}`)}>
+                <span class="check">·</span>
+                <div>
+                  <strong>Конспект по предмету</strong>
+                  <span>Теория · {id === 'math' ? '9' : id === 'physics' ? '7' : '8'} мин</span>
+                </div>
+              </a>
+              <button class="plan-row" type="button" onclick={openVariant}>
+                <span class="check">·</span>
+                <div>
+                  <strong>Мини-пробник</strong>
+                  <span>8 заданий · 30 минут</span>
+                </div>
+              </button>
             </div>
-            <Button size="sm" arrow onclick={() => (location.hash = '#/trainer')}>Продолжить план</Button>
+            <Button size="sm" arrow onclick={() => navigate(startHref)}>Продолжить план</Button>
           </div>
 
           <div class="side-card exam-card">
             <span class="sn-label">Пробник</span>
-            <h3>Проверьте себя<br />на реальном варианте</h3>
-            <p>Полный вариант ЕГЭ с таймером и разбором. Результат сразу.</p>
+            <h3>Проверьте себя<br />на мини-варианте</h3>
+            <p>8 заданий с таймером, без подсказок. Разбор и результат — сразу после.</p>
             <div class="exam-meta">
-              <span>3 ч 55 мин</span>
-              <span>18 заданий</span>
+              <span>30 мин</span>
+              <span>8 заданий</span>
             </div>
-            <Button size="sm" variant="ghost" onclick={() => (location.hash = '#/trainer')}>Запустить пробник</Button>
+            <Button size="sm" variant="ghost" onclick={openVariant}>Открыть вариант</Button>
           </div>
 
           <div class="side-card tip">
@@ -180,7 +219,7 @@
           <span class="sn-label">Шпаргалка</span>
           <h2>Формулы, которые<br />точно пригодятся</h2>
           <p>Собрали главное в одном месте. Можно сохранить и повторять перед экзаменом.</p>
-          <Button size="sm" variant="ghost" onclick={() => (location.hash = `#/theory/${id}`)}>Открыть конспекты</Button>
+          <Button size="sm" variant="ghost" onclick={() => navigate(`/theory/${id}`)}>Открыть конспекты</Button>
         </div>
         <div class="formula-list">
           {#each formulas[id] as formula, i (formula)}
@@ -202,7 +241,7 @@
           <h2>Готовы начать?</h2>
           <p>Первая тема займёт 15 минут. Дальше — по накатанной.</p>
         </div>
-        <Button size="lg" arrow onclick={() => (location.hash = '#/trainer')}>Поехали</Button>
+        <Button size="lg" arrow onclick={() => navigate(startHref)}>Поехали</Button>
       </div>
     </div>
   </section>
@@ -585,8 +624,21 @@
   .plan-row {
     display: flex;
     gap: 9px;
+    width: 100%;
     padding: 8px 0;
+    border: 0;
     border-bottom: 1px dashed var(--sn-grid);
+    background: none;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .plan-row:hover strong {
+    color: var(--sn-orange-ink);
+  }
+
+  .plan-row strong {
+    transition: color 0.2s;
   }
 
   .plan-row:last-child {
@@ -604,21 +656,10 @@
     font-size: var(--sn-small);
   }
 
-  .plan-row.done .check {
-    background: var(--sn-ink);
-    border-color: var(--sn-ink);
-    color: var(--sn-paper);
-  }
-
   .plan-row strong {
     display: block;
-    font-size: 11.5px;
-    font-weight: 500;
-  }
-
-  .plan-row.done strong {
-    color: var(--sn-dim);
-    text-decoration: line-through;
+    font-size: 12.5px;
+    font-weight: 600;
   }
 
   .plan-row span {

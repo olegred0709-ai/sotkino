@@ -30,16 +30,16 @@
         <p class="col-title sn-mono">Предметы</p>
         <a href={href('/math')}>Математика</a>
         <a href={href('/physics')}>Физика</a>
+        <a href={href('/cs')}>Информатика</a>
         <span class="soon">Химия <em>скоро</em></span>
         <span class="soon">Биология <em>скоро</em></span>
-        <a href={href('/cs')}>Информатика</a>
       </div>
 
       <div class="col">
         <p class="col-title sn-mono">Платформа</p>
         <a href={href('/trainer')}>Задания</a>
         <button onclick={onvariant}>По номеру варианта</button>
-        <a href={href('/theory/math')}>Теория</a>
+        <a href={href('/theory')}>Теория</a>
         <a href={href('/dashboard')}>Личный кабинет</a>
       </div>
 
@@ -47,8 +47,8 @@
         <p class="col-title sn-mono">Помощь</p>
         <button onclick={() => showHomeSection('method')}>О платформе</button>
         <button onclick={() => showHomeSection('support')}>Поддержка</button>
-        <a href="#/">Политика конфиденциальности</a>
-        <a href="#/">Пользовательское соглашение</a>
+        <a href={href('/legal')}>Политика конфиденциальности</a>
+        <a href={href('/legal')}>Пользовательское соглашение</a>
       </div>
 
       <div class="col mascot">

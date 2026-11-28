@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { href, showHomeSection } from '../router.svelte';
+  import { href, isActive, showHomeSection } from '../router.svelte';
   import { HOME_SUBJECTS } from './subjects';
   import Logo from './Logo.svelte';
 
@@ -70,15 +70,16 @@
         </div>
       </details>
 
-      <a href={href('/trainer')} onclick={closeAll}>Задания</a>
+      <a class="nav-link" class:active={isActive('/trainer')} href={href('/trainer')} onclick={closeAll}>Задания</a>
+      <a class="nav-link" class:active={isActive('/theory')} href={href('/theory')} onclick={closeAll}>Теория</a>
       <button class="nav-btn" onclick={variant}>Варианты</button>
 
       <details class="sn-drop">
         <summary>Ещё <span class="chev">⌄</span></summary>
         <div class="menu small">
-          <a href={href('/theory/math')} onclick={closeAll}>Теория</a>
           <button onclick={() => scrollTo('method')}>О платформе</button>
           <button onclick={() => scrollTo('support')}>Поддержка</button>
+          <a href={href('/legal')} onclick={closeAll}>Правовая информация</a>
         </div>
       </details>
     </nav>
@@ -107,9 +108,10 @@
       <button class="mob-link" onclick={() => scrollTo('subjects')}><span>Предметы</span></button>
       <a class="mob-link" href={href('/trainer')} onclick={closeAll}><span>Задания</span></a>
       <button class="mob-link" onclick={variant}><span>Номер варианта</span></button>
-      <a class="mob-link" href={href('/theory/math')} onclick={closeAll}><span>Теория</span></a>
+      <a class="mob-link" href={href('/theory')} onclick={closeAll}><span>Теория</span></a>
       <a class="mob-link" href={href('/dashboard')} onclick={closeAll}><span>Личный кабинет</span></a>
       <button class="mob-link" onclick={() => scrollTo('method')}><span>О платформе</span></button>
+      <button class="mob-link" onclick={() => scrollTo('support')}><span>Поддержка</span></button>
     </nav>
   </div>
 {/if}
@@ -171,6 +173,11 @@
   summary:hover,
   .sn-drop[open] summary {
     color: var(--sn-orange-ink);
+  }
+
+  .desktop > a.active {
+    color: var(--sn-ink);
+    box-shadow: inset 0 -2px 0 var(--sn-orange);
   }
 
   .chev {

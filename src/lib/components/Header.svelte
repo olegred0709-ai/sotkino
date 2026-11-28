@@ -16,7 +16,7 @@
 
   const active = (path: string): boolean => {
     const r = nav.route;
-    if (r.name === 'subject' || r.name === 'theory') {
+    if (r.name === 'subject' || r.name === 'theoryArticle') {
       return path === `/${r.id}`;
     }
     return path === '/trainer' && r.name === 'trainer';

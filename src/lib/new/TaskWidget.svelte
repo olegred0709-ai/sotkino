@@ -2,9 +2,8 @@
   import { onMount } from 'svelte';
   import Button from './Button.svelte';
   import Icon from '../components/Icon.svelte';
-  import type { TRAINER_TASKS } from '../data';
-
-  type Task = (typeof TRAINER_TASKS)[number];
+  import type { Task } from '../learning/tasks';
+  import { recordAttempt } from '../learning/progress.svelte';
 
   let {
     task,
@@ -15,7 +14,7 @@
   let selected = $state<number | null>(null);
   let checked = $state(false);
   let hint = $state(false);
-  let lastId = $state(0);
+  let lastId = $state('');
 
   const letters = ['A', 'B', 'C', 'D'];
   const correct = $derived(checked && selected === task.answer);
@@ -33,6 +32,7 @@
   function check(): void {
     if (selected === null) return;
     checked = true;
+    recordAttempt(task.id, selected === task.answer, 60);
   }
 
   function optionState(i: number): 'idle' | 'selected' | 'correct' | 'wrong' {

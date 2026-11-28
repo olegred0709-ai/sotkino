@@ -6,8 +6,12 @@
   import Button from '../lib/new/Button.svelte';
   import { showHomeSection } from '../lib/router.svelte';
   import { HOME_SUBJECTS } from '../lib/new/subjects';
+  import { FAQ, SUBJECTS } from '../lib/data';
+  import { TOTAL_TASKS } from '../lib/learning/tasks';
 
   let { onvariant }: { onvariant: () => void } = $props();
+
+  const topicCount = SUBJECTS.reduce((sum, subject) => sum + subject.topicsList.length, 0);
 
   const method = [
     { title: 'Понять', text: 'Прочитай короткий конспект с формулами и примерами.' },
@@ -44,6 +48,15 @@
   </div>
 </section>
 
+<section class="facts" aria-label="Платформа в цифрах">
+  <div class="sn-container facts-grid">
+    <div><strong>{TOTAL_TASKS}</strong><span>заданий с разбором</span></div>
+    <div><strong>{topicCount}</strong><span>тем программы</span></div>
+    <div><strong>{SUBJECTS.length}</strong><span>предмета</span></div>
+    <div><strong>0 ₽</strong><span>без подписки и рекламы</span></div>
+  </div>
+</section>
+
 <section class="subjects" id="subjects" aria-labelledby="subjects-title">
   <div class="sn-container">
     <div class="section-head">
@@ -72,6 +85,26 @@
         </li>
       {/each}
     </ol>
+  </div>
+</section>
+
+<section class="support" id="support" aria-labelledby="support-title">
+  <div class="sn-container support-grid">
+    <div class="support-copy">
+      <span class="sn-label">Поддержка</span>
+      <h2 id="support-title" tabindex="-1">Частые вопросы</h2>
+      <p>Коротко о том, как всё устроено. Если ответа нет — начни с тренажёра, там всё интерактивно.</p>
+      <button class="support-link" onclick={onvariant}>Открыть вариант по номеру →</button>
+    </div>
+
+    <div class="faq">
+      {#each FAQ as item, i (item.q)}
+        <details class="qa" open={i === 0}>
+          <summary>{item.q}<span aria-hidden="true">+</span></summary>
+          <p>{item.a}</p>
+        </details>
+      {/each}
+    </div>
   </div>
 </section>
 
@@ -234,6 +267,127 @@
     max-width: 32ch;
   }
 
+  .facts {
+    border-bottom: 1px solid var(--sn-grid);
+    background: var(--sn-white);
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .facts-grid > div {
+    padding: 18px 20px;
+    border-left: 1px solid var(--sn-grid);
+  }
+
+  .facts-grid > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .facts-grid strong {
+    display: block;
+    font-family: var(--sn-display);
+    font-size: clamp(24px, 2.6vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .facts-grid span {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--sn-mono);
+    font-size: var(--sn-small);
+    letter-spacing: 0.05em;
+    color: var(--sn-dim);
+  }
+
+  .support {
+    padding: clamp(42px, 6vw, 80px) 0;
+    border-top: 1px solid var(--sn-grid);
+  }
+
+  .support-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(24px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .support-copy h2 {
+    margin: 12px 0 10px;
+    font-size: clamp(30px, 4vw, 48px);
+  }
+
+  .support-copy p {
+    max-width: 38ch;
+    color: var(--sn-muted);
+  }
+
+  .support-link {
+    margin-top: 18px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--sn-mono);
+    font-size: var(--sn-small);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sn-orange-ink);
+    cursor: pointer;
+  }
+
+  .support-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .faq {
+    border-top: 1px solid var(--sn-grid-strong);
+  }
+
+  .qa {
+    border-bottom: 1px solid var(--sn-grid);
+  }
+
+  .qa summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    list-style: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .qa summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .qa summary span {
+    flex: none;
+    font-family: var(--sn-mono);
+    color: var(--sn-orange-ink);
+    transition: transform 0.2s;
+  }
+
+  .qa[open] summary span {
+    transform: rotate(45deg);
+  }
+
+  .qa p {
+    max-width: 64ch;
+    padding: 0 0 14px;
+    font-size: var(--sn-small);
+    line-height: 1.6;
+    color: var(--sn-muted);
+  }
+
   @media (max-width: 760px) {
     .hero-grid {
       grid-template-columns: 1fr;
@@ -251,6 +405,23 @@
 
     .subject-grid,
     .method-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .facts-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .facts-grid > div:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .facts-grid > div:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--sn-grid);
+    }
+
+    .support-grid {
       grid-template-columns: 1fr;
     }
   }
