@@ -141,9 +141,9 @@
                 <span class="state">→</span>
               </a>
             {:else}
-              <a class="today-row" href={href(`/theory/${progress.lastSubject}`)}>
+              <a class="today-row" href={href(`/trainer/${progress.lastSubject}`)}>
                 <span class="num sn-mono">02</span>
-                <div><strong>Повторить конспект</strong><span>{lastArticle.read} чтения</span></div>
+                <div><strong>Повторить предмет</strong><span>{lastInfo?.name} · все темы</span></div>
                 <span class="state">→</span>
               </a>
             {/if}

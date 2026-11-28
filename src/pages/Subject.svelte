@@ -15,6 +15,7 @@
   import Crumbs from '../lib/new/Crumbs.svelte';
   import SceneMotionToggle from '../lib/new/SceneMotionToggle.svelte';
   import SubjectScene from '../lib/new/SubjectScene.svelte';
+  import Icon from '../lib/components/Icon.svelte';
 
   let { id }: { id: SubjectId } = $props();
 
@@ -44,6 +45,14 @@
     physics: ['F = ma', 'p = mv', 'U = IR', 'E = mc²', 'S = v₀t + at²/2'],
     cs: ['N = 2ⁱ', 'O(n log n)', 'A ∧ B = ¬(¬A ∨ ¬B)', 'F(n) = F(n−1) + F(n−2)'],
   };
+
+  let copiedFormula = $state('');
+
+  function copyFormula(value: string): void {
+    void navigator.clipboard?.writeText(value);
+    copiedFormula = value;
+    window.setTimeout(() => (copiedFormula = ''), 1400);
+  }
 
   function openVariant(): void {
     const number = progress.variant || newVariantNumber();
@@ -223,10 +232,18 @@
         </div>
         <div class="formula-list">
           {#each formulas[id] as formula, i (formula)}
-            <div class="formula-row">
+            <button
+              class="formula-row"
+              type="button"
+              onclick={() => copyFormula(formula)}
+              aria-label={copiedFormula === formula ? `Формула скопирована: ${formula}` : `Скопировать формулу: ${formula}`}
+            >
               <span class="mono">{formula}</span>
-              <span class="sn-mono">0{i + 1}</span>
-            </div>
+              <span class="formula-actions">
+                <span class="sn-mono">0{i + 1}</span>
+                <Icon name={copiedFormula === formula ? 'check' : 'copy'} size={14} />
+              </span>
+            </button>
           {/each}
         </div>
       </div>
@@ -738,9 +755,26 @@
     align-items: center;
     justify-content: space-between;
     gap: 14px;
+    width: 100%;
     padding: 12px 14px;
+    border: 0;
     border-bottom: 1px solid var(--sn-grid);
+    background: none;
+    text-align: left;
+    cursor: pointer;
     transition: background 0.2s;
+  }
+
+  .formula-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    color: var(--sn-dim);
+  }
+
+  .formula-row:hover .formula-actions {
+    color: var(--sn-orange-ink);
   }
 
   .formula-row:last-child {
