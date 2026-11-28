@@ -2,6 +2,7 @@
   import Header from './lib/new/Header.svelte';
   import Footer from './lib/new/Footer.svelte';
   import VariantDialog from './lib/new/VariantDialog.svelte';
+  import SearchDialog from './lib/new/SearchDialog.svelte';
   import Home from './pages/Home.svelte';
   import Subject from './pages/Subject.svelte';
   import Trainer from './pages/Trainer.svelte';
@@ -17,14 +18,19 @@
 
   const route = $derived(nav.route);
   let variantOpen = $state(false);
+  let searchOpen = $state(false);
 
   const openVariant = (): void => {
     variantOpen = true;
   };
+
+  const openSearch = (): void => {
+    searchOpen = true;
+  };
 </script>
 
 <div class="sn">
-  <Header onvariant={openVariant} />
+  <Header onvariant={openVariant} onsearch={openSearch} />
 
   <main class="sn-main">
     {#if route.name === 'home'}
@@ -58,6 +64,7 @@
     {/if}
   </main>
 
-  <Footer onvariant={openVariant} />
+  <Footer onvariant={openVariant} onsearch={openSearch} />
   <VariantDialog open={variantOpen} onclose={() => (variantOpen = false)} />
+  <SearchDialog open={searchOpen} onclose={() => (searchOpen = false)} />
 </div>

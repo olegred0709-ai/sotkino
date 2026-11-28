@@ -3,7 +3,7 @@
   import MascotToggle from './MascotToggle.svelte';
   import Logo from './Logo.svelte';
 
-  let { onvariant }: { onvariant: () => void } = $props();
+  let { onvariant, onsearch }: { onvariant: () => void; onsearch: () => void } = $props();
   const year = new Date().getFullYear();
 </script>
 
@@ -41,6 +41,7 @@
         <button onclick={onvariant}>По номеру варианта</button>
         <a href={href('/theory')}>Теория</a>
         <a href={href('/notes')}>Конспекты</a>
+        <button onclick={onsearch}>Поиск по сайту</button>
         <a href={href('/dashboard')}>Личный кабинет</a>
       </div>
 

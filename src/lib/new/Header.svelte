@@ -4,7 +4,7 @@
   import { HOME_SUBJECTS } from './subjects';
   import Logo from './Logo.svelte';
 
-  let { onvariant }: { onvariant: () => void } = $props();
+  let { onvariant, onsearch }: { onvariant: () => void; onsearch: () => void } = $props();
 
   let mobile = $state(false);
 
@@ -27,12 +27,22 @@
     onvariant();
   };
 
+  const search = (): void => {
+    closeAll();
+    onsearch();
+  };
+
   onMount(() => {
     const onDoc = (e: MouseEvent): void => {
       if (!(e.target as HTMLElement)?.closest('.sn-drop')) closeMenus();
     };
     const onKey = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') closeAll();
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        if (document.querySelector('dialog[open]')) return;
+        e.preventDefault();
+        search();
+      }
     };
     document.addEventListener('click', onDoc);
     document.addEventListener('keydown', onKey);
@@ -86,6 +96,13 @@
     </nav>
 
     <div class="right">
+      <button class="search-btn" onclick={search} aria-label="Поиск по сайту" title="Поиск (Ctrl+K)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.4" stroke="currentColor" stroke-width="1.6" />
+          <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+
       <a class="login" aria-label="Личный кабинет" href={href('/dashboard')} onclick={closeAll}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.5" />
@@ -106,6 +123,7 @@
 {#if mobile}
   <div class="mobile">
     <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <button class="mob-link" onclick={search}><span>Поиск</span></button>
       <button class="mob-link" onclick={() => scrollTo('subjects')}><span>Предметы</span></button>
       <a class="mob-link" href={href('/trainer')} onclick={closeAll}><span>Задания</span></a>
       <button class="mob-link" onclick={variant}><span>Номер варианта</span></button>
@@ -259,6 +277,24 @@
     align-items: center;
     gap: 14px;
     flex: none;
+  }
+
+  .search-btn {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border: 1px solid transparent;
+    background: none;
+    color: var(--sn-muted);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .search-btn:hover {
+    border-color: var(--sn-grid);
+    color: var(--sn-orange-ink);
   }
 
   .login {
