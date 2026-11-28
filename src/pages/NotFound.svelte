@@ -17,6 +17,7 @@
         <Button arrow onclick={() => (location.hash = '#/')}>На главную</Button>
         <a class="text-link" href="#/trainer">Тренажёр</a>
         <a class="text-link" href="#/theory">Теория</a>
+        <a class="text-link" href="#/notes">Конспекты</a>
       </div>
     </div>
     <div class="art">
