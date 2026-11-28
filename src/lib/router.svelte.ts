@@ -7,8 +7,10 @@ export type Route =
   | { name: 'subject'; id: SubjectId }
   | { name: 'trainer'; subject?: SubjectId; topic?: number; review?: boolean }
   | { name: 'variant'; number: string; subject: SubjectId }
-  | { name: 'theory' }
-  | { name: 'theoryArticle'; id: SubjectId }
+  | { name: 'theory'; subject?: SubjectId }
+  | { name: 'theoryArticle'; id: SubjectId; slug: string }
+  | { name: 'notes'; subject?: SubjectId }
+  | { name: 'note'; subject: SubjectId; slug: string }
   | { name: 'dashboard' }
   | { name: 'legal' }
   | { name: 'notfound' };
@@ -46,7 +48,16 @@ const parse = (hash: string): Route => {
 
   if (head === 'theory') {
     if (!second) return { name: 'theory' };
-    return isSubject(second) ? { name: 'theoryArticle', id: second } : { name: 'notfound' };
+    if (!isSubject(second)) return { name: 'notfound' };
+    if (!third) return { name: 'theory', subject: second };
+    return { name: 'theoryArticle', id: second, slug: third };
+  }
+
+  if (head === 'notes') {
+    if (!second) return { name: 'notes' };
+    if (!isSubject(second)) return { name: 'notfound' };
+    if (!third) return { name: 'notes', subject: second };
+    return { name: 'note', subject: second, slug: third };
   }
 
   if (head === 'dashboard' && !second) return { name: 'dashboard' };
@@ -88,7 +99,9 @@ export const currentSubject = (): SubjectId | undefined => {
   const route = nav.route;
   if (route.name === 'subject') return route.id;
   if (route.name === 'trainer' || route.name === 'variant') return route.subject;
+  if (route.name === 'theory' || route.name === 'notes') return route.subject;
   if (route.name === 'theoryArticle') return route.id;
+  if (route.name === 'note') return route.subject;
   return undefined;
 };
 

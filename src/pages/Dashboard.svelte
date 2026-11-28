@@ -1,6 +1,6 @@
 <script lang="ts">
   import { SUBJECTS, subjectById } from '../lib/data';
-  import { ARTICLES } from '../lib/learning/theory';
+  import { articlesBySubject } from '../lib/learning/theory';
   import {
     overallStats,
     currentStreak,
@@ -40,7 +40,7 @@
   );
   const lastInfo = $derived(subjectById(progress.lastSubject));
   const lastWrong = $derived(wrongTasks(progress.lastSubject));
-  const lastArticle = $derived(ARTICLES[progress.lastSubject]);
+  const lastArticle = $derived(articlesBySubject(progress.lastSubject)[0]);
   const ach = $derived(achievements());
   const doneAch = $derived(ach.filter((item) => item.done).length);
   const rec = $derived(records());
@@ -148,9 +148,9 @@
               </a>
             {/if}
 
-            <a class="today-row" href={href(`/theory/${progress.lastSubject}`)}>
+            <a class="today-row" href={href(lastArticle ? `/theory/${lastArticle.subject}/${lastArticle.slug}` : `/theory/${progress.lastSubject}`)}>
               <span class="num sn-mono">03</span>
-              <div><strong>{lastArticle.title}</strong><span>Теория · {lastArticle.read}</span></div>
+              <div><strong>{lastArticle?.title ?? 'Конспекты по предмету'}</strong><span>Теория · {lastArticle?.read ?? '10 мин'}</span></div>
               <span class="state">→</span>
             </a>
 

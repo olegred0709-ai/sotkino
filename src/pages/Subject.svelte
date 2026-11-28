@@ -49,7 +49,7 @@
   let copiedFormula = $state('');
 
   function copyFormula(value: string): void {
-    void navigator.clipboard?.writeText(value);
+    void navigator.clipboard?.writeText(value).catch(() => undefined);
     copiedFormula = value;
     window.setTimeout(() => (copiedFormula = ''), 1400);
   }
@@ -82,6 +82,7 @@
               {stats.solved > 0 ? 'Продолжить подготовку' : 'Начать подготовку'}
             </Button>
             <Button variant="ghost" onclick={() => navigate(`/theory/${id}`)}>Смотреть теорию</Button>
+            <Button variant="ghost" onclick={() => navigate(`/notes/${id}`)}>Конспекты</Button>
           </div>
 
           <div class="stats">
@@ -183,11 +184,11 @@
                   <span>{wrong === 0 ? 'ошибок пока нет' : `${wrong} заданий ждут разбора`}</span>
                 </div>
               </a>
-              <a class="plan-row" href={href(`/theory/${id}`)}>
+              <a class="plan-row" href={href(`/notes/${id}`)}>
                 <span class="check">·</span>
                 <div>
-                  <strong>Конспект по предмету</strong>
-                  <span>Теория · {id === 'math' ? '9' : id === 'physics' ? '7' : '8'} мин</span>
+                  <strong>Конспекты и шпаргалки</strong>
+                  <span>Формулы · 8 минут</span>
                 </div>
               </a>
               <button class="plan-row" type="button" onclick={openVariant}>
@@ -228,7 +229,7 @@
           <span class="sn-label">Шпаргалка</span>
           <h2>Формулы, которые<br />точно пригодятся</h2>
           <p>Собрали главное в одном месте. Можно сохранить и повторять перед экзаменом.</p>
-          <Button size="sm" variant="ghost" onclick={() => navigate(`/theory/${id}`)}>Открыть конспекты</Button>
+          <Button size="sm" variant="ghost" onclick={() => navigate(`/notes/${id}`)}>Открыть конспекты</Button>
         </div>
         <div class="formula-list">
           {#each formulas[id] as formula, i (formula)}

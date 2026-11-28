@@ -116,6 +116,35 @@
           </div>
         </section>
 
+        <section class="block" id="materials">
+          <div class="block-head">
+            <span class="sn-mono">03</span>
+            <h2>Материалы и источники</h2>
+          </div>
+
+          <p>
+            Теория и конспекты собраны по школьной программе и сверены с официальными документами ФИПИ, которые определяют содержание ЕГЭ. Это не копия учебника: мы переписываем определения и разборы своими словами и указываем источники в конце каждого материала.
+          </p>
+
+          <h3>Что используется</h3>
+          <ul class="list">
+            <li><a href="https://fipi.ru/ege/demoversii-specifikacii-kodifikatory" target="_blank" rel="noopener noreferrer">Демоверсии, спецификации и кодификаторы ЕГЭ</a> — официальный раздел ФИПИ.</li>
+            <li><a href="https://fipi.ru/navigator-podgotovki/navigator-ege" target="_blank" rel="noopener noreferrer">Навигатор самостоятельной подготовки к ЕГЭ</a> — тематические материалы ФИПИ.</li>
+            <li>Энциклопедические статьи и документация, ссылки на которые указаны в каждом разборе и конспекте.</li>
+          </ul>
+
+          <p>
+            Формулы, единицы измерения и обозначения приведены к школьным обозначениям, принятым в ЕГЭ. Если вы нашли неточность или опечатку, напишите через раздел «Поддержка» — мы исправим материал.
+          </p>
+
+          <div class="note">
+            <span class="sn-mono">важно</span>
+            <p>
+              Учебные материалы не являются официальными КИМами. Актуальные демоверсии, спецификации и кодификаторы всегда проверяйте на сайте ФИПИ.
+            </p>
+          </div>
+        </section>
+
         <div class="footer-card">
           <div>
             <span class="sn-label">вернуться к учёбе</span>
@@ -133,6 +162,7 @@
           <h3>На этой странице</h3>
           <button onclick={() => scrollTo('privacy')}><span class="sn-mono">01</span>Конфиденциальность</button>
           <button onclick={() => scrollTo('terms')}><span class="sn-mono">02</span>Соглашение</button>
+          <button onclick={() => scrollTo('materials')}><span class="sn-mono">03</span>Материалы и источники</button>
         </div>
         <div class="side-note">
           <span class="sn-mono">коротко</span>
@@ -272,6 +302,18 @@
     flex: none;
     margin-top: 8px;
     background: var(--sn-orange);
+  }
+
+  .list a {
+    color: var(--sn-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--sn-grid-strong);
+    text-underline-offset: 3px;
+  }
+
+  .list a:hover {
+    color: var(--sn-orange-ink);
+    text-decoration-color: currentColor;
   }
 
   .note {

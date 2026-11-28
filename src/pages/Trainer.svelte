@@ -3,6 +3,7 @@
   import { SUBJECTS, subjectById, type Subject } from '../lib/data';
   import type { Task } from '../lib/learning/tasks';
   import { tasksBySubject, tasksByTopic, TOTAL_TASKS } from '../lib/learning/tasks';
+  import { articlesBySubject } from '../lib/learning/theory';
   import {
     overallStats,
     subjectStats,
@@ -62,6 +63,12 @@
     if (stats.wrong > 0) return 'Есть задания с ошибками. Открой «Работу над ошибками», пока они не забылись.';
     return 'Продолжай в том же темпе. Короткие подходы каждый день работают лучше марафонов.';
   });
+
+  const theoryArticle = $derived(
+    topicObj && subject
+      ? articlesBySubject(subject).find((article) => article.taskTopic === topicObj.title)
+      : undefined,
+  );
 </script>
 
 <svelte:head>
@@ -175,6 +182,14 @@
               <span class="sn-mono">работа над ошибками</span>
               <strong>{stats.wrong} заданий ждут разбора</strong>
               <span class="arrow">→</span>
+            </a>
+          {/if}
+
+          {#if theoryArticle}
+            <a class="theory-card" href={href(`/theory/${theoryArticle.subject}/${theoryArticle.slug}`)}>
+              <span class="sn-mono">теория по теме</span>
+              <strong>{theoryArticle.title}</strong>
+              <span class="t-meta">{theoryArticle.read} · разбор и задача →</span>
             </a>
           {/if}
 
@@ -485,6 +500,40 @@
     top: 13px;
     right: 13px;
     color: var(--sn-orange-ink);
+  }
+
+  .theory-card {
+    display: block;
+    padding: 15px;
+    border: 1px solid var(--sn-grid);
+    background: var(--sn-white);
+    transition: border-color 0.2s;
+  }
+
+  .theory-card:hover {
+    border-color: var(--sn-ink);
+  }
+
+  .theory-card .sn-mono {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--sn-orange-ink);
+    font-size: var(--sn-small);
+  }
+
+  .theory-card strong {
+    display: block;
+    max-width: 24ch;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .theory-card .t-meta {
+    display: block;
+    margin-top: 5px;
+    font-family: var(--sn-mono);
+    font-size: 10px;
+    color: var(--sn-dim);
   }
 
   .coach {

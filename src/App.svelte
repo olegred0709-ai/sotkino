@@ -9,6 +9,8 @@
   import Dashboard from './pages/Dashboard.svelte';
   import Theory from './pages/Theory.svelte';
   import TheoryIndex from './pages/TheoryIndex.svelte';
+  import NotesIndex from './pages/NotesIndex.svelte';
+  import Note from './pages/Note.svelte';
   import Legal from './pages/Legal.svelte';
   import NotFound from './pages/NotFound.svelte';
   import { nav } from './lib/router.svelte';
@@ -36,9 +38,17 @@
         <Variant number={route.number} subject={route.subject} />
       {/key}
     {:else if route.name === 'theory'}
-      <TheoryIndex />
+      <TheoryIndex subject={route.subject} />
     {:else if route.name === 'theoryArticle'}
-      <Theory id={route.id} />
+      {#key route.id + route.slug}
+        <Theory id={route.id} slug={route.slug} />
+      {/key}
+    {:else if route.name === 'notes'}
+      <NotesIndex subject={route.subject} />
+    {:else if route.name === 'note'}
+      {#key route.subject + route.slug}
+        <Note subject={route.subject} slug={route.slug} />
+      {/key}
     {:else if route.name === 'dashboard'}
       <Dashboard onvariant={openVariant} />
     {:else if route.name === 'legal'}

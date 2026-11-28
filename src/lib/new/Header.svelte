@@ -72,6 +72,7 @@
 
       <a class="nav-link" class:active={isActive('/trainer')} href={href('/trainer')} onclick={closeAll}>Задания</a>
       <a class="nav-link" class:active={isActive('/theory')} href={href('/theory')} onclick={closeAll}>Теория</a>
+      <a class="nav-link" class:active={isActive('/notes')} href={href('/notes')} onclick={closeAll}>Конспекты</a>
       <button class="nav-btn" onclick={variant}>Варианты</button>
 
       <details class="sn-drop">
@@ -109,6 +110,7 @@
       <a class="mob-link" href={href('/trainer')} onclick={closeAll}><span>Задания</span></a>
       <button class="mob-link" onclick={variant}><span>Номер варианта</span></button>
       <a class="mob-link" href={href('/theory')} onclick={closeAll}><span>Теория</span></a>
+      <a class="mob-link" href={href('/notes')} onclick={closeAll}><span>Конспекты</span></a>
       <a class="mob-link" href={href('/dashboard')} onclick={closeAll}><span>Личный кабинет</span></a>
       <button class="mob-link" onclick={() => scrollTo('method')}><span>О платформе</span></button>
       <button class="mob-link" onclick={() => scrollTo('support')}><span>Поддержка</span></button>

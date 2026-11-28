@@ -40,6 +40,7 @@
         <a href={href('/trainer')}>Задания</a>
         <button onclick={onvariant}>По номеру варианта</button>
         <a href={href('/theory')}>Теория</a>
+        <a href={href('/notes')}>Конспекты</a>
         <a href={href('/dashboard')}>Личный кабинет</a>
       </div>
 
