@@ -114,7 +114,14 @@ export async function showHomeSection(id: string): Promise<void> {
   }
 
   await tick();
-  const section = document.getElementById(id);
+
+  let section: HTMLElement | null = null;
+  for (let attempt = 0; attempt < 12; attempt += 1) {
+    section = document.getElementById(id);
+    if (section) break;
+    await new Promise<void>((resolve) => window.setTimeout(resolve, 40));
+  }
+
   section?.scrollIntoView({
     behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
   });

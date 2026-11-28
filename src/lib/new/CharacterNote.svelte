@@ -1,6 +1,6 @@
 <script lang="ts">
   import { subjectMotion } from './subject-motion.svelte';
-  import Character from './Character.svelte';
+  import LaptopWorker from './LaptopWorker.svelte';
   import { mascot, setMascot } from './mascot.svelte';
 
   const phrases = [
@@ -24,7 +24,7 @@
   <div class="sn-container support-grid">
     {#if mascot.enabled}
       <div class="figure" class:still={subjectMotion.paused}>
-        <Character pose="wave" animated={false} label="Персонаж Соткино машет рукой" />
+        <LaptopWorker label="Персонаж Соткино сидит за ноутбуком и усердно печатает" />
       </div>
 
       <div class="quote-wrap">
@@ -50,19 +50,24 @@
     border-bottom: 1px solid var(--sn-grid);
     background: var(--sn-paper-2);
     overflow: hidden;
+    scroll-margin-top: calc(var(--sn-header) + 16px);
   }
 
   .support-grid {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(84px, 150px) minmax(0, 1fr);
+    grid-template-columns: minmax(210px, 320px) minmax(0, 1fr);
     align-items: center;
     gap: clamp(28px, 6vw, 80px);
   }
 
   .figure {
     position: relative;
-    max-width: 80px;
+    width: 100%;
+    max-width: 320px;
+    padding: 10px;
+    border: 1px solid var(--sn-grid);
+    background: var(--sn-white);
   }
 
   blockquote {
@@ -75,18 +80,11 @@
     letter-spacing: -0.055em;
   }
 
-  .figure :global(.wave .arm-right-motion) { animation: greeting 4.8s ease-in-out infinite; }
-  .figure :global(.head-motion) { animation: nod 4.8s ease-in-out infinite; }
-  .figure.still :global(.sn-character *) { animation: none !important; }
-  @keyframes greeting {
-    0%, 48%, 100% { transform: rotate(2deg); }
-    13%, 34% { transform: rotate(-22deg); }
-    24% { transform: rotate(8deg); }
+  .figure.still :global(.sn-laptop-worker *) {
+    animation: none !important;
+    transform: none !important;
   }
-  @keyframes nod {
-    0%, 52%, 84%, 100% { transform: rotate(0deg); }
-    68% { transform: rotate(8deg); }
-  }
+
   .hide {
     flex: none;
     min-height: 44px;
@@ -120,10 +118,14 @@
     color: var(--sn-muted);
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 680px) {
     .support-grid {
-      grid-template-columns: 52px minmax(0, 1fr);
+      grid-template-columns: 1fr;
       gap: 18px;
+    }
+
+    .figure {
+      max-width: 260px;
     }
   }
 </style>

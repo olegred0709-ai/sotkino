@@ -88,7 +88,7 @@
   </div>
 </section>
 
-<section class="support" id="support" aria-labelledby="support-title">
+<section class="support" id="faq" aria-labelledby="support-title">
   <div class="sn-container support-grid">
     <div class="support-copy">
       <span class="sn-label">Поддержка</span>

@@ -17,7 +17,7 @@
   } from '../lib/learning/progress.svelte';
   import Button from '../lib/new/Button.svelte';
   import Ring from '../lib/new/Ring.svelte';
-  import Character from '../lib/new/Character.svelte';
+  import DeskWriter from '../lib/new/DeskWriter.svelte';
   import { href, type SubjectId } from '../lib/router.svelte';
 
   let { onvariant }: { onvariant: () => void } = $props();
@@ -110,11 +110,7 @@
             </div>
           </div>
           <div class="hero-art">
-            <Character pose="point" height={236} animated={false} label="Персонаж Соткино показывает прогресс" />
-            <div class="score-ring">
-              <Ring value={overall.percent} size={96} stroke={6} />
-              <span class="sn-mono">банк</span>
-            </div>
+            <DeskWriter label="Персонаж Соткино сидит за столом и пишет в тетради" />
           </div>
         </div>
 
@@ -444,24 +440,9 @@
     min-height: 240px;
   }
 
-  .hero-art :global(.sn-character) {
-    height: 236px;
-    width: auto;
-  }
-
-  .score-ring {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-  }
-
-  .score-ring .sn-mono {
-    font-size: var(--sn-small);
-    color: var(--sn-dim);
+  .hero-art :global(.sn-desk-writer) {
+    width: min(100%, 360px);
+    height: auto;
   }
 
   .today {
@@ -1010,13 +991,8 @@
       min-height: 190px;
     }
 
-    .hero-art :global(.sn-character) {
-      height: 190px;
-    }
-
-    .score-ring {
-      top: 12px;
-      right: 12px;
+    .hero-art :global(.sn-desk-writer) {
+      width: min(100%, 260px);
     }
 
     .ach-grid {
