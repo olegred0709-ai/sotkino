@@ -123,7 +123,7 @@
       <path d="M 112 112 L 130 118" />
     </g>
 
-    <text class="mono" x="196" y="30">mgh = mv²/2</text>
+    <text class="mono" x="248" y="30">mgh = mv²/2</text>
     <text class="mono" x="40" y="212">горка · энергия · трение</text>
   {:else if id === 'cs'}
     <path class="brace" d="M64 34q-18 0-18 30v20q0 18-16 22 16 4 16 22v20q0 30 18 30" />
