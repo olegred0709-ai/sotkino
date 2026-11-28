@@ -437,5 +437,5 @@ C:\Develop\sotkino-delivery\sotkino-redesign-2026-11-28.zip
 - Роутер расширен: тренер по темам, работа над ошибками, варианты,
   библиотека теории, конспекты, правовая страница.
 - `svelte-check` — 0 ошибок, 0 предупреждений.
-- Production build — JS ≈ 129 КБ gzip, CSS ≈ 21 КБ gzip.
+- Production build — JS ≈ 130 КБ gzip, CSS ≈ 21,5 КБ gzip.
 
