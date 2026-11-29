@@ -114,6 +114,7 @@
   .hero {
     padding: clamp(38px, 5vw, 78px) 0 clamp(42px, 5.6vw, 86px);
     border-bottom: 1px solid var(--sn-grid);
+    overflow-x: clip;
   }
 
   .hero-grid {
@@ -185,19 +186,23 @@
   }
 
   .art {
-    background-color: var(--sn-paper-2);
-    border: 1px solid var(--sn-grid);
-    border-radius: var(--sn-radius);
-    overflow: hidden;
+    position: relative;
+    overflow: visible;
+    border: 0;
+    background: none;
   }
 
   .illustration {
-    padding: clamp(10px, 2vw, 24px);
-    background: var(--sn-white);
+    padding: 0;
+    background: none;
+    transform: scale(1.12);
+    transform-origin: 50% 100%;
   }
 
   .art figcaption {
-    padding: 12px 20px;
+    position: relative;
+    margin-top: 10px;
+    padding: 12px 0 0;
     border-top: 1px solid var(--sn-grid);
     color: var(--sn-muted);
     font-size: 13px;
@@ -229,8 +234,8 @@
 
   .subject-grid {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: clamp(12px, 1.25vw, 18px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 1.6vw, 22px);
   }
 
   .method {
@@ -396,6 +401,10 @@
 
     .art {
       width: min(100%, 520px);
+    }
+
+    .illustration {
+      transform: scale(1.04);
     }
 
     .section-head {

@@ -27,7 +27,6 @@
 
 <style>
   .subject {
-    grid-column: span 2;
     display: flex;
     min-width: 0;
     flex-direction: column;
@@ -57,8 +56,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: clamp(118px, 13.8vw, 176px);
-    padding: 8px 14px;
+    aspect-ratio: 360 / 220;
+    height: auto;
+    padding: 0;
     border-bottom: 1px solid var(--sn-grid);
     background: var(--sn-paper-2);
     transition: background-color 0.2s;
@@ -70,7 +70,7 @@
   }
 
   .body {
-    padding: clamp(14px, 2vw, 22px);
+    padding: clamp(16px, 2.1vw, 26px);
   }
 
   .heading {
@@ -87,33 +87,17 @@
   }
 
   h3 {
-    font-size: clamp(19px, 2.2vw, 27px);
+    font-size: clamp(22px, 2.5vw, 31px);
   }
 
   .body p {
     margin-top: 8px;
     color: var(--sn-muted);
-    font-size: 15px;
+    font-size: clamp(15px, 1.15vw, 17px);
   }
 
   .soon {
-    grid-column: span 3;
-    display: grid;
-    grid-template-columns: minmax(0, 145px) minmax(0, 1fr);
-    align-items: center;
     background: transparent;
-  }
-
-  .soon .art {
-    height: 100%;
-    min-height: 100px;
-    border: 0;
-    background: transparent;
-  }
-
-  .soon .art :global(svg) {
-    width: 100%;
-    height: auto;
   }
 
   .body .status {
@@ -123,17 +107,35 @@
     font-weight: 600;
   }
 
+  /* последняя карточка занимает всю строку: иначе в сетке 2×2 остаётся дыра */
+  @media (min-width: 761px) {
+    .subject:last-child {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(200px, 32%) minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .subject:last-child .art {
+      height: 100%;
+      min-height: 190px;
+      aspect-ratio: auto;
+      border-bottom: 0;
+      border-inline-end: 1px solid var(--sn-grid);
+    }
+  }
+
   @media (max-width: 760px) {
     .subject {
-      grid-column: auto;
       display: grid;
-      grid-template-columns: minmax(85px, 32%) minmax(0, 1fr);
+      grid-template-columns: minmax(96px, 38%) minmax(0, 1fr);
       align-items: center;
     }
 
     .art {
       height: 100%;
-      min-height: 92px;
+      min-height: 108px;
+      aspect-ratio: auto;
       padding-inline: 4px;
       border-bottom: 0;
       border-inline-end: 1px solid var(--sn-grid);

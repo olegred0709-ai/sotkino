@@ -7,6 +7,7 @@
   let visible = $state(false);
   let reduced = $state(false);
   let phase = $state(Math.PI / 2);
+  let clock = $state(0);
   const radius = 47;
   const circumference = 2 * Math.PI * radius;
   const progress = $derived((1 - Math.cos(phase)) / 2);
@@ -14,7 +15,7 @@
 
   // During stance the shoe follows the same point on the rim as the wheel turns.
   const strideAngle = 0.56;
-  const gait = $derived(progress * Math.PI / strideAngle);
+  const gait = $derived((progress * Math.PI) / strideAngle);
   const hipY = $derived(-87 + 1.6 * Math.cos(4 * Math.PI * gait));
 
   function balancingArm(side: number): string {
@@ -40,19 +41,77 @@
     const dx = footX - hipX;
     const distance = Math.hypot(dx, footY);
     const bend = Math.sqrt(Math.max(0, 22 ** 2 - distance ** 2 / 4));
-    const kneeX = hipX + dx / 2 - bend * footY / distance;
-    const kneeY = footY / 2 + bend * dx / distance;
+    const kneeX = hipX + dx / 2 - (bend * footY) / distance;
+    const kneeY = footY / 2 + (bend * dx) / distance;
     return 'M' + hipX + ' 0L' + kneeX + ' ' + kneeY + 'L' + footX + ' ' + footY;
+  }
+
+  /* ── помощники, которые толкают колесо ───────────────────────────────── */
+
+  const ground = 47;
+  const stepSeconds = 0.82;
+
+  type Pt = [number, number];
+
+  /** двухзвенная конечность: бедро/плечо → сустав → стопа/кисть */
+  function limb(a: Pt, b: Pt, seg: number, bend: number): string {
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const distance = Math.max(1, Math.hypot(dx, dy));
+    const k = Math.sqrt(Math.max(0, seg * seg - (distance * distance) / 4));
+    const mx = (a[0] + b[0]) / 2 - (bend * k * dy) / distance;
+    const my = (a[1] + b[1]) / 2 + (bend * k * dx) / distance;
+    const f = (n: number) => Math.round(n * 10) / 10;
+    return `M${f(a[0])} ${f(a[1])}L${f(mx)} ${f(my)}L${f(b[0])} ${f(b[1])}`;
+  }
+
+  /** шаг: стопа стоит на полу и уезжает назад, затем переносится вперёд */
+  function foot(side: number, p: number): Pt {
+    const cycle = ((p % 1) + 1) % 1;
+    const stance = cycle < 0.55;
+    const fraction = stance ? cycle / 0.55 : (cycle - 0.55) / 0.45;
+    const dx = stance ? 12 * (1 - 2 * fraction) : 12 * (2 * fraction - 1);
+    const lift = stance ? 0 : 7 * Math.sin(Math.PI * fraction);
+    return [side * 64 + dx, ground - lift];
+  }
+
+  function pusher(side: number, time: number) {
+    const step = time / stepSeconds;
+    const push = Math.sin((time / 2.4) * Math.PI * 2);
+    const hip: Pt = [side * 64, -6];
+    const shoulder: Pt = [side * (54 - push * 2), -37];
+    const head: Pt = [side * 52, -56];
+    const hands: Pt[] = [
+      [side * 49, -2],
+      [side * 50, 9],
+    ];
+
+    return {
+      legs: [
+        limb(hip, foot(side, step), 28, side),
+        limb(hip, foot(side, step + 0.5), 28, side),
+      ],
+      torso: `M${hip[0]} ${hip[1]}L${shoulder[0]} ${shoulder[1]}`,
+      arms: hands.map((hand) => limb(shoulder, hand, 23, -side)),
+      head,
+    };
   }
 
   onMount(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => { reduced = media.matches; };
+    const sync = () => {
+      reduced = media.matches;
+    };
     sync();
     media.addEventListener('change', sync);
-    const observer = new IntersectionObserver(([entry]) => { visible = !!entry?.isIntersecting; });
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+    });
     observer.observe(host);
-    return () => { observer.disconnect(); media.removeEventListener('change', sync); };
+    return () => {
+      observer.disconnect();
+      media.removeEventListener('change', sync);
+    };
   });
 
   $effect(() => {
@@ -60,7 +119,11 @@
     let previous = 0;
     let frame = requestAnimationFrame(advance);
     function advance(now: number) {
-      if (previous) phase += Math.min(now - previous, 64) * 2 * Math.PI / 9800;
+      if (previous) {
+        const dt = Math.min(now - previous, 64);
+        phase += (dt * 2 * Math.PI) / 9800;
+        clock += dt / 1000;
+      }
       previous = now;
       frame = requestAnimationFrame(advance);
     }
@@ -69,8 +132,12 @@
 </script>
 
 <div bind:this={host}>
-  <svg viewBox="0 0 470 325" role="img" aria-label="Стикмен балансирует на колесе. За оборот колесо проходит расстояние, равное длине окружности.">
-    <path class="track" d="M38 263H432" />
+  <svg
+    viewBox="0 45 470 280"
+    role="img"
+    aria-label="Стикмен балансирует на колесе, двое помощников толкают колесо вперёд и назад. За оборот колесо проходит расстояние, равное длине окружности."
+  >
+    <path class="track" d="M20 263H458" />
     <line class="distance" x1="82" y1="263" x2={center} y2="263" />
     <g transform="translate({center} 216)">
       <g transform="rotate({progress * 360})">
@@ -79,6 +146,21 @@
         <circle class="hub" r="6" />
         <circle class="mark-point" cy={radius} r="5" />
       </g>
+
+      {#each [-1, 1] as side (side)}
+        {@const p = pusher(side, clock)}
+        <g class="pusher">
+          {#each p.legs as d}
+            <path class="limb" d={d} />
+          {/each}
+          <path class="limb" d={p.torso} />
+          {#each p.arms as d}
+            <path class="limb" d={d} />
+          {/each}
+          <circle class="head" cx={p.head[0]} cy={p.head[1]} r="13" />
+        </g>
+      {/each}
+
       <Stick armPaths={[balancingArm(-1), balancingArm(1)]} x={0} y={hipY} legPaths={[leg(0, -3), leg(0.5, 3)]} />
     </g>
     <g class="measure">
@@ -89,12 +171,53 @@
 </div>
 
 <style>
-  svg { display: block; width: 100%; height: auto; }
-  .track, .measure path { fill: none; stroke: var(--sn-grid-strong); stroke-width: 1.4; }
-  .distance { stroke: var(--sn-orange); stroke-width: 3; }
-  .wheel { fill: var(--sn-paper-2); stroke: var(--sn-ink); stroke-width: 4; }
-  .spokes { fill: none; stroke: var(--sn-muted); stroke-width: 1.5; }
-  .hub { fill: var(--sn-ink); }
-  .mark-point { fill: var(--sn-orange); }
-  .measure text { fill: var(--sn-orange-ink); text-anchor: middle; font: 16px var(--sn-mono); }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .track,
+  .measure path {
+    fill: none;
+    stroke: var(--sn-grid-strong);
+    stroke-width: 1.4;
+  }
+  .distance {
+    stroke: var(--sn-orange);
+    stroke-width: 3;
+  }
+  .wheel {
+    fill: var(--sn-paper-2);
+    stroke: var(--sn-ink);
+    stroke-width: 4;
+  }
+  .spokes {
+    fill: none;
+    stroke: var(--sn-muted);
+    stroke-width: 1.5;
+  }
+  .hub {
+    fill: var(--sn-ink);
+  }
+  .mark-point {
+    fill: var(--sn-orange);
+  }
+  .measure text {
+    fill: var(--sn-orange-ink);
+    text-anchor: middle;
+    font: 16px var(--sn-mono);
+  }
+  .limb {
+    fill: none;
+    stroke: var(--sn-ink);
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .head {
+    fill: var(--sn-paper);
+    stroke: var(--sn-ink);
+    stroke-width: 5.5;
+  }
 </style>
