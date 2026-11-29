@@ -5,6 +5,7 @@
   import CharacterNote from '../lib/new/CharacterNote.svelte';
   import Button from '../lib/new/Button.svelte';
   import { showHomeSection } from '../lib/router.svelte';
+  import { href } from '../lib/router.svelte';
   import { HOME_SUBJECTS } from '../lib/new/subjects';
   import { FAQ, SUBJECTS } from '../lib/data';
   import { TOTAL_TASKS } from '../lib/learning/tasks';
@@ -13,16 +14,17 @@
 
   const topicCount = SUBJECTS.reduce((sum, subject) => sum + subject.topicsList.length, 0);
 
-  const method = [
-    { title: 'Понять', text: 'Прочитай короткий конспект с формулами и примерами.' },
-    { title: 'Решить', text: 'Выполни задания ЕГЭ и посмотри разбор ошибок.' },
-    { title: 'Закрепить', text: 'Повтори сложные темы и проверь себя на пробнике.' },
+  const tools = [
+    { title: 'Банк задач', text: 'Все номера ЕГЭ с ответами и решением.', href: '/bank', tag: `${TOTAL_TASKS} задач` },
+    { title: 'Бесконечная доска', text: 'Черновик без границ: рисуйте и решайте.', href: '/board', tag: '3 доски' },
+    { title: 'Конспекты', text: 'Формулы и схемы в одном месте.', href: '/notes', tag: '6 постеров' },
+    { title: 'Тренажёр', text: 'Задачи с проверкой и разбором.', href: '/trainer', tag: 'без таймера' },
   ];
 </script>
 
 <svelte:head>
   <title>Соткино — Понимай. Решай. Поступай.</title>
-  <meta name="description" content="Соткино — бесплатная подготовка к ЕГЭ. Теория, задания с разбором и пробники." />
+  <meta name="description" content="Соткино — бесплатная подготовка к ЕГЭ. Теория, банк задач, пробники и бесконечная доска." />
 </svelte:head>
 
 <section class="hero" aria-labelledby="hero-title">
@@ -37,7 +39,7 @@
       <p class="lead">Короткая теория, задания с разбором и пробники. Готовься в своём темпе, бесплатно и без рекламы.</p>
       <div class="actions">
         <Button variant="accent" arrow onclick={() => showHomeSection('subjects')}>Выбрать предмет</Button>
-        <button class="variant" onclick={onvariant}>Войти по номеру варианта</button>
+        <a class="link-btn" href={href('/bank')}>Банк задач</a>
       </div>
     </div>
 
@@ -50,7 +52,7 @@
 
 <section class="facts" aria-label="Платформа в цифрах">
   <div class="sn-container facts-grid">
-    <div><strong>{TOTAL_TASKS}</strong><span>заданий с разбором</span></div>
+    <div><strong>{TOTAL_TASKS}</strong><span>задач с разбором</span></div>
     <div><strong>{topicCount}</strong><span>тем программы</span></div>
     <div><strong>{SUBJECTS.length}</strong><span>предмета</span></div>
     <div><strong>0 ₽</strong><span>без подписки и рекламы</span></div>
@@ -62,7 +64,7 @@
     <div class="section-head">
       <div>
         <h2 id="subjects-title" tabindex="-1">Предметы</h2>
-        <p>Выбери предмет, чтобы открыть темы, теорию и задания.</p>
+        <p>Выберите предмет — внутри темы, вебинары и домашки.</p>
       </div>
       <SceneMotionToggle />
     </div>
@@ -74,30 +76,50 @@
   </div>
 </section>
 
-<section class="method" id="method" aria-labelledby="method-title">
+<section class="exam" aria-labelledby="exam-title">
   <div class="sn-container">
-    <h2 id="method-title" tabindex="-1">Как устроена подготовка</h2>
-    <ol class="method-grid">
-      {#each method as item (item.title)}
-        <li>
-          <h3>{item.title}</h3>
-          <p>{item.text}</p>
-        </li>
-      {/each}
-    </ol>
+    <div class="exam-band">
+      <div>
+        <p class="sn-label">пробник</p>
+        <h2 id="exam-title">Пробный экзамен</h2>
+        <p>Полный вариант с таймером и разбором. Проверьте себя до настоящего экзамена.</p>
+      </div>
+      <button type="button" class="exam-btn" onclick={onvariant}>
+        <span>Начать пробный экзамен</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
   </div>
 </section>
 
-<section class="support" id="faq" aria-labelledby="support-title">
-  <div class="sn-container support-grid">
-    <div class="support-copy">
-      <span class="sn-label">Поддержка</span>
-      <h2 id="support-title" tabindex="-1">Частые вопросы</h2>
-      <p>Коротко о том, как всё устроено. Если ответа нет — начни с тренажёра, там всё интерактивно.</p>
-      <button class="support-link" onclick={onvariant}>Открыть вариант по номеру →</button>
+<section class="tools" aria-labelledby="tools-title">
+  <div class="sn-container">
+    <div class="section-head">
+      <div>
+        <h2 id="tools-title">Что внутри</h2>
+      </div>
     </div>
+    <div class="tools-grid">
+      {#each tools as tool (tool.title)}
+        <a class="tool" href={href(tool.href)}>
+          <span class="tool-tag">{tool.tag}</span>
+          <strong>{tool.title}</strong>
+          <span>{tool.text}</span>
+          <span class="tool-go">Открыть →</span>
+        </a>
+      {/each}
+    </div>
+  </div>
+</section>
 
-    <div class="faq">
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="sn-container faq-grid">
+    <div class="faq-copy">
+      <span class="sn-label">поддержка</span>
+      <h2 id="faq-title" tabindex="-1">Частые вопросы</h2>
+      <p>Коротко о том, как всё устроено.</p>
+    </div>
+    <div class="faq-list">
       {#each FAQ as item, i (item.q)}
         <details class="qa" open={i === 0}>
           <summary>{item.q}<span aria-hidden="true">+</span></summary>
@@ -147,14 +169,9 @@
     font-style: normal;
   }
 
-  .lead,
-  .section-head p,
-  .method-grid p {
-    color: var(--sn-muted);
-  }
-
   .lead {
     max-width: 38ch;
+    color: var(--sn-muted);
     font-size: clamp(16px, 1.6vw, 20px);
     line-height: 1.55;
   }
@@ -167,21 +184,19 @@
     margin-top: 28px;
   }
 
-  .variant {
+  .link-btn {
     min-height: 44px;
-    padding: 4px 0;
-    border: 0;
-    background: none;
+    display: inline-flex;
+    align-items: center;
     color: var(--sn-ink);
     font-size: 14px;
     font-weight: 600;
     text-decoration: underline;
     text-decoration-color: var(--sn-grid-strong);
     text-underline-offset: 5px;
-    cursor: pointer;
   }
 
-  .variant:hover {
+  .link-btn:hover {
     text-decoration-color: currentColor;
   }
 
@@ -208,10 +223,47 @@
     font-size: 13px;
   }
 
+  .facts {
+    border-bottom: 1px solid var(--sn-grid);
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .facts-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 24px;
+    border-left: 1px solid var(--sn-grid);
+  }
+
+  .facts-grid > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .facts-grid strong {
+    font-family: var(--sn-display);
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .facts-grid span {
+    font-family: var(--sn-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sn-dim);
+  }
+
   .subjects,
-  .method {
-    padding: clamp(42px, 6vw, 84px) 0;
-    scroll-margin-top: 8px;
+  .tools,
+  .faq {
+    padding: clamp(42px, 6vw, 78px) 0;
   }
 
   .section-head {
@@ -220,11 +272,12 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 8px 24px;
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
 
   .section-head p {
     margin-top: 8px;
+    color: var(--sn-muted);
   }
 
   h2 {
@@ -238,119 +291,124 @@
     gap: clamp(14px, 1.6vw, 22px);
   }
 
-  .method {
-    border-top: 1px solid var(--sn-grid);
-    background: var(--sn-white);
+  .exam {
+    padding-bottom: clamp(42px, 6vw, 78px);
   }
 
-  .method-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px 38px;
-    margin: 28px 0 0;
-    padding: 0;
-    list-style-position: inside;
+  .exam-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: clamp(24px, 3.6vw, 44px);
+    border: 1px solid var(--sn-ink);
+    background:
+      linear-gradient(rgba(218, 217, 211, 0.4) 1px, transparent 1px) 0 0 / 100% 32px,
+      var(--sn-paper);
   }
 
-  .method-grid li {
-    padding-top: 17px;
-    border-top: 1px solid var(--sn-grid-strong);
+  .exam-band h2 {
+    margin: 8px 0;
+    font-size: clamp(28px, 3.6vw, 44px);
   }
 
-  .method-grid li::marker {
-    color: var(--sn-orange-ink);
-    font-weight: 650;
+  .exam-band p:not(.sn-label) {
+    max-width: 44ch;
+    color: var(--sn-muted);
+    font-size: 14px;
+    line-height: 1.5;
   }
 
-  .method-grid h3 {
-    display: inline;
-    font-size: 22px;
+  .exam-btn {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: clamp(20px, 2.6vw, 30px) clamp(24px, 3vw, 40px);
+    border: 0;
+    background: var(--sn-orange);
+    color: #fff;
+    font-family: var(--sn-display);
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s var(--sn-ease);
   }
 
-  .method-grid p {
-    margin-top: 8px;
-    max-width: 32ch;
+  .exam-btn:hover {
+    background: var(--sn-orange-ink);
+    transform: translateY(-2px);
   }
 
-  .facts {
-    border-bottom: 1px solid var(--sn-grid);
-    background: var(--sn-white);
-  }
-
-  .facts-grid {
+  .tools-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
   }
 
-  .facts-grid > div {
-    padding: 18px 20px;
-    border-left: 1px solid var(--sn-grid);
+  .tool {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px;
+    border: 1px solid var(--sn-grid);
+    background: var(--sn-white);
+    color: var(--sn-ink);
+    transition: border-color 0.2s, transform 0.2s var(--sn-ease);
   }
 
-  .facts-grid > div:first-child {
-    padding-left: 0;
-    border-left: 0;
+  .tool:hover {
+    border-color: var(--sn-orange-ink);
+    transform: translateY(-1px);
   }
 
-  .facts-grid strong {
-    display: block;
-    font-family: var(--sn-display);
-    font-size: clamp(24px, 2.6vw, 34px);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1;
-  }
-
-  .facts-grid span {
-    display: block;
-    margin-top: 6px;
+  .tool-tag {
     font-family: var(--sn-mono);
-    font-size: var(--sn-small);
-    letter-spacing: 0.05em;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--sn-dim);
   }
 
-  .support {
-    padding: clamp(42px, 6vw, 80px) 0;
+  .tool strong {
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+
+  .tool span:not(.tool-tag) {
+    color: var(--sn-muted);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .tool-go {
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sn-orange-ink);
+  }
+
+  .faq {
     border-top: 1px solid var(--sn-grid);
   }
 
-  .support-grid {
+  .faq-grid {
     display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
+    grid-template-columns: 0.8fr 1.2fr;
     gap: clamp(24px, 4vw, 64px);
     align-items: start;
   }
 
-  .support-copy h2 {
-    margin: 12px 0 10px;
-    font-size: clamp(30px, 4vw, 48px);
+  .faq-copy h2 {
+    margin: 10px 0;
   }
 
-  .support-copy p {
-    max-width: 38ch;
+  .faq-copy p {
     color: var(--sn-muted);
   }
 
-  .support-link {
-    margin-top: 18px;
-    padding: 0;
-    border: 0;
-    background: none;
-    font-family: var(--sn-mono);
-    font-size: var(--sn-small);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--sn-orange-ink);
-    cursor: pointer;
-  }
-
-  .support-link:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .faq {
+  .faq-list {
     border-top: 1px solid var(--sn-grid-strong);
   }
 
@@ -393,12 +451,21 @@
     color: var(--sn-muted);
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .hero-grid {
       grid-template-columns: 1fr;
-      gap: 28px;
     }
 
+    .tools-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
     .art {
       width: min(100%, 520px);
     }
@@ -407,30 +474,32 @@
       transform: scale(1.04);
     }
 
-    .section-head {
-      gap: 4px 16px;
-      margin-bottom: 18px;
-    }
-
-    .subject-grid,
-    .method-grid {
+    .facts-grid,
+    .subject-grid {
       grid-template-columns: 1fr;
     }
 
-    .facts-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .facts-grid > div:nth-child(3) {
-      padding-left: 0;
+    .facts-grid > div {
+      padding: 14px 0;
       border-left: 0;
+      border-top: 1px solid var(--sn-grid);
     }
 
-    .facts-grid > div:nth-child(-n + 2) {
-      border-bottom: 1px solid var(--sn-grid);
+    .facts-grid > div:first-child {
+      border-top: 0;
     }
 
-    .support-grid {
+    .exam-band {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .exam-btn {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .tools-grid {
       grid-template-columns: 1fr;
     }
   }

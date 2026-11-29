@@ -37,7 +37,9 @@
 
       <div class="col">
         <p class="col-title sn-mono">Платформа</p>
-        <a href={href('/trainer')}>Задания</a>
+        <a href={href('/bank')}>Банк задач</a>
+        <a href={href('/board')}>Доска</a>
+        <a href={href('/trainer')}>Тренажёр</a>
         <button onclick={onvariant}>По номеру варианта</button>
         <a href={href('/theory')}>Теория</a>
         <a href={href('/notes')}>Конспекты</a>
@@ -47,7 +49,7 @@
 
       <div class="col">
         <p class="col-title sn-mono">Помощь</p>
-        <button onclick={() => showHomeSection('method')}>О платформе</button>
+        <button onclick={() => showHomeSection('faq')}>О платформе</button>
         <button onclick={() => showHomeSection('support')}>Поддержка</button>
         <a href={href('/legal')}>Политика конфиденциальности</a>
         <a href={href('/legal')}>Пользовательское соглашение</a>

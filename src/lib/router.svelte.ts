@@ -5,12 +5,18 @@ export type SubjectId = 'math' | 'physics' | 'cs';
 export type Route =
   | { name: 'home' }
   | { name: 'subject'; id: SubjectId }
+  | { name: 'topic'; id: SubjectId; index: number }
   | { name: 'trainer'; subject?: SubjectId; topic?: number; review?: boolean }
   | { name: 'variant'; number: string; subject: SubjectId }
   | { name: 'theory'; subject?: SubjectId }
   | { name: 'theoryArticle'; id: SubjectId; slug: string }
   | { name: 'notes'; subject?: SubjectId }
   | { name: 'note'; subject: SubjectId; slug: string }
+  | { name: 'bank' }
+  | { name: 'bankSubject'; id: SubjectId }
+  | { name: 'bankNumber'; id: SubjectId; no: number }
+  | { name: 'bankTopic'; id: SubjectId; no: number; topic: number }
+  | { name: 'board'; board?: number }
   | { name: 'dashboard' }
   | { name: 'legal' }
   | { name: 'notfound' };
@@ -62,6 +68,37 @@ const parse = (hash: string): Route => {
 
   if (head === 'dashboard' && !second) return { name: 'dashboard' };
   if (head === 'legal' && !second) return { name: 'legal' };
+
+  if (head === 'topic') {
+    if (isSubject(second)) {
+      const index = Number(third);
+      if (Number.isInteger(index) && index >= 0) return { name: 'topic', id: second, index };
+    }
+    return { name: 'notfound' };
+  }
+
+  if (head === 'bank') {
+    if (!second) return { name: 'bank' };
+    if (!isSubject(second)) return { name: 'notfound' };
+    if (!third) return { name: 'bankSubject', id: second };
+    const no = Number(third);
+    if (!Number.isInteger(no) || no <= 0) return { name: 'notfound' };
+    const fourth = parts[3];
+    if (fourth === undefined) return { name: 'bankNumber', id: second, no };
+    const topic = Number(fourth);
+    if (!Number.isInteger(topic) || topic < 0) return { name: 'notfound' };
+    return { name: 'bankTopic', id: second, no, topic };
+  }
+
+  if (head === 'board') {
+    if (!second) return { name: 'board' };
+    const board = Number(second);
+    if (Number.isInteger(board) && board >= 1 && board <= 3) {
+      return { name: 'board', board: board - 1 };
+    }
+    return { name: 'notfound' };
+  }
+
   if (!second && SUBJECTS.includes(head as SubjectId)) {
     return { name: 'subject', id: head as SubjectId };
   }
@@ -98,6 +135,8 @@ export const isActive = (path: string): boolean => {
 export const currentSubject = (): SubjectId | undefined => {
   const route = nav.route;
   if (route.name === 'subject') return route.id;
+  if (route.name === 'topic') return route.id;
+  if (route.name === 'bankSubject' || route.name === 'bankNumber' || route.name === 'bankTopic') return route.id;
   if (route.name === 'trainer' || route.name === 'variant') return route.subject;
   if (route.name === 'theory' || route.name === 'notes') return route.subject;
   if (route.name === 'theoryArticle') return route.id;

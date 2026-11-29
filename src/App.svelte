@@ -5,6 +5,7 @@
   import SearchDialog from './lib/new/SearchDialog.svelte';
   import Home from './pages/Home.svelte';
   import Subject from './pages/Subject.svelte';
+  import TopicPage from './pages/TopicPage.svelte';
   import Trainer from './pages/Trainer.svelte';
   import Variant from './pages/Variant.svelte';
   import Dashboard from './pages/Dashboard.svelte';
@@ -12,6 +13,8 @@
   import TheoryIndex from './pages/TheoryIndex.svelte';
   import NotesIndex from './pages/NotesIndex.svelte';
   import Note from './pages/Note.svelte';
+  import Bank from './pages/Bank.svelte';
+  import Board from './pages/Board.svelte';
   import Legal from './pages/Legal.svelte';
   import NotFound from './pages/NotFound.svelte';
   import { nav } from './lib/router.svelte';
@@ -29,7 +32,7 @@
   };
 </script>
 
-<div class="sn">
+<div class="sn" class:workspace={route.name === 'board'}>
   <Header onvariant={openVariant} onsearch={openSearch} />
 
   <main class="sn-main">
@@ -37,6 +40,26 @@
       <Home onvariant={openVariant} />
     {:else if route.name === 'subject'}
       <Subject id={route.id} />
+    {:else if route.name === 'topic'}
+      {#key route.id + route.index}
+        <TopicPage id={route.id} index={route.index} />
+      {/key}
+    {:else if route.name === 'bank'}
+      <Bank />
+    {:else if route.name === 'bankSubject'}
+      {#key route.id}
+        <Bank id={route.id} />
+      {/key}
+    {:else if route.name === 'bankNumber'}
+      {#key route.id + route.no}
+        <Bank id={route.id} no={route.no} />
+      {/key}
+    {:else if route.name === 'bankTopic'}
+      {#key route.id + route.no + route.topic}
+        <Bank id={route.id} no={route.no} topic={route.topic} />
+      {/key}
+    {:else if route.name === 'board'}
+      <Board board={route.board} />
     {:else if route.name === 'trainer'}
       <Trainer subject={route.subject} topic={route.topic} review={route.review} />
     {:else if route.name === 'variant'}
@@ -64,7 +87,16 @@
     {/if}
   </main>
 
-  <Footer onvariant={openVariant} onsearch={openSearch} />
+  {#if route.name !== 'board'}
+    <Footer onvariant={openVariant} onsearch={openSearch} />
+  {/if}
   <VariantDialog open={variantOpen} onclose={() => (variantOpen = false)} />
   <SearchDialog open={searchOpen} onclose={() => (searchOpen = false)} />
 </div>
+
+<style>
+  .sn.workspace :global(.sn-main) {
+    padding: 0;
+    min-height: 0;
+  }
+</style>
