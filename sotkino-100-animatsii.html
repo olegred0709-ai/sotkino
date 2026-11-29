@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6f2">
+<title>Учебные сцены / Соткино</title>
+<style>
+:root{color-scheme:light;--paper:#f7f6f2;--sheet:#fbfaf6;--ink:#22211e;--muted:#625c54;--line:#dcd7ce;--accent:#b13920;--orange:#f45535;--tile:#f0ece3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a{color:inherit}
+.wrap{width:min(1320px,calc(100% - 104px));margin:auto}
+.mast{border-bottom:1px solid var(--line)}
+.mast .wrap{display:flex;min-height:70px;align-items:center;justify-content:space-between;gap:20px}
+.wordmark{display:inline-flex;align-items:baseline;gap:13px;text-decoration:none}
+.wordmark strong{font-size:26px;letter-spacing:-.055em;font-weight:900}
+.wordmark strong b{color:var(--orange);margin-left:2px}
+.nav{font-size:14px;text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}
+.nav:hover{border-color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:clamp(34px,6vw,108px);align-items:center;padding:64px 0 66px}
+.eyebrow{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}
+.eyebrow::before{width:7px;height:7px;background:var(--orange);content:"";display:block}
+h1,h2,p{margin:0}
+h1{font-size:clamp(56px,7.45vw,115px);letter-spacing:-.092em;line-height:.96;margin:21px 0 27px;font-weight:900}
+h1 span{color:var(--orange);margin-left:.035em}
+.intro{font-size:clamp(17px,1.6vw,21px);color:var(--muted);max-width:355px}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.primary,.secondary,.small,.chip,.icon{border:1px solid var(--line);border-radius:6px;background:var(--sheet);font-weight:700;font-size:14px}
+.primary,.secondary{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;text-decoration:none;min-height:45px}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.primary:hover{background:#8e2d1b}
+.secondary:hover,.small:hover,.icon:hover{border-color:var(--ink)}
+.stage-box{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sheet);box-shadow:0 10px 30px rgba(65,47,29,.04)}
+.stage-top,.stage-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;font:12px/1.4 ui-monospace,monospace;color:var(--muted)}
+.stage-top{border-bottom:1px solid var(--line)}
+.stage-caption{border-top:1px solid var(--line);background:var(--tile);min-height:47px}
+.stage-caption a{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
+.stage-caption a:hover{text-decoration:underline}
+.scene-window{position:relative;display:grid;place-items:center;background-image:linear-gradient(#5044390e 1px,transparent 1px),linear-gradient(90deg,#5044390e 1px,transparent 1px);background-size:24px 24px;background-position:center}
+#hero-window{min-height:340px;overflow:hidden}
+#hero-window svg{width:min(100%,480px);display:block}
+.cross{position:absolute;top:12px;right:15px;color:#8a7f72;font:20px/1 monospace}
+.catalog{border-top:1px solid var(--line);padding:37px 0 64px}
+.catalog-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-end;margin-bottom:20px}
+h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.065em;line-height:1}
+.catalog-head p{color:var(--muted);font:13px/1.4 ui-monospace,monospace;white-space:nowrap}
+.filters{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:19px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip,.small{padding:8px 12px;min-height:39px}
+.chip[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.chip:not([aria-pressed=true]):hover{border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--line);border-radius:9px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:#a39b8d;box-shadow:0 6px 20px #38280c0b}
+.tile-preview{display:block;width:100%;border:0;background-color:transparent;padding:0;position:relative}
+.tile-preview:focus-visible{outline-offset:-4px}
+.tile-preview .scene-window{width:100%;display:block}
+.tile-preview svg{display:block;width:100%;height:auto}
+.cardfoot{border-top:1px solid var(--line);padding:12px 13px 13px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.cardfoot h3{font-size:16px;line-height:1.2;margin:0 0 4px}
+.cardfoot p{font-size:13px;color:var(--muted)}
+.icon{display:grid;place-items:center;min-width:37px;min-height:37px;padding:0 8px;font-weight:400;font-size:18px}
+.footer{border-top:1px solid var(--line);min-height:74px;display:flex;align-items:center;color:var(--muted);font-size:14px}
+dialog{width:min(640px,calc(100% - 24px));max-height:calc(100% - 22px);border:1px solid var(--line);padding:0;border-radius:10px;background:var(--sheet);color:var(--ink);box-shadow:0 22px 80px #1a130b42}
+dialog::backdrop{background:#29231aad}
+.dialog-head,.dialog-body{padding:15px 18px}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dialog-head h2{font-size:30px}
+.dialog-body{border-top:1px solid var(--line)}
+.dialog-body p{color:var(--muted)}
+.dialog-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:13px 0 10px}
+.dialog-tools select{min-height:39px;padding:5px 8px;border:1px solid var(--line);background:var(--sheet);border-radius:6px}
+#timeline{width:100%;accent-color:var(--accent);display:block;margin:8px 0}
+#detail-stage{border-top:1px solid var(--line)}
+#detail-stage svg{width:min(100%,440px);display:block}
+#notice{position:fixed;bottom:18px;right:18px;margin:0;z-index:2;background:var(--ink);color:white;padding:9px 14px;border-radius:6px;font-size:14px;max-width:calc(100vw - 36px)}
+#notice:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:1030px){.wrap{width:calc(100% - 64px)}.hero{gap:35px}#hero-window{min-height:280px}}
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}.hero{grid-template-columns:1fr;padding:37px 0 35px;gap:28px}h1{font-size:clamp(52px,12vw,93px);margin:14px 0 18px}.actions{margin-top:19px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.catalog{padding-top:27px}.catalog-head{align-items:baseline}}
+@media(max-width:440px){.mast .wrap{min-height:56px}.catalog-head h2{font-size:33px}.cardfoot{padding:9px}.cardfoot h3{font-size:14px}.cardfoot p{font-size:12px}.cardfoot .icon{min-width:32px;min-height:32px}#hero-window{min-height:235px}.stage-caption{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+<a class="wordmark" href="#top" aria-label="Соткино — наверх"><strong>СОТКИНО<b>.</b></strong></a>
+<a class="nav" href="#catalog">К сценам</a>
+</div></header>
+<main id="top">
+<section class="hero wrap" aria-labelledby="title">
+<div><p class="eyebrow">Галерея анимаций</p><h1 id="title">Учебные сцены<span>.</span></h1><p class="intro">Вебинары, домашние задания и отправка решений. Открой сцену, чтобы посмотреть её в деталях и скачать SVG.</p>
+<div class="actions"><a class="primary" href="#catalog" id="hero-count">Смотреть сценки</a><a class="secondary" href="#catalog" id="ege-link">Отправка решения</a></div></div>
+<div class="stage-box"><div class="stage-top"><span>Объяснение у доски</span><span>5 секунд</span></div>
+<div id="hero-window" class="scene-window"><span class="cross" aria-hidden="true">+</span></div>
+<div class="stage-caption"><span>Зацикленная анимация · SVG</span><a href="#board">Открыть сцену</a></div>
+</div>
+</section>
+<section id="catalog" class="catalog">
+<div class="wrap">
+<div class="catalog-head"><h2>Все сценки</h2><p id="count" aria-live="polite"></p></div>
+<div class="filters"><div class="chips" id="filters" role="group" aria-label="Категория сценок"></div><button type="button" class="small" id="global-play">Пауза анимаций</button></div>
+<div class="grid" id="gallery"></div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap">Соткино · Галерея анимаций</div></footer>
+<dialog id="detail" aria-labelledby="detail-title">
+<div class="dialog-head"><h2 id="detail-title"></h2><button class="icon" type="button" id="close" aria-label="Закрыть">×</button></div>
+<div id="detail-stage" class="scene-window"></div>
+<div class="dialog-body">
+<p id="detail-text"></p>
+<div class="dialog-tools"><button class="small" id="detail-play" type="button">Пауза</button><button class="small" id="restart" type="button">С начала</button>
+<select id="speed" aria-label="Скорость"><option value=".5">×0,5</option><option value="1" selected>×1</option><option value="1.5">×1,5</option><option value="2">×2</option></select>
+<button class="primary" type="button" id="download">Скачать SVG</button></div>
+<input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Позиция в цикле"></div>
+</dialog>
+<p id="notice" role="status"></p>
+<script>
+'use strict';
+
+const ink = '#22211e';
+const muted = '#716659';
+const grey = '#bdb2a4';
+const paper = '#fbfaf6';
+const brick = '#e8dfd0';
+const orange = '#f45535';
+const tau = Math.PI * 2;
+const mix = (start,end,amount) => start+(end-start)*amount;
+const lerpPoint = (start,end,amount) => start.map((value,i)=>mix(value,end[i],amount));
+const stagePoint = (x,y,scale,turn) => (px,py) => [
+  40+((px-x)*Math.cos(turn)+(py-y)*Math.sin(turn))/scale,
+  ((py-y)*Math.cos(turn)-(px-x)*Math.sin(turn))/scale
+];
+const sin = phase => Math.sin(tau * phase);
+const cos = phase => Math.cos(tau * phase);
+const ease = x => {
+  const n = Math.max(0, Math.min(1, x));
+  return n * n * (3 - 2 * n);
+};
+
+const line = (x1,y1,x2,y2,stroke=ink,w=2) =>
+  ['line',{x1,y1,x2,y2,stroke,'stroke-width':w}];
+const path = (points,stroke=ink,w=4.8,fill='none') =>
+  ['path',{d:points.map(([x,y],i) => (i?'L':'M')+x+','+y).join(' '),stroke,'stroke-width':w,fill}];
+const circle = (cx,cy,r,fill='none',stroke=ink,w=2) =>
+  ['circle',{cx,cy,r,fill,stroke,'stroke-width':w}];
+const rect = (x,y,width,height,fill=brick,stroke=ink,w=2,rx=2) =>
+  ['rect',{x,y,width,height,rx,fill,stroke,'stroke-width':w}];
+const ellipse = (cx,cy,rx,ry,fill) => ['ellipse',{cx,cy,rx,ry,fill}];
+const floor = (y=175) => line(47,y,313,y,grey,1.2);
+const dot = (x,y,r=3) => circle(x,y,r,orange,'none',0);
+const shadow = (x,y=174,r=22) => ellipse(x,y,r,3,'#29201915');
+
+
+const scenes = [];
+const textAt=(x,y,value)=>['text',{x,y,fill:ink,'font-size':12,'font-family':'system-ui'},value];
+
+// Solve the elbow or knee from two fixed bone lengths and a contact target.
+function limb(root,target,upper,lower,side,color=ink){
+  const dx=target[0]-root[0], dy=target[1]-root[1];
+  const length=Math.hypot(dx,dy)||1;
+  const d=Math.min(upper+lower-.001,Math.max(Math.abs(upper-lower)+.001,length));
+  const ux=dx/length, uy=dy/length;
+  const along=(upper*upper-lower*lower+d*d)/(2*d);
+  const bend=side*Math.sqrt(Math.max(0,upper*upper-along*along));
+  return path([root,[root[0]+ux*along-uy*bend,root[1]+uy*along+ux*bend],[root[0]+ux*d,root[1]+uy*d]],color,4.6);
+}
+function student(t,seated,near,far,lean,nod=0){
+  const hip=seated?[142,125]:[149+lean,116];
+  const shoulder=[hip[0]+5+lean,hip[1]-38+.75*cos(t)];
+  const feet=seated?[[171,171],[161,171]]:[[160,171],[135,171]];
+  return [
+    limb(hip,feet[1],35,31,-1,muted),line(...feet[1],feet[1][0]+8,172,muted,4),
+    limb(hip,feet[0],35,31,-1),line(...feet[0],feet[0][0]+9,172,ink,4),
+    limb(shoulder,far,27,28,1,muted),path([hip,shoulder],ink,5),
+    circle(shoulder[0]+3+lean*.3+3*Math.sin(nod),shoulder[1]-18+2*(1-Math.cos(nod)),11,paper,ink,4.6),
+    limb(shoulder,near,27,28,1)
+  ];
+}
+function furniture(){
+  return [line(120,130,154,130,muted,4),line(124,131,122,173,muted),line(150,131,152,173,muted),
+    line(171,123,286,123,ink,3),line(179,124,179,174,grey),line(277,124,277,174,grey)];
+}
+function screen(){return [rect(213,68,68,46,paper,ink,2,4),line(212,117,280,117,muted,3)];}
+function lesson(id,name,group,seconds,description,draw){scenes.push({id,name,group,seconds,description,draw});}
+lesson('board','Объяснение у доски','Вебинар',5,'Во время разбора преподаватель ведёт указкой вдоль графика и возвращается к началу.',t=>{
+  const q=(1-cos(t))/2, tip=[214+48*q,96-31*q*q], hand=[184+10*q,95-9*q];
+  return [floor(),rect(195,45,103,72,paper,muted),path(Array.from({length:16},(_,i)=>[214+48*i/15,96-31*(i/15)**2]),orange,2),
+    ...student(t,false,hand,[142,116],2*q),line(...hand,...tip,ink,2),dot(...tip)];
+});
+lesson('question','Вопрос на вебинаре','Вебинар',4,'Поднятая рука для очереди вопросов. Ступни остаются на полу, плечо поднимается вслед за рукой.',t=>{
+  const q=ease((1-cos(t))*.68);
+  return [floor(),...furniture(),...screen(),...student(t,true,[165+9*sin(t),111-64*q],[178,115],2*q)];
+});
+lesson('write','Решение в тетради','Домашняя работа',4,'На экране задания ученик записывает решение. Вторая рука придерживает лист.',t=>{
+  const writing=ease((t-.1)/.62);
+  const reset=ease((t-.77)/.21);
+  const q=writing*(1-reset);
+  const lift=4*Math.sin(Math.PI*reset);
+  const tip=[181+18*q,118-2*Math.sin(writing*6*Math.PI)-lift];
+  return [floor(),...furniture(),path([[171,121],[206,121],[201,111],[173,111]],grey,1,paper),
+    path(Array.from({length:25},(_,i)=>{
+      const f=Math.min(i/24,writing);
+      return [181+18*f,118-2*Math.sin(f*6*Math.PI)];
+    }),ink,1).map((v,i)=>i===1?{...v,opacity:1-reset}:v),
+    ...student(t,true,[tip[0]-3,tip[1]-6],[173,116],3+q),line(tip[0]-5,tip[1]-11,...tip,orange,3)];
+});
+lesson('photo','Фото решения','Отправка решения',4.8,'Перед прикреплением фотографии ученик выравнивает телефон над листом и удерживает его обеими руками.',t=>{
+  const q=ease((1-cos(t))*.7), x=181+3*q,y=103-13*q;
+  return [floor(),...furniture(),rect(177,116,36,5,paper,grey,1),...student(t,true,[x+9,y],[x-8,y+2],3*q),
+    rect(x-9,y-4,19,8,ink,ink,1,2),circle(x+5,y,1.5,orange,'none')];
+});
+lesson('attach','Прикрепление файла','Отправка решения',5,'Для поля вложения. Ученик нажимает на тачпад, и в форме появляется лист с загнутым уголком.',t=>{
+  const click=ease((t-.18)/.12)*(1-ease((t-.33)/.12));
+  const appear=ease((t-.30)/.14)*(1-ease((t-.85)/.15));
+  return [floor(),...furniture(),...screen(),line(184,121,221,121,muted,2),...student(t,true,[188,116+4*click],[173,117],2*click),
+    ['path',{d:'M235 77h14l6 6v21h-20ZM249 77v7h6',fill:paper,stroke:orange,'stroke-width':2,opacity:appear}]];
+});
+lesson('receipt','Решение отправлено','Отправка решения',4.4,'Для подтверждения успешной отправки. Появляется галочка, ученик опускает руки и кивает.',t=>{
+  const q=(1-cos(t))/2;
+  return [floor(),...furniture(),...screen(),path([[231,91],[240,100],[260,79]],orange,3),
+    ...student(t,true,[181-11*q,117+8*q],[171-8*q,119+8*q],2*q,.85*q)];
+});
+const standing = [
+  [31,24,25,43,26,58], [47,24,57,41,55,57],
+  [38,57,32,73,26,91], [42,57,48,74,53,91]
+];
+
+function person(x,y,{scale=1,turn=0,flip=1,arms=standing.slice(0,2),legs=standing.slice(2),hands=[],feet=[]}={}) {
+  const transform = (px,py) => [
+    x + scale * ((px-40)*flip*Math.cos(turn)-py*Math.sin(turn)),
+    y + scale * ((px-40)*flip*Math.sin(turn)+py*Math.cos(turn))
+  ];
+  // Keep authored contacts and use the original middle point as the bend guide.
+  function limb(points, contact, upper, lower, tint) {
+    const root = transform(points[0], points[1]);
+    const guide = transform(points[2], points[3]);
+    const end = contact || transform(points[4], points[5]);
+    const dx = end[0] - root[0], dy = end[1] - root[1];
+    const distance = Math.max(.001, Math.hypot(dx, dy));
+    const ux = dx / distance, uy = dy / distance;
+    const reach = (upper + lower) * scale;
+    const span = contact ? distance : Math.min(distance, reach);
+    const fit = Math.max(scale, span / (upper + lower));
+    const a = upper * fit, b = lower * fit;
+    const along = Math.max(0, Math.min(a, (a*a - b*b + span*span) / (2*span)));
+    const pole = (guide[1]-root[1])*ux - (guide[0]-root[0])*uy;
+    const bend = Math.sqrt(Math.max(0, a*a - along*along)) * Math.tanh(pole / (2.5*scale));
+    return path([root, [root[0]+ux*along-uy*bend, root[1]+uy*along+ux*bend],
+      [root[0]+ux*span,root[1]+uy*span]], tint, 4.8*scale);
+  }
+  return [
+    ...legs.map((leg,i)=>limb(leg,feet[i],21,20,i ? ink : '#504b44')),
+    path([transform(40,21),transform(40,55)],ink,4.8*scale),
+    ...arms.map((arm,i)=>limb(arm,hands[i],21,19,i ? ink : '#504b44')),
+    circle(...transform(40,7),11*scale,paper,ink,4.8*scale)
+  ];
+}
+
+const pulse = (t,a=.10,b=.28,c=.72,d=.92) => ease((t-a)/(b-a))*(1-ease((t-c)/(d-c)));
+const paintAlpha=(items,opacity)=>items.map(([tag,attrs,label])=>[tag,{...attrs,opacity},label]);
+function spark(x,y,p) {
+  const s=4+4*p;
+  const glow='#f45535'+Math.round(150+105*p).toString(16).padStart(2,'0');
+  return [line(x-s,y,x+s,y,glow,1.8),line(x,y-s,x,y+s,glow,1.8)];
+}
+lesson('wave','Приветствие ведущего','Вебинар',2.7,'Подходит на роль приветствия на главной или в личном кабинете.',t=>{
+  const greeting=pulse(t,.055,.24,.72,.96);
+  const wrist=greeting*sin(t*3);
+  return [floor(),shadow(178),...person(178,83-2*greeting,{turn:.07*greeting,
+    feet:[[164,172],[191,172]],arms:[standing[0],lerpPoint(standing[1],[49,25,64,18,62+9*wrist,1+3*wrist],greeting)]}),
+    ...paintAlpha(spark(226+6*wrist,74,.5+.5*cos(t*3)),greeting)];
+});
+lesson('book','Чтение условия','Домашняя работа',4.5,'Смотрит в открытую книгу и перелистывает страницу.',t=>{
+  const q=.6*sin(t)+.4*sin(t*2);
+  const flip=pulse(t,.26,.43,.51,.78);
+  const page=ease((t-.30)/.42);
+  const leaf=[mix(201,162,page),118-17*flip];
+  return [floor(),shadow(176),...person(174,83,{turn:.08*q+.12*flip,feet:[[160,172],[188,172]],
+    hands:[[162,131],lerpPoint([202,130],leaf,flip)],arms:[[32,24,25,48,45,55],[47,24,61,44,61,54]]}),
+    path([[161,117],[181,121],[202,111],[203,137],[183,146],[162,140],[161,117]],ink,1.9,paper),
+    path([[181,122],[183,145]],muted,1.2),
+    ...paintAlpha([path([[181,126],leaf,[183,145],[181,126]],orange,1.5,paper)],flip)];
+});
+
+const get = id => document.getElementById(id);
+const ns = 'http://www.w3.org/2000/svg';
+const gallery = get('gallery');
+const modal = get('detail');
+const timeline = get('timeline');
+const speed = get('speed');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const scenePose = scene => scene.id === "attach" ? .65 : .50;
+const previews = [];
+const visible = new Set();
+let group = 'Все';
+let running = !motion.matches;
+let globalTime = 0;
+let detail = null;
+let noticeTimer;
+let returnFocus;
+
+function setAttrs(node,attrs) {
+  for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+}
+
+function makePreview(scene,container) {
+  const svg = document.createElementNS(ns,'svg');
+  setAttrs(svg,{viewBox:'0 0 360 200','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});
+  const pose = scenePose(scene);
+  const nodes = scene.draw(pose).map(([tag,attrs,label])=>{
+    const node = document.createElementNS(ns,tag);
+    setAttrs(node,attrs);
+    if (label) node.textContent = label;
+    svg.append(node);
+    return node;
+  });
+  container.append(svg);
+  return {scene,nodes,svg};
+}
+
+function paint(preview,phase) {
+  preview.scene.draw(phase).forEach(([,attrs],i)=>setAttrs(preview.nodes[i],attrs));
+}
+
+const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+  for (const entry of entries) {
+    if (entry.isIntersecting) visible.add(entry.target);
+    else visible.delete(entry.target);
+  }
+},{rootMargin:'30px'}) : null;
+
+function bindPreview(preview,element) {
+  preview.element = element;
+  previews.push(preview);
+  if (observer) observer.observe(element);
+  else visible.add(element);
+}
+
+const heroWindow = get('hero-window');
+bindPreview(makePreview(scenes[0],heroWindow),heroWindow);
+
+for (const scene of scenes) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.dataset.group = scene.group;
+  const open = document.createElement('button');
+  open.className = 'tile-preview';
+  open.type = 'button';
+  open.setAttribute('aria-label','Открыть сцену «'+scene.name+'»');
+  const stage = document.createElement('div');
+  stage.className = 'scene-window';
+  open.append(stage);
+  open.addEventListener('click',()=>openScene(scene,open));
+
+  const footer = document.createElement('div');
+  footer.className = 'cardfoot';
+  const labels = document.createElement('div');
+  const title = document.createElement('h3');
+  title.textContent = scene.name;
+  const subtitle = document.createElement('p');
+  subtitle.textContent = scene.group+' · '+scene.seconds.toLocaleString('ru')+' с';
+  labels.append(title,subtitle);
+  const download = document.createElement('button');
+  download.className = 'icon';
+  download.type = 'button';
+  download.textContent = '↓';
+  download.setAttribute('aria-label','Скачать SVG «'+scene.name+'»');
+  download.title = 'Скачать SVG';
+  download.addEventListener('click',()=>save(scene));
+  footer.append(labels,download);
+
+  card.append(open,footer);
+  gallery.append(card);
+  bindPreview(makePreview(scene,stage),card);
+}
+
+function updateFilters() {
+  let count = 0;
+  for (const card of gallery.children) {
+    const show = group === 'Все' || card.dataset.group === group;
+    card.hidden = !show;
+    if (show) count++;
+  }
+  for (const button of get('filters').children) {
+    button.setAttribute('aria-pressed',String(button.textContent === group));
+  }
+  get('count').textContent = count+' из '+scenes.length;
+}
+
+for (const category of ['Все','Вебинар','Домашняя работа','Отправка решения']) {
+  const button = document.createElement('button');
+  button.className = 'chip';
+  button.type = 'button';
+  button.textContent = category;
+  button.addEventListener('click',()=>{
+    group = category;
+    updateFilters();
+  });
+  get('filters').append(button);
+}
+function bindCatalogLink(id,category) {
+  get(id).addEventListener('click',()=>{
+    group = category;
+    updateFilters();
+  });
+}
+bindCatalogLink('hero-count','Все');
+bindCatalogLink('ege-link','Отправка решения');
+updateFilters();
+get('hero-count').textContent = 'Все сцены · '+scenes.length+'';
+
+function updateGlobalButton() {
+  get('global-play').textContent = running ? 'Пауза анимаций' : 'Запустить анимации';
+}
+updateGlobalButton();
+get('global-play').addEventListener('click',()=>{
+  running = !running;
+  updateGlobalButton();
+});
+motion.addEventListener('change',()=>{
+  if (!motion.matches) return;
+  running = false;
+  if (detail) {
+    detail.playing = false;
+    updateDetailButton();
+  }
+  updateGlobalButton();
+});
+
+function updateDetailButton() {
+  get('detail-play').textContent = detail.playing ? 'Пауза' : 'Воспроизвести';
+}
+
+function drawDetail() {
+  timeline.value = Math.round(detail.phase*1000);
+  paint(detail.preview,detail.phase);
+}
+
+function openScene(scene,trigger) {
+  returnFocus = trigger;
+  get('detail-title').textContent = scene.name;
+  get('detail-text').textContent = scene.description;
+  const stage = get('detail-stage');
+  stage.replaceChildren();
+  const phase = motion.matches || !running ? (scenePose(scene)) : 0;
+  detail = {scene,phase,playing:running && !motion.matches,preview:makePreview(scene,stage)};
+  speed.value = '1';
+  updateDetailButton();
+  drawDetail();
+  modal.showModal();
+  get('close').focus();
+}
+const heroLink = document.querySelector('a[href="#board"]');
+heroLink.addEventListener('click',event=>{
+  event.preventDefault();
+  openScene(scenes[0],heroLink);
+});
+get('close').addEventListener('click',()=>modal.close());
+modal.addEventListener('close',()=>{
+  detail = null;
+  returnFocus?.focus();
+});
+get('detail-play').addEventListener('click',()=>{
+  detail.playing = !detail.playing;
+  updateDetailButton();
+});
+get('restart').addEventListener('click',()=>{
+  detail.phase = 0;
+  drawDetail();
+});
+timeline.addEventListener('input',()=>{
+  detail.playing = false;
+  detail.phase = Number(timeline.value)/1000;
+  updateDetailButton();
+  drawDetail();
+});
+get('download').addEventListener('click',()=>save(detail.scene));
+
+const xml = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const precision = value => typeof value === 'number' ? String(Number(value.toFixed(3))) :
+  String(value).replace(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi,match=>String(Number(Number(match).toFixed(3))));
+
+function makeSvg(scene) {
+  const frames = Math.max(60,Math.ceil(scene.seconds*36));
+  const poses = Array.from({length:frames+1},(_,i)=>scene.draw(i/frames));
+  const initial = scene.draw(scenePose(scene));
+  const shapes = initial.map(([tag,attrs,label],index)=>{
+    let animations = '';
+    const values = Object.entries(attrs).map(([key,value])=>{
+      const samples = poses.map(pose=>key==='d'||typeof value==='number' ? precision(pose[index][1][key]) : pose[index][1][key]);
+      if (samples.some(sample=>sample!==samples[0])) {
+        // Discrete color samples preserve intermediate alpha values in CSS hex colors.
+        const mode = key==='stroke'||key==='fill' ? ' calcMode="discrete"' : '';
+        animations += '<animate attributeName="'+key+'" dur="'+scene.seconds+'s" repeatCount="indefinite"'+mode+' values="'+xml(samples.join(';'))+'"/>';
+      }
+      return key+'="'+xml(key==='d'||typeof value==='number'?precision(value):value)+'"';
+    }).join(' ');
+    return '<'+tag+' '+values+'>'+xml(label ?? '')+animations+'</'+tag+'>';
+  }).join('\n');
+  return '<svg xmlns="'+ns+'" viewBox="0 0 360 200" stroke-linecap="round" stroke-linejoin="round" role="img">\n<title>'+xml(scene.name)+'</title>\n<desc>'+xml(scene.description)+'</desc>\n'+shapes+'\n</svg>';
+}
+
+function save(scene) {
+  const url = URL.createObjectURL(new Blob([makeSvg(scene)],{type:'image/svg+xml;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'sotkino-'+scene.id+'.svg';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  const notice = get('notice');
+  notice.textContent = 'SVG готов: '+scene.name;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(()=>notice.textContent='',2400);
+}
+
+let previous = performance.now();
+let lastPaint = 0;
+function tick(now) {
+  const elapsed = Math.min((now-previous)/1000,.1);
+  previous = now;
+  if (running && !detail) globalTime += elapsed;
+  if (detail?.playing) detail.phase = (detail.phase+elapsed*Number(speed.value)/detail.scene.seconds)%1;
+  if (now-lastPaint >= 30) {
+    if (detail?.playing) drawDetail();
+    if (running && !detail) {
+      for (const preview of previews) {
+        if (visible.has(preview.element)) {
+          const phase = (globalTime/preview.scene.seconds+(scenePose(preview.scene)))%1;
+          paint(preview,phase);
+        }
+      }
+    }
+    lastPaint = now;
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

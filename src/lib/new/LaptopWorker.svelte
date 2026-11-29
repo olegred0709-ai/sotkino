@@ -14,7 +14,7 @@
 
 <svg
   class="sn-laptop-worker {extra}"
-  viewBox="76 26 332 222"
+  viewBox="98 54 290 232"
   fill="none"
   role={label ? 'img' : undefined}
   aria-hidden={label ? undefined : 'true'}
@@ -23,81 +23,64 @@
 >
   {#if label}<title>{label}</title>{/if}
 
-  <g class="scene">
+  <g class="scene line">
     <!-- офисный стул на колёсиках -->
-    <g class="chair" stroke="var(--sn-ink)" stroke-linecap="round" fill="none">
-      <path d="M108 98C98 118, 98 148, 106 168" stroke-width="13" />
-      <path d="M94 173H176" stroke-width="14" />
-      <path d="M136 180V208" stroke-width="8" />
-      <path d="M136 208L106 226M136 208L122 231M136 208L150 231M136 208L166 226" stroke-width="6" />
-      <circle cx="106" cy="229" r="4.5" fill="var(--sn-ink)" stroke="none" />
-      <circle cx="122" cy="234" r="4.5" fill="var(--sn-ink)" stroke="none" />
-      <circle cx="150" cy="234" r="4.5" fill="var(--sn-ink)" stroke="none" />
-      <circle cx="166" cy="229" r="4.5" fill="var(--sn-ink)" stroke="none" />
+    <g class="chair">
+      <path d="M127 122L124 200" stroke-width="9" />
+      <path d="M116 204H176" stroke-width="10" />
+      <path d="M136 210V240" stroke-width="7" />
+      <path d="M136 240L114 254M136 240L128 257M136 240L148 257M136 240L160 254" stroke-width="6" />
+      <circle cx="113" cy="257" r="4" fill="var(--sn-ink)" stroke="none" />
+      <circle cx="127" cy="261" r="4" fill="var(--sn-ink)" stroke="none" />
+      <circle cx="149" cy="261" r="4" fill="var(--sn-ink)" stroke="none" />
+      <circle cx="161" cy="257" r="4" fill="var(--sn-ink)" stroke="none" />
     </g>
 
-    <!-- стол: столешница уходит за спину, одна видимая ножка -->
-    <g class="desk" fill="var(--sn-ink)">
-      <rect x="160" y="143" width="248" height="9" rx="3" />
-      <rect x="392" y="152" width="8" height="86" rx="3" />
+    <!-- стол -->
+    <g class="desk">
+      <path d="M168 183H368" stroke-width="7" />
+      <path d="M248 187V272" stroke-width="7" />
+      <path d="M356 187V272" stroke-width="7" />
     </g>
 
-    <!-- человек: сидит, наклонившись к ноутбуку -->
-    <g class="person">
-      <path
-        class="leg"
-        d="M142 172H202M202 172V231M202 231H226"
-        stroke="var(--sn-ink)"
-        stroke-width="19"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
-      <path
-        class="torso"
-        d="M170 96C150 92, 132 104, 126 126C121 145, 122 162, 125 178L157 178C152 158, 156 128, 174 110Z"
-        fill="var(--sn-ink)"
-      />
-      <path d="M148 86L154 102" stroke="var(--sn-ink)" stroke-width="18" stroke-linecap="round" />
-      <g class="head-motion">
-        <circle class="head" cx="148" cy="62" r="27" fill="var(--sn-ink)" />
-      </g>
-      <path
-        class="upper-arm"
-        d="M164 104C182 116, 200 126, 218 130"
-        stroke="var(--sn-ink)"
-        stroke-width="15"
-        stroke-linecap="round"
-      />
-    </g>
-
-    <!-- ноутбук: основание на столе и наклонённый экран -->
-    <g class="laptop" fill="var(--sn-ink)">
-      <path d="M268 143L334 143L328 135H274Z" />
-      <path d="M314 136H334L354 84L334 78Z" />
-    </g>
-
-    <!-- рука на клавиатуре -->
-    <g class="typing">
-      <path
-        class="forearm"
-        d="M218 130L288 128"
-        stroke="var(--sn-ink)"
-        stroke-width="13"
-        stroke-linecap="round"
-      />
-      <circle class="hand" cx="296" cy="129" r="10" fill="var(--sn-ink)" />
+    <!-- ноутбук -->
+    <g class="laptop" stroke-width="4">
+      <path d="M244 183L250 174H306L312 183Z" />
+      <path d="M294 174H306L324 128L312 124Z" />
+      <path d="M254 179H298" stroke-width="2.5" opacity="0.5" />
     </g>
 
     <!-- кружка -->
-    <g class="mug" fill="var(--sn-ink)">
-      <rect x="362" y="122" width="22" height="21" rx="5" />
-      <path d="M384 128C394 128, 394 139, 384 139" stroke="var(--sn-ink)" stroke-width="4" fill="none" />
+    <g class="mug" stroke-width="4">
+      <path d="M320 164H340V183H320Z" />
+      <path d="M340 168C348 168, 348 178, 340 178" />
     </g>
 
     <!-- пар -->
-    <g class="steam" stroke="var(--sn-muted)" stroke-width="2" stroke-linecap="round" fill="none">
-      <path d="M368 116C364 108, 372 102, 367 94" />
-      <path d="M377 116C373 106, 381 100, 376 90" />
+    <g class="steam" stroke="var(--sn-muted)" stroke-width="2.5">
+      <path d="M325 158C321 151, 329 146, 325 139" />
+      <path d="M334 158C330 149, 338 144, 334 137" />
+    </g>
+
+    <!-- человек: сидит, наклонившись к экрану -->
+    <g class="body">
+      <path class="leg" d="M150 200H206V256" stroke-width="11" />
+      <path class="foot" d="M206 256L232 260" stroke-width="10" />
+      <path class="torso" d="M150 198L158 120" stroke-width="12" />
+      <g class="head-motion">
+        <circle class="head" cx="160" cy="92" r="24" stroke-width="11" />
+      </g>
+
+      <path class="upper-arm" d="M160 136L208 162" stroke-width="10" />
+      <path class="upper-arm far" d="M152 142L196 174" stroke-width="10" />
+
+      <!-- руки на клавиатуре -->
+      <g class="arm near">
+        <path class="forearm" d="M208 162L272 172" stroke-width="9" />
+      </g>
+      <g class="arm far">
+        <path class="forearm" d="M196 174L254 181" stroke-width="9" />
+      </g>
     </g>
   </g>
 </svg>
@@ -112,61 +95,91 @@
     pointer-events: none;
   }
 
-  .scene {
+  .line {
+    stroke: var(--sn-ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+
+  .laptop,
+  .mug {
+    stroke: var(--sn-ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .body {
     transform-box: view-box;
-    transform-origin: 240px 240px;
-    animation: worker-breathe 3.4s ease-in-out infinite;
+    transform-origin: 150px 200px;
+    animation: worker-breathe 4.4s ease-in-out infinite;
   }
 
   .head-motion {
     transform-box: view-box;
-    transform-origin: 148px 92px;
-    animation: worker-nod 3.4s ease-in-out infinite;
+    transform-origin: 158px 118px;
+    animation: worker-nod 5.6s ease-in-out infinite;
   }
 
-  .typing {
+  .arm.near {
     transform-box: view-box;
-    transform-origin: 218px 130px;
-    animation: worker-tap 0.52s ease-in-out infinite;
+    transform-origin: 208px 162px;
+    animation: worker-tap 0.34s ease-in-out infinite;
+  }
+
+  .arm.far {
+    transform-box: view-box;
+    transform-origin: 196px 174px;
+    animation: worker-tap 0.34s ease-in-out infinite;
+    animation-delay: -0.17s;
   }
 
   .steam path {
-    animation: worker-steam 3.6s ease-in-out infinite;
+    animation: worker-steam 4.2s ease-in-out infinite;
   }
 
   .steam path:nth-child(2) {
-    animation-delay: 0.8s;
+    animation-delay: 0.9s;
   }
 
   @keyframes worker-breathe {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-1.5px); }
+    50% { transform: translateY(-1.4px); }
   }
 
   @keyframes worker-nod {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(2.2deg); }
+    0%, 100% { transform: rotate(2.4deg); }
+    50% { transform: rotate(3.6deg); }
   }
 
   @keyframes worker-tap {
-    0%, 100% { transform: rotate(-0.9deg); }
-    50% { transform: rotate(0.9deg); }
+    0%, 100% { transform: rotate(0deg); }
+    45% { transform: rotate(1.8deg); }
+    70% { transform: rotate(0.4deg); }
   }
 
   @keyframes worker-steam {
-    0% { opacity: 0.1; transform: translateY(3px); }
-    45% { opacity: 0.5; transform: translateY(-2px); }
-    75% { opacity: 0.22; transform: translateY(-4px); }
-    100% { opacity: 0.1; transform: translateY(-6px); }
+    0% { opacity: 0.15; transform: translateY(2px); }
+    45% { opacity: 0.55; transform: translateY(-2px); }
+    80% { opacity: 0.2; transform: translateY(-4px); }
+    100% { opacity: 0.15; transform: translateY(-5px); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .scene,
-    .head-motion,
-    .typing,
+    .body,
+    .arm.near,
+    .arm.far,
     .steam path {
       animation: none !important;
       transform: none !important;
+    }
+
+    .head-motion {
+      animation: none !important;
+      transform: rotate(2.4deg) !important;
+    }
+
+    .steam path {
       opacity: 1;
     }
   }
