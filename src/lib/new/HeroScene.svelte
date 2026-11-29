@@ -50,6 +50,7 @@
 
   const ground = 47;
   const stepSeconds = 0.82;
+  const handSeconds = 2.7;
 
   type Pt = [number, number];
 
@@ -72,19 +73,48 @@
     const fraction = stance ? cycle / 0.55 : (cycle - 0.55) / 0.45;
     const dx = stance ? 12 * (1 - 2 * fraction) : 12 * (2 * fraction - 1);
     const lift = stance ? 0 : 7 * Math.sin(Math.PI * fraction);
-    return [side * 64 + dx, ground - lift];
+    return [side * 66 + dx, ground - lift];
+  }
+
+  /**
+   * Кисть «перебирает» покрышку: хватает шину, едет вместе с вращением,
+   * отпускает и по воздуху возвращается к началу дуги.
+   * Угол 0° — верх колеса, положительное направление — по часовой стрелке.
+   */
+  function handArm(side: number, phase: number, shoulder: Pt): string {
+    const cycle = ((phase % 1) + 1) % 1;
+    const grip = 0.58;
+    const start = -80;
+    const span = 58;
+    let deg: number;
+    let r: number;
+
+    if (cycle < grip) {
+      // рука на шине: точка едет вместе с колесом
+      deg = start + span * (cycle / grip);
+      r = radius + 3;
+    } else {
+      // возврат: кисть поднимается над колесом и идёт назад
+      const q = (cycle - grip) / (1 - grip);
+      const eased = q * q * (3 - 2 * q);
+      deg = start + span - span * eased;
+      r = radius + 3 + 14 * Math.sin(Math.PI * q);
+    }
+
+    const angle = ((deg * Math.PI) / 180) * -side;
+    const hand: Pt = [Math.sin(angle) * r, -Math.cos(angle) * r];
+    return limb(shoulder, hand, 23, -side);
   }
 
   function pusher(side: number, time: number) {
     const step = time / stepSeconds;
     const push = Math.sin((time / 2.4) * Math.PI * 2);
-    const hip: Pt = [side * 64, -6];
-    const shoulder: Pt = [side * (54 - push * 2), -37];
-    const head: Pt = [side * 52, -56];
-    const hands: Pt[] = [
-      [side * 49, -2],
-      [side * 50, 9],
-    ];
+    const hip: Pt = [side * 66, -6];
+    const shoulder: Pt = [side * (58 - push * 2), -34];
+    const head: Pt = [side * 56, -53];
+
+    // две кисти в противофазе: одна держит шину, вторая возвращается
+    const handPhase = time / handSeconds;
 
     return {
       legs: [
@@ -92,7 +122,7 @@
         limb(hip, foot(side, step + 0.5), 28, side),
       ],
       torso: `M${hip[0]} ${hip[1]}L${shoulder[0]} ${shoulder[1]}`,
-      arms: hands.map((hand) => limb(shoulder, hand, 23, -side)),
+      arms: [handArm(side, handPhase, shoulder), handArm(side, handPhase + 0.5, shoulder)],
       head,
     };
   }

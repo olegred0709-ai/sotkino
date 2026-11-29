@@ -2,12 +2,11 @@
   import HeroScene from '../lib/new/HeroScene.svelte';
   import SceneMotionToggle from '../lib/new/SceneMotionToggle.svelte';
   import SubjectCard from '../lib/new/SubjectCard.svelte';
-  import CharacterNote from '../lib/new/CharacterNote.svelte';
   import Button from '../lib/new/Button.svelte';
   import { showHomeSection } from '../lib/router.svelte';
   import { href } from '../lib/router.svelte';
   import { HOME_SUBJECTS } from '../lib/new/subjects';
-  import { FAQ, SUBJECTS } from '../lib/data';
+  import { SUBJECTS } from '../lib/data';
   import { TOTAL_TASKS } from '../lib/learning/tasks';
 
   let { onvariant }: { onvariant: () => void } = $props();
@@ -111,26 +110,6 @@
     </div>
   </div>
 </section>
-
-<section class="faq" id="faq" aria-labelledby="faq-title">
-  <div class="sn-container faq-grid">
-    <div class="faq-copy">
-      <span class="sn-label">поддержка</span>
-      <h2 id="faq-title" tabindex="-1">Частые вопросы</h2>
-      <p>Коротко о том, как всё устроено.</p>
-    </div>
-    <div class="faq-list">
-      {#each FAQ as item, i (item.q)}
-        <details class="qa" open={i === 0}>
-          <summary>{item.q}<span aria-hidden="true">+</span></summary>
-          <p>{item.a}</p>
-        </details>
-      {/each}
-    </div>
-  </div>
-</section>
-
-<CharacterNote />
 
 <style>
   .hero {
@@ -261,8 +240,8 @@
   }
 
   .subjects,
-  .tools,
-  .faq {
+  .tools {
+
     padding: clamp(42px, 6vw, 78px) 0;
   }
 
@@ -389,67 +368,6 @@
     color: var(--sn-orange-ink);
   }
 
-  .faq {
-    border-top: 1px solid var(--sn-grid);
-  }
-
-  .faq-grid {
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: clamp(24px, 4vw, 64px);
-    align-items: start;
-  }
-
-  .faq-copy h2 {
-    margin: 10px 0;
-  }
-
-  .faq-copy p {
-    color: var(--sn-muted);
-  }
-
-  .faq-list {
-    border-top: 1px solid var(--sn-grid-strong);
-  }
-
-  .qa {
-    border-bottom: 1px solid var(--sn-grid);
-  }
-
-  .qa summary {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 14px 0;
-    list-style: none;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .qa summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .qa summary span {
-    flex: none;
-    font-family: var(--sn-mono);
-    color: var(--sn-orange-ink);
-    transition: transform 0.2s;
-  }
-
-  .qa[open] summary span {
-    transform: rotate(45deg);
-  }
-
-  .qa p {
-    max-width: 64ch;
-    padding: 0 0 14px;
-    font-size: var(--sn-small);
-    line-height: 1.6;
-    color: var(--sn-muted);
-  }
 
   @media (max-width: 900px) {
     .hero-grid {
@@ -458,10 +376,6 @@
 
     .tools-grid {
       grid-template-columns: 1fr 1fr;
-    }
-
-    .faq-grid {
-      grid-template-columns: 1fr;
     }
   }
 

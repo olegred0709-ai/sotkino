@@ -2,7 +2,9 @@
   import { subjectById, type Subject, type SubjectId } from '../lib/data';
   import { subjectStats, topicStats, nextTopic, progress, newVariantNumber } from '../lib/learning/progress.svelte';
   import { SUBJECT_TASK_COUNT } from '../lib/learning/tasks';
+  import { EXAMS, tasksForNumber, topicsForNumber } from '../lib/exam';
   import { href, navigate } from '../lib/router.svelte';
+  import { plural } from '../lib/plural';
   import Button from '../lib/new/Button.svelte';
   import Ring from '../lib/new/Ring.svelte';
   import Crumbs from '../lib/new/Crumbs.svelte';
@@ -16,18 +18,23 @@
   const goal = $derived(nextTopic(id));
   const goalStats = $derived(goal ? topicStats(id, goal.title) : null);
   const startHref = $derived(goal ? `/trainer/${id}/${subject.topicsList.indexOf(goal)}` : `/trainer/${id}`);
-
-  const modules = $derived([...new Set(subject.topicsList.map((topic) => topic.module))]);
+  const exam = $derived(EXAMS[id]);
 
   function openVariant(): void {
     const number = progress.variant || newVariantNumber();
     navigate(`/variant/${number}/${id}`);
   }
+
+  /** тема банка → страница темы предмета, если она есть */
+  function topicHref(title: string, no: number, index: number): string {
+    const topicIndex = subject.topicsList.findIndex((topic) => topic.title === title);
+    return topicIndex >= 0 ? `/topic/${id}/${topicIndex}` : `/bank/${id}/${no}/${index}`;
+  }
 </script>
 
 <svelte:head>
   <title>{subject.name} — Соткино</title>
-  <meta name="description" content={`Подготовка к ЕГЭ по предмету «${subject.name}»: темы, вебинары, домашние задания и банк задач.`} />
+  <meta name="description" content={`Подготовка к ЕГЭ по предмету «${subject.name}»: каталог заданий, вебинары, домашние задания и банк задач.`} />
 </svelte:head>
 
 <div class="page">
@@ -50,7 +57,7 @@
           </div>
 
           <div class="stats">
-            <div><strong>{subject.topicsList.length}</strong><span>тем</span></div>
+            <div><strong>{exam.items.length}</strong><span>заданий</span></div>
             <div><strong>{SUBJECT_TASK_COUNT[id]}</strong><span>задач</span></div>
             <div><strong>{stats.solved}</strong><span>решено</span></div>
             <div><strong>{stats.accuracy > 0 ? `${stats.accuracy}%` : '—'}</strong><span>точность</span></div>
@@ -71,45 +78,55 @@
     </div>
   </section>
 
-  <section class="program">
+  <section class="catalog">
     <div class="sn-container">
       <div class="section-head">
         <div>
-          <p class="sn-label">программа</p>
-          <h2>Темы</h2>
+          <p class="sn-label">каталог</p>
+          <h2>Задания ЕГЭ по порядку</h2>
         </div>
-        <p>Откройте папку темы: внутри вебинары и домашние задания. Прогресс сохраняется сам.</p>
+        <p>Номера идут как на экзамене. Раскройте номер — внутри типы задач с задачами и разбором.</p>
       </div>
 
-      {#each modules as module (module)}
-        <div class="module">
-          <div class="module-head">
-            <h3>{module}</h3>
-            <span class="sn-mono">
-              {subject.topicsList.filter((topic) => topic.module === module).length} тем
-            </span>
-          </div>
+      <ol class="numbers">
+        {#each exam.items as item (item.no)}
+          {@const groups = topicsForNumber(id, item.no)}
+          {@const count = tasksForNumber(id, item.no).length}
+          <li class:empty={count === 0}>
+            <details>
+              <summary>
+                <span class="num">{String(item.no).padStart(2, '0')}</span>
+                <span class="num-main">
+                  <strong>{item.title}</strong>
+                  <span class="num-meta">
+                    часть {item.part} · {count > 0
+                      ? `${count} ${plural(count, ['задача', 'задачи', 'задач'])}`
+                      : 'задачи готовятся'}
+                  </span>
+                </span>
+                <span class="chev" aria-hidden="true">+</span>
+              </summary>
 
-          <div class="folders">
-            {#each subject.topicsList as topic, index (topic.title)}
-              {#if topic.module === module}
-                {@const ts = topicStats(id, topic.title)}
-                <a class="folder" href={href(`/topic/${id}/${index}`)}>
-                  <span class="folder-top">
-                    <span class="folder-no">{String(index + 1).padStart(2, '0')}</span>
-                    <Ring value={ts.percent} size={30} color={ts.total > 0 && ts.solved === ts.total ? 'var(--sn-ink)' : 'var(--sn-orange)'} />
-                  </span>
-                  <strong>{topic.title}</strong>
-                  <span class="folder-meta">
-                    {ts.solved} / {ts.total} задач · {topic.theory} мин
-                  </span>
-                  <span class="folder-go">Открыть →</span>
-                </a>
-              {/if}
-            {/each}
-          </div>
-        </div>
-      {/each}
+              <div class="types">
+                {#if groups.length === 0}
+                  <p class="none">Задачи по этому номеру ещё готовятся. Можно открыть соседние номера.</p>
+                {:else}
+                  {#each groups as group, i (group.title)}
+                    <a class="type" href={href(topicHref(group.title, item.no, i))}>
+                      <span class="type-title">{group.title}</span>
+                      <span class="type-count">{group.items.length}</span>
+                      <span class="type-go" aria-hidden="true">→</span>
+                    </a>
+                  {/each}
+                  <a class="bank-link" href={href(`/bank/${id}/${item.no}`)}>
+                    Открыть номер {item.no} в банке задач →
+                  </a>
+                {/if}
+              </div>
+            </details>
+          </li>
+        {/each}
+      </ol>
     </div>
   </section>
 
@@ -181,7 +198,7 @@
   }
 
   .lead {
-    max-width: 22ch;
+    max-width: 24ch;
     font-size: clamp(18px, 2vw, 24px);
     font-weight: 600;
     line-height: 1.25;
@@ -207,7 +224,6 @@
   .stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 0;
     margin-top: 28px;
     padding-top: 18px;
     border-top: 1px solid var(--sn-grid);
@@ -269,7 +285,7 @@
     margin-left: auto;
   }
 
-  .program {
+  .catalog {
     padding: clamp(40px, 6vw, 72px) 0;
   }
 
@@ -278,7 +294,7 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
-    margin-bottom: 26px;
+    margin-bottom: 22px;
   }
 
   .section-head h2 {
@@ -293,82 +309,139 @@
     line-height: 1.55;
   }
 
-  .module + .module {
-    margin-top: 34px;
+  .numbers {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--sn-grid-strong);
   }
 
-  .module-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--sn-grid-strong);
+  .numbers > li {
+    border-bottom: 1px solid var(--sn-grid);
   }
 
-  .module-head h3 {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
-  }
-
-  .module-head .sn-mono {
+  .numbers > li.empty summary {
     color: var(--sn-dim);
   }
 
-  .folders {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .folder {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 16px;
-    border: 1px solid var(--sn-grid);
-    background: var(--sn-white);
-    color: var(--sn-ink);
-    transition: border-color 0.2s, transform 0.2s var(--sn-ease);
-  }
-
-  .folder:hover {
-    border-color: var(--sn-orange-ink);
-    transform: translateY(-1px);
-  }
-
-  .folder-top {
+  summary {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 4px;
+    list-style: none;
+    cursor: pointer;
   }
 
-  .folder-no {
-    font-family: var(--sn-mono);
-    font-size: 11px;
-    color: var(--sn-dim);
+  summary::-webkit-details-marker {
+    display: none;
   }
 
-  .folder strong {
-    font-size: 16px;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-  }
-
-  .folder-meta {
-    font-family: var(--sn-mono);
-    font-size: 11px;
-    color: var(--sn-dim);
-  }
-
-  .folder-go {
-    margin-top: 8px;
-    font-size: 12px;
-    font-weight: 600;
+  summary:hover .num-main strong {
     color: var(--sn-orange-ink);
+  }
+
+  .num {
+    width: 46px;
+    flex: none;
+    font-family: var(--sn-display);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .num-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .num-main strong {
+    font-size: clamp(15px, 1.6vw, 18px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    transition: color 0.2s;
+  }
+
+  .num-meta {
+    font-family: var(--sn-mono);
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    color: var(--sn-dim);
+  }
+
+  .chev {
+    flex: none;
+    font-family: var(--sn-mono);
+    font-size: 18px;
+    color: var(--sn-dim);
+    transition: transform 0.2s;
+  }
+
+  details[open] .chev {
+    transform: rotate(45deg);
+    color: var(--sn-orange-ink);
+  }
+
+  .types {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 0 16px 62px;
+  }
+
+  .type {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    color: var(--sn-ink);
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .type:hover {
+    border-color: var(--sn-grid);
+    background: var(--sn-white);
+  }
+
+  .type-title {
+    font-size: 14.5px;
+  }
+
+  .type-count {
+    padding: 1px 7px;
+    border: 1px solid var(--sn-grid);
+    font-family: var(--sn-mono);
+    font-size: 11px;
+    color: var(--sn-dim);
+  }
+
+  .type-go {
+    margin-left: auto;
+    color: var(--sn-dim);
+  }
+
+  .type:hover .type-go {
+    color: var(--sn-orange-ink);
+  }
+
+  .bank-link {
+    margin-top: 8px;
+    padding-left: 12px;
+    font-family: var(--sn-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sn-orange-ink);
+  }
+
+  .none {
+    padding: 8px 12px;
+    color: var(--sn-muted);
+    font-size: 13px;
   }
 
   .exam {
@@ -473,24 +546,20 @@
       grid-template-columns: 1fr;
     }
 
-    .folders {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .plan-grid {
       grid-template-columns: 1fr;
     }
   }
 
   @media (max-width: 760px) {
-    .folders {
-      grid-template-columns: 1fr;
-    }
-
     .section-head {
       flex-direction: column;
       align-items: flex-start;
       gap: 10px;
+    }
+
+    .types {
+      padding-left: 4px;
     }
 
     .exam-band {

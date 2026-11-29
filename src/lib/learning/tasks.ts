@@ -1,4 +1,5 @@
 import type { SubjectId } from '../data';
+import { EXTRA_TASKS } from './bank-extra';
 
 export type Difficulty = 'База' | 'Средний' | 'Профи';
 
@@ -17,7 +18,7 @@ export type Task = {
   formula: string;
 };
 
-export const TASKS: Task[] = [
+const BASE_TASKS: Task[] = [
   /* ─────────────── Математика ─────────────── */
   {
     id: 'math-01',
@@ -748,6 +749,8 @@ export const TASKS: Task[] = [
     formula: '0 ≤ x ≤ 255',
   },
 ];
+
+export const TASKS: Task[] = [...BASE_TASKS, ...EXTRA_TASKS];
 
 export const tasksBySubject = (subject: SubjectId): Task[] =>
   TASKS.filter((task) => task.subject === subject);

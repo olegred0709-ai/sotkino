@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { href, showHomeSection } from '../router.svelte';
-  import MascotToggle from './MascotToggle.svelte';
+  import { href } from '../router.svelte';
   import Logo from './Logo.svelte';
 
   let { onvariant, onsearch }: { onvariant: () => void; onsearch: () => void } = $props();
@@ -49,15 +48,8 @@
 
       <div class="col">
         <p class="col-title sn-mono">Помощь</p>
-        <button onclick={() => showHomeSection('faq')}>О платформе</button>
-        <button onclick={() => showHomeSection('support')}>Поддержка</button>
         <a href={href('/legal')}>Политика конфиденциальности</a>
         <a href={href('/legal')}>Пользовательское соглашение</a>
-      </div>
-
-      <div class="col mascot">
-        <p class="col-title sn-mono">Персонаж</p>
-        <MascotToggle />
       </div>
     </div>
 
@@ -133,7 +125,7 @@
 
   .cols {
     display: grid;
-    grid-template-columns: 1fr 1fr 1.2fr 1.5fr;
+    grid-template-columns: 1fr 1fr 1.3fr;
     gap: 32px;
     padding: 28px 0;
   }
@@ -186,10 +178,6 @@
     color: var(--sn-orange);
   }
 
-  .mascot {
-    gap: 10px;
-  }
-
   .bottom {
     display: flex;
     align-items: center;
@@ -224,10 +212,6 @@
 
     .cols {
       grid-template-columns: 1fr 1fr;
-    }
-
-    .mascot {
-      grid-column: 1 / -1;
     }
 
     .bottom {
