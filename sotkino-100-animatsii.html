@@ -287,6 +287,83 @@ lesson('book','Чтение условия','Домашняя работа',4.5,
     ...paintAlpha([path([[181,126],leaf,[183,145],[181,126]],orange,1.5,paper)],flip)];
 });
 
+// Each diagram returns the point the teacher follows with the pointer.
+function demonstration(id,name,subject,seconds,description,diagram){
+  lesson(id,name,subject,seconds,description,t=>{
+    const q=(1-cos(t))/2;
+    const {focus,shapes}=diagram(t,q);
+    const hand=[181+(focus[0]-230)*.18,87+(focus[1]-90)*.45];
+    return [floor(),rect(194,39,119,102,paper,muted,1.5,5),
+      ...shapes,...student(t,false,hand,[146,115],1+q),
+      line(...hand,...focus,muted,1.6)];
+  });
+}
+const samples=(count,point)=>Array.from({length:count},(_,i)=>point(i/(count-1)));
+demonstration('tangent','Касательная к параболе','Математика',6,'Точка проходит через вершину, и наклон касательной меняет знак.',(t,q)=>{
+  const point=x=>[251+39*x,108-35*x*x];
+  const u=1.7*q-.85, focus=point(u), slope=-70*u/39;
+  return {focus,shapes:[line(204,112,302,112,grey),line(251,123,251,52,grey),
+    path(samples(41,k=>point(2*k-1)),ink,2),line(focus[0]-12,focus[1]-12*slope,focus[0]+12,focus[1]+12*slope,orange),dot(...focus)]};
+});
+demonstration('unit','Проекции радиуса','Математика',6,'Радиус делает оборот. Вертикальная проекция показывает синус угла.',t=>{
+  const focus=[252+32*cos(t),88-32*sin(t)];
+  return {focus,shapes:[circle(252,88,32),line(209,88,296,88,grey),line(252,129,252,48,grey),line(252,88,...focus),line(focus[0],88,...focus,orange,3),dot(...focus)]};
+});
+demonstration('area','Площадь треугольника','Математика',5,'Вершина скользит параллельно основанию. Высота и площадь сохраняются.',(t,q)=>{
+  const x=219+65*q,focus=[x,65];
+  return {focus,shapes:[line(203,65,304,65,grey,1),path([[210,116],focus,[294,116],[210,116]],ink,2,'#f7e5ce'),line(x,116,...focus,orange),path([[x,110],[x+6,110],[x+6,116]],orange,1),dot(...focus)]};
+});
+demonstration('pendulum','Маятник','Физика',3,'Груз замедляется в крайних точках и быстрее всего движется внизу.',t=>{
+  const a=.62*cos(t),focus=[252+55*Math.sin(a),57+55*Math.cos(a)];
+  return {focus,shapes:[line(232,55,272,55,muted,4),line(252,56,...focus),circle(...focus,7,orange)]};
+});
+demonstration('spring','Колебания пружины','Физика',3.8,'Расстояние между витками меняется вместе с положением груза.',(t,q)=>{
+  const y=94+24*q,focus=[253,y+6];
+  return {focus,shapes:[line(234,54,272,54,muted,4),path(samples(21,k=>[253+8*sin(5*k),55+(y-55)*k]),ink,2),rect(243,y,20,14,orange)]};
+});
+demonstration('mirror','Отражение луча','Физика',5,'При повороте падающего луча угол отражения остаётся равным углу падения.',(t,q)=>{
+  const dx=15+30*q,dy=Math.sqrt(50**2-dx**2),focus=[252+dx,111-dy];
+  return {focus,shapes:[line(203,113,302,113,ink,3),line(252,112,252,50,grey,1),path([[252-dx,111-dy],[252,111],focus],orange,2.5),dot(...focus)]};
+});
+demonstration('swap','Обмен соседних элементов','Информатика',5,'Две записи меняются местами через отдельные траектории. Обратный обмен восстанавливает исходный массив.',(t,q)=>{
+  const x=222+52*q,y=88-18*Math.sin(Math.PI*q),focus=[x,y+12];
+  return {focus,shapes:[rect(x-10,y-11,24,23,paper,orange),textAt(x-2,y+5,'7'),rect(264-52*q,165-y,24,23,paper,ink),textAt(273-52*q,181-y,'2')]};
+});
+demonstration('bits','Двоичный счётчик','Информатика',8,'Три бита показывают числа от нуля до семи. Перенос меняет соседний разряд.',t=>{
+  const n=Math.floor(t*8)%8;
+  return {focus:[280,97],shapes:[...Array.from({length:3},(_,i)=>{
+    const x=210+29*i,bit=(n>>(2-i))&1;
+    return [rect(x,73,24,27,bit?'#ffd8bf':paper),textAt(x+8,91,String(bit))];
+  }).flat(),textAt(234,122,'= '+n)]};
+});
+demonstration('packet','Передача пакета','Информатика',5,'Пакет идёт от компьютера через маршрутизатор к получателю.',t=>{
+  const nodes=[[211,110],[252,66],[294,104]],p=ease(t)*2,i=Math.min(1,Math.floor(p)),focus=lerpPoint(nodes[i],nodes[i+1],p-i);
+  return {focus,shapes:[path(nodes,grey,2),...nodes.map(([x,y])=>rect(x-8,y-6,16,12,paper)),rect(focus[0]-4,focus[1]-3,8,6,orange)]};
+});
+demonstration('bond','Колебание связи','Химия',3,'У двух связанных атомов расстояние между ядрами периодически меняется.',(t,q)=>{
+  const d=14+8*q,focus=[253+d,90];
+  return {focus,shapes:[line(253-d,90,...focus,muted,4),circle(253-d,90,11,paper),circle(...focus,11,orange)]};
+});
+demonstration('water','Модель молекулы воды','Химия',6,'Модель поворачивается в плоскости. Угол между связями O–H сохраняется.',t=>{
+  const a=.45*sin(t), ends=[-.912,.912].map(b=>[252+30*Math.sin(a+b),82+30*Math.cos(a+b)]);
+  return {focus:ends[1],shapes:[...ends.map(p=>line(252,82,...p,ink,3)),circle(252,82,12,orange),textAt(247,86,'O'),...ends.flatMap(p=>[circle(...p,9,paper),textAt(p[0]-4,p[1]+4,'H')])]};
+});
+demonstration('chrom','Бумажная хроматография','Химия',7,'Растворитель поднимается по бумаге. Компоненты смеси проходят разное расстояние.',t=>{
+  const q=ease(t/.85),focus=[252,115-47*q];
+  return {focus,shapes:[rect(235,49,35,77,'#fff4d9',grey),line(236,116,269,116,muted,1),line(236,115-60*q,269,115-60*q,grey,2),ellipse(252,115-23*q,8,3,muted),ellipse(...focus,8,3,orange)]};
+});
+demonstration('breath','Работа диафрагмы','Биология',5,'На вдохе диафрагма опускается и лёгкие расширяются. На выдохе движение обратное.',(t,q)=>{
+  const y=106+12*q,focus=[252,y];
+  return {focus,shapes:[path([[252,56],[252,72],[237,84]],muted,3),line(252,72,267,84,muted,3),...[-1,1].map(k=>ellipse(252+15*k,88+4*q,11+2*q,17+4*q,'#efa78b')),path(samples(21,k=>[216+72*k,121-(121-y)*Math.sin(k*Math.PI)]),ink,3)]};
+});
+demonstration('stoma','Устьице листа','Биология',5,'Замыкающие клетки изгибаются, открывая щель для газообмена.',(t,q)=>{
+  const shapes=[-1,1].map(k=>path(samples(41,u=>[252+k*(9+7*q+7*cos(u)-5*cos(2*u)),88+27*sin(u)]),'#47654c',2,'#b8cf9e'));
+  return {focus:[252,88],shapes};
+});
+demonstration('pulsewave','Пульсовая волна','Биология',4,'Локальное расширение стенок артерии распространяется вдоль сосуда.',t=>{
+  const x=193+121*t, bump=k=>7*Math.exp(-((205+95*k-x)**2)/80);
+  return {focus:[Math.max(205,Math.min(300,x)),78-bump(Math.max(0,Math.min(1,(x-205)/95)))],shapes:[-1,1].map(k=>path(samples(48,u=>[205+95*u,89+k*(11+bump(u))]),orange,3))};
+});
 const get = id => document.getElementById(id);
 const ns = 'http://www.w3.org/2000/svg';
 const gallery = get('gallery');
@@ -392,7 +469,7 @@ function updateFilters() {
   get('count').textContent = count+' из '+scenes.length;
 }
 
-for (const category of ['Все','Вебинар','Домашняя работа','Отправка решения']) {
+for (const category of ['Все',...new Set(scenes.map(scene=>scene.group))]) {
   const button = document.createElement('button');
   button.className = 'chip';
   button.type = 'button';
