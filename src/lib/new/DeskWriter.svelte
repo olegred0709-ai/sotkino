@@ -14,7 +14,7 @@
 
 <svg
   class="sn-desk-writer {extra}"
-  viewBox="0 0 420 300"
+  viewBox="76 26 332 222"
   fill="none"
   role={label ? 'img' : undefined}
   aria-hidden={label ? undefined : 'true'}
@@ -24,69 +24,84 @@
   {#if label}<title>{label}</title>{/if}
 
   <g class="scene">
-    <!-- стул -->
-    <g class="prop">
-      <path d="M82 140V202" />
-      <path d="M78 196H172" />
-      <path d="M92 206V276" />
-      <path d="M164 206V276" />
-      <path d="M92 238H164" />
+    <!-- стул: спинка, сиденье, ножки -->
+    <g class="chair" stroke="var(--sn-ink)" stroke-linecap="round" fill="none">
+      <path d="M100 100C96 126, 96 148, 100 168" stroke-width="13" />
+      <path d="M94 173H186" stroke-width="14" />
+      <path d="M104 180L86 238" stroke-width="11" />
+      <path d="M172 180L186 236" stroke-width="11" />
+      <path d="M96 214H176" stroke-width="7" />
     </g>
 
-    <!-- дальняя рука -->
-    <g class="figure far-arm">
-      <path d="M132 148L184 174L236 170" />
-      <circle cx="241" cy="169" r="7" fill="var(--sn-ink)" stroke="none" />
+    <!-- стол: столешница уходит за спину, одна видимая ножка -->
+    <g class="desk" fill="var(--sn-ink)">
+      <rect x="160" y="143" width="240" height="9" rx="3" />
+      <rect x="384" y="152" width="8" height="86" rx="3" />
     </g>
 
-    <!-- ноги -->
-    <g class="figure legs">
-      <path d="M146 196L216 196L216 264" />
-      <path d="M216 264L246 264" />
+    <!-- человек: сидит, наклонившись к тетради -->
+    <g class="person">
+      <path
+        class="leg"
+        d="M142 172H202M202 172V231M202 231H226"
+        stroke="var(--sn-ink)"
+        stroke-width="19"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        class="torso"
+        d="M170 96C150 92, 132 104, 126 126C121 145, 122 162, 125 178L157 178C152 158, 156 128, 174 110Z"
+        fill="var(--sn-ink)"
+      />
+      <path d="M148 86L154 102" stroke="var(--sn-ink)" stroke-width="18" stroke-linecap="round" />
+      <g class="head-motion">
+        <circle class="head" cx="148" cy="62" r="27" fill="var(--sn-ink)" />
+      </g>
+      <path
+        class="upper-arm"
+        d="M164 104C182 116, 200 126, 216 128"
+        stroke="var(--sn-ink)"
+        stroke-width="15"
+        stroke-linecap="round"
+      />
     </g>
 
-    <!-- туловище -->
-    <g class="figure torso">
-      <path d="M128 132C137 150, 142 172, 146 196" />
+    <!-- открытая тетрадь: два разворота и корешок -->
+    <g class="notebook" fill="var(--sn-ink)">
+      <path d="M268 141L280 124H310L308 141Z" />
+      <path d="M312 141L314 124H344L356 141Z" />
     </g>
 
-    <!-- голова -->
-    <g class="figure head-motion">
-      <circle cx="112" cy="82" r="40" />
+    <!-- рука с ручкой -->
+    <g class="writing">
+      <path
+        class="forearm"
+        d="M216 128L254 119"
+        stroke="var(--sn-ink)"
+        stroke-width="14"
+        stroke-linecap="round"
+      />
+      <circle class="hand" cx="260" cy="117" r="9.5" fill="var(--sn-ink)" />
+      <path
+        class="pen"
+        d="M250 88L276 132"
+        stroke="var(--sn-orange)"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
     </g>
 
-    <!-- стол -->
-    <g class="prop table">
-      <path d="M176 164H400" />
-      <path d="M192 174V286" />
-      <path d="M374 174V286" />
-      <path d="M192 230H374" />
-    </g>
-
-    <!-- тетрадь -->
-    <g class="notebook">
-      <rect x="238" y="104" width="122" height="60" fill="var(--sn-white)" stroke="var(--sn-ink)" stroke-width="3" />
-      <path d="M248 120H350M248 131H340M248 142H344" class="muted" stroke="var(--sn-grid-strong)" stroke-width="2.5" />
-      <path class="ink-line accent" d="M250 153H302" stroke="var(--sn-orange)" stroke-width="3" stroke-linecap="round" />
-      <path d="M238 104V164" stroke="var(--sn-ink)" stroke-width="4" />
-    </g>
-
-    <!-- ближняя рука с ручкой -->
-    <g class="figure upper-arm">
-      <path d="M136 144L196 166" />
-    </g>
-    <g class="hand-write">
-      <path class="figure" d="M196 166L252 150" />
-      <circle cx="257" cy="148" r="8" fill="var(--sn-ink)" stroke="none" />
-      <path d="M262 144L294 128" class="accent" stroke="var(--sn-orange)" stroke-width="5" stroke-linecap="round" />
-      <path d="M294 128L299 125" stroke="var(--sn-ink)" stroke-width="4" stroke-linecap="round" />
-    </g>
-
-    <!-- движение письма -->
-    <g class="write-marks accent" stroke="var(--sn-orange)" stroke-width="3" stroke-linecap="round">
-      <path d="M308 114L316 108" />
-      <path d="M310 126L319 124" />
-    </g>
+    <!-- дописывающаяся строка -->
+    <path
+      class="ink"
+      d="M280 133H340"
+      stroke="var(--sn-orange)"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-dasharray="60"
+      stroke-dashoffset="60"
+    />
   </g>
 </svg>
 
@@ -100,107 +115,61 @@
     pointer-events: none;
   }
 
-  .scene path,
-  .scene circle {
-    stroke: var(--sn-ink);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .prop path {
-    stroke-width: 8;
-    opacity: 0.78;
-  }
-
-  .figure path {
-    stroke-width: 15;
-  }
-
-  .figure circle {
-    stroke-width: 15;
-  }
-
-  .scene .accent,
-  .scene .accent path {
-    stroke: var(--sn-orange) !important;
-  }
-
-  .scene .muted {
-    stroke: var(--sn-grid-strong) !important;
+  .scene {
+    transform-box: view-box;
+    transform-origin: 240px 240px;
+    animation: writer-breathe 3.6s ease-in-out infinite;
   }
 
   .head-motion {
     transform-box: view-box;
-    transform-origin: 112px 122px;
-    animation: writer-head 4.2s ease-in-out infinite;
+    transform-origin: 148px 92px;
+    animation: writer-nod 3.6s ease-in-out infinite;
   }
 
-  .head-motion circle {
-    stroke-width: 15;
-  }
-
-  .hand-write {
+  .writing {
     transform-box: view-box;
-    transform-origin: 196px 166px;
-    animation: writer-hand 1.35s ease-in-out infinite;
+    transform-origin: 216px 128px;
+    animation: writer-hand 3.6s ease-in-out infinite;
   }
 
-  .ink-line {
-    stroke-dasharray: 56;
-    stroke-dashoffset: 56;
-    animation: writer-ink 1.35s ease-in-out infinite;
-  }
-
-  .write-marks {
-    animation: writer-marks 1.35s ease-in-out infinite;
-  }
-
-  .scene {
-    transform-box: view-box;
-    transform-origin: 210px 300px;
-    animation: writer-breathe 4.2s ease-in-out infinite;
-  }
-
-  @keyframes writer-head {
-    0%, 100% { transform: rotate(7deg); }
-    50% { transform: rotate(11deg); }
-  }
-
-  @keyframes writer-hand {
-    0%, 100% { transform: rotate(-3deg); }
-    28% { transform: rotate(5deg); }
-    55% { transform: rotate(0deg); }
-    78% { transform: rotate(4deg); }
-  }
-
-  @keyframes writer-ink {
-    0% { stroke-dashoffset: 56; opacity: 0.2; }
-    45% { stroke-dashoffset: 10; opacity: 1; }
-    70%, 100% { stroke-dashoffset: 0; opacity: 0.85; }
-  }
-
-  @keyframes writer-marks {
-    0%, 55%, 100% { opacity: 0; transform: translate(0, 0); }
-    65% { opacity: 1; transform: translate(2px, -2px); }
-    80% { opacity: 0; transform: translate(6px, -4px); }
+  .ink {
+    animation: writer-ink 3.6s ease-in-out infinite;
   }
 
   @keyframes writer-breathe {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-2px); }
+    50% { transform: translateY(-1.5px); }
+  }
+
+  @keyframes writer-nod {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(2.4deg); }
+  }
+
+  @keyframes writer-hand {
+    0% { transform: rotate(-0.8deg); }
+    40% { transform: rotate(0.9deg); }
+    70% { transform: rotate(0.2deg); }
+    100% { transform: rotate(-0.8deg); }
+  }
+
+  @keyframes writer-ink {
+    0%, 10% { stroke-dashoffset: 60; }
+    60%, 88% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 60; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .scene,
     .head-motion,
-    .hand-write,
-    .ink-line,
-    .write-marks {
+    .writing,
+    .ink {
       animation: none !important;
       transform: none !important;
     }
 
-    .ink-line {
+    .ink {
       stroke-dashoffset: 0;
     }
   }
