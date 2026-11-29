@@ -1,16 +1,17 @@
 /* Светлая дизайн-система Соткино */
 
 .sn {
-  --sn-paper: #f8f5ee;
-  --sn-paper-2: #f1eadf;
-  --sn-white: #fffdf8;
-  --sn-ink: #24211d;
-  --sn-ink-2: #39342d;
-  --sn-orange: #ff6036;
-  --sn-orange-ink: #a2381c;
-  --sn-orange-soft: rgba(255, 96, 54, 0.1);
-  --sn-grid: #e0d8cb;
-  --sn-grid-strong: #bdb3a4;
+  --sn-lime: #caf348;
+  --sn-paper: #f7f6f3;
+  --sn-paper-2: #ebece6;
+  --sn-white: #ffffff;
+  --sn-ink: #151613;
+  --sn-ink-2: #343730;
+  --sn-orange: #45651c;
+  --sn-orange-ink: #384e17;
+  --sn-orange-soft: #edf4dc;
+  --sn-grid: #d3d5cd;
+  --sn-grid-strong: #a5a89d;
   --sn-muted: #575044;
   --sn-dim: #6a6155;
   --sn-line: rgba(23, 23, 23, 0.14);
@@ -39,7 +40,7 @@
 }
 
 html:has(.sn) {
-  background: #f8f5ee;
+  background: #f7f6f3;
   scroll-padding-top: 74px;
   color-scheme: light;
 }

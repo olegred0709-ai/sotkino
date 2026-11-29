@@ -4,7 +4,7 @@
     href = '#/',
     onclick,
   }: { size?: 'md' | 'lg'; href?: string; onclick?: () => void } = $props();
-  const letters = [...'СОТКИНО'];
+  const letters = [...'соткино'];
 </script>
 
 <a class="sn-logo {size}" {href} {onclick} aria-label="Соткино — на главную">
@@ -20,7 +20,7 @@
   .sn-logo {
     display: inline-flex;
     align-items: flex-end;
-    gap: 7px;
+    gap: 2px;
     color: inherit;
     text-decoration: none;
     line-height: 0.9;
@@ -30,9 +30,9 @@
   .letters {
     display: inline-flex;
     font-family: var(--sn-display);
-    font-size: 21px;
+    font-size: 32px;
     font-weight: 800;
-    letter-spacing: 0.035em;
+    letter-spacing: -0.055em;
     line-height: 0.9;
   }
 
@@ -47,7 +47,7 @@
     height: 6px;
     margin-bottom: 2px;
     flex: none;
-    background: var(--sn-orange);
+    background: currentColor; border-radius:50%;
     transition: transform 0.35s var(--sn-ease);
   }
 

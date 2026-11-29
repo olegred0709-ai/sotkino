@@ -1,24 +1,13 @@
 <script lang="ts">
-  import HeroScene from '../lib/new/HeroScene.svelte';
-  import SceneMotionToggle from '../lib/new/SceneMotionToggle.svelte';
-  import SubjectCard from '../lib/new/SubjectCard.svelte';
-  import Button from '../lib/new/Button.svelte';
   import { showHomeSection } from '../lib/router.svelte';
   import { href } from '../lib/router.svelte';
   import { HOME_SUBJECTS } from '../lib/new/subjects';
-  import { SUBJECTS } from '../lib/data';
-  import { TOTAL_TASKS } from '../lib/learning/tasks';
+  import { ARTICLES } from '../lib/learning/theory';
 
   let { onvariant }: { onvariant: () => void } = $props();
 
-  const topicCount = SUBJECTS.reduce((sum, subject) => sum + subject.topicsList.length, 0);
+  const featured = ARTICLES.find(article => article.slug === 'derivative') ?? ARTICLES[0];
 
-  const tools = [
-    { title: 'Банк задач', text: 'Все номера ЕГЭ с ответами и решением.', href: '/bank', tag: `${TOTAL_TASKS} задач` },
-    { title: 'Бесконечная доска', text: 'Черновик без границ: рисуйте и решайте.', href: '/board', tag: '3 доски' },
-    { title: 'Конспекты', text: 'Формулы и схемы в одном месте.', href: '/notes', tag: '6 постеров' },
-    { title: 'Тренажёр', text: 'Задачи с проверкой и разбором.', href: '/trainer', tag: 'без таймера' },
-  ];
 </script>
 
 <svelte:head>
@@ -27,408 +16,59 @@
 </svelte:head>
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="sn-container hero-grid">
-    <div class="copy">
-      <p class="kicker">Подготовка к ЕГЭ 2027</p>
-      <h1 id="hero-title">
-        <span>Понимай<i>.</i></span>
-        <span>Решай<i>.</i></span>
-        <span>Поступай<i>.</i></span>
-      </h1>
-      <p class="lead">Короткая теория, задания с разбором и пробники. Готовься в своём темпе, бесплатно и без рекламы.</p>
-      <div class="actions">
-        <Button variant="accent" arrow onclick={() => showHomeSection('subjects')}>Выбрать предмет</Button>
-        <a class="link-btn" href={href('/bank')}>Банк задач</a>
-      </div>
-    </div>
-
-    <figure class="art">
-      <div class="illustration"><HeroScene /></div>
-      <figcaption>Один оборот колеса — одна длина окружности</figcaption>
-    </figure>
+  <img class="photo" src="./study-session.webp" alt="" fetchpriority="high" />
+  <div class="sn-container cover"><h1 id="hero-title">ЕГЭ в своём<br />темпе</h1>
+    <button class="choose" onclick={() => showHomeSection('subjects')}>Выбрать предмет</button>
   </div>
 </section>
-
-<section class="facts" aria-label="Платформа в цифрах">
-  <div class="sn-container facts-grid">
-    <div><strong>{TOTAL_TASKS}</strong><span>задач с разбором</span></div>
-    <div><strong>{topicCount}</strong><span>тем программы</span></div>
-    <div><strong>{SUBJECTS.length}</strong><span>предмета</span></div>
-    <div><strong>0 ₽</strong><span>без подписки и рекламы</span></div>
+<section class="sn-container spread" id="subjects" aria-labelledby="subjects-title">
+  <div><h2 id="subjects-title" tabindex="-1">Предметы</h2>
+    {#each HOME_SUBJECTS.filter(subject => subject.href) as subject}
+      <a class="subject-row" href={subject.href}>{subject.title}<span aria-hidden="true">→</span></a>
+    {/each}
+    <p class="coming">Скоро · Химия и биология</p>
   </div>
+  <a class="feature" href={href('/theory/' + featured.subject + '/' + featured.slug)}>
+    <b>Вебинар по математике</b><strong>{featured.title}</strong><u>К вебинару</u>
+  </a>
 </section>
-
-<section class="subjects" id="subjects" aria-labelledby="subjects-title">
-  <div class="sn-container">
-    <div class="section-head">
-      <div>
-        <h2 id="subjects-title" tabindex="-1">Предметы</h2>
-        <p>Выберите предмет — внутри темы, вебинары и домашки.</p>
-      </div>
-      <SceneMotionToggle />
-    </div>
-    <div class="subject-grid">
-      {#each HOME_SUBJECTS as subject (subject.id)}
-        <SubjectCard {subject} />
-      {/each}
-    </div>
-  </div>
-</section>
-
-<section class="exam" aria-labelledby="exam-title">
-  <div class="sn-container">
-    <div class="exam-band">
-      <div>
-        <p class="sn-label">пробник</p>
-        <h2 id="exam-title">Пробный экзамен</h2>
-        <p>Полный вариант с таймером и разбором. Проверьте себя до настоящего экзамена.</p>
-      </div>
-      <button type="button" class="exam-btn" onclick={onvariant}>
-        <span>Начать пробный экзамен</span>
-        <span aria-hidden="true">→</span>
-      </button>
-    </div>
-  </div>
-</section>
-
-<section class="tools" aria-labelledby="tools-title">
-  <div class="sn-container">
-    <div class="section-head">
-      <div>
-        <h2 id="tools-title">Что внутри</h2>
-      </div>
-    </div>
-    <div class="tools-grid">
-      {#each tools as tool (tool.title)}
-        <a class="tool" href={href(tool.href)}>
-          <span class="tool-tag">{tool.tag}</span>
-          <strong>{tool.title}</strong>
-          <span>{tool.text}</span>
-          <span class="tool-go">Открыть →</span>
-        </a>
-      {/each}
-    </div>
-  </div>
-</section>
+<div class="sn-container practice">
+  <a href={href('/bank')}>Банк задач</a>
+  <button type="button" onclick={onvariant} aria-haspopup="dialog">
+    Начать пробный экзамен
+  </button>
+</div>
 
 <style>
-  .hero {
-    padding: clamp(38px, 5vw, 78px) 0 clamp(42px, 5.6vw, 86px);
-    border-bottom: 1px solid var(--sn-grid);
-    overflow-x: clip;
+  .hero {position:relative; isolation:isolate; background:#222; color:white}
+  .photo {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 46%; z-index:-2}
+  .hero::after {content:""; position:absolute; inset:0; background:linear-gradient(90deg,#0008,transparent 65%); z-index:-1}
+  .cover {min-height:clamp(360px,39vw,650px); display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:30px}
+  .cover h1 {font-size:clamp(3.2rem,6vw,6.4rem); line-height:.98; letter-spacing:-.06em; color:white}
+  .cover .choose {background:var(--sn-lime); color:#111; padding:14px 26px; border:0; font-weight:700; cursor:pointer}
+  .spread {display:grid; grid-template-columns:1fr 1fr; gap:6%; padding-block:clamp(28px,3vw,54px)}
+  .spread h2 {margin-bottom:16px}
+  .subject-row {display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--sn-grid-strong); font-size:clamp(20px,2vw,32px); padding:5px 0; letter-spacing:-.035em}
+  .subject-row:hover {text-decoration:underline}
+  .coming {color:var(--sn-muted); margin-top:10px}
+  .feature {padding:clamp(24px,3vw,48px); background:var(--sn-lime); display:flex; flex-direction:column; align-items:flex-start; gap:16px}
+  .feature strong {font-size:clamp(27px,3vw,46px); line-height:1.06; font-weight:550; letter-spacing:-.05em}
+  .feature u {margin-top:auto; text-underline-offset:4px}
+  @media(max-width:700px){.spread{grid-template-columns:1fr;gap:24px}.photo{object-position:64% center}.hero::after{background:linear-gradient(0deg,#000c,transparent 85%)}.cover{justify-content:flex-end;padding-bottom:28px;min-height:400px}}
+  h2 {font-size:clamp(28px,3.2vw,44px)}
+  .practice {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px 28px;
+    padding:16px 0 56px;
+    border-top:1px solid var(--sn-grid);
   }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
-    align-items: center;
-    gap: clamp(24px, 5vw, 80px);
-  }
-
-  .kicker {
-    color: var(--sn-orange-ink);
-    font-size: 14px;
-    font-weight: 650;
-  }
-
-  h1 {
-    margin: 22px 0;
-    font-size: clamp(54px, 6.7vw, 94px);
-    line-height: 1.02;
-    font-weight: 700;
-    letter-spacing: -0.055em;
-  }
-
-  h1 span {
-    display: block;
-  }
-
-  h1 i {
-    color: var(--sn-orange);
-    font-style: normal;
-  }
-
-  .lead {
-    max-width: 38ch;
-    color: var(--sn-muted);
-    font-size: clamp(16px, 1.6vw, 20px);
-    line-height: 1.55;
-  }
-
-  .actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px 22px;
-    margin-top: 28px;
-  }
-
-  .link-btn {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    color: var(--sn-ink);
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: var(--sn-grid-strong);
-    text-underline-offset: 5px;
-  }
-
-  .link-btn:hover {
-    text-decoration-color: currentColor;
-  }
-
-  .art {
-    position: relative;
-    overflow: visible;
-    border: 0;
-    background: none;
-  }
-
-  .illustration {
-    padding: 0;
-    background: none;
-    transform: scale(1.12);
-    transform-origin: 50% 100%;
-  }
-
-  .art figcaption {
-    position: relative;
-    margin-top: 10px;
-    padding: 12px 0 0;
-    border-top: 1px solid var(--sn-grid);
-    color: var(--sn-muted);
-    font-size: 13px;
-  }
-
-  .facts {
-    border-bottom: 1px solid var(--sn-grid);
-  }
-
-  .facts-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .facts-grid > div {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 18px 24px;
-    border-left: 1px solid var(--sn-grid);
-  }
-
-  .facts-grid > div:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .facts-grid strong {
-    font-family: var(--sn-display);
-    font-size: clamp(22px, 2.4vw, 30px);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-  }
-
-  .facts-grid span {
-    font-family: var(--sn-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--sn-dim);
-  }
-
-  .subjects,
-  .tools {
-
-    padding: clamp(42px, 6vw, 78px) 0;
-  }
-
-  .section-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 8px 24px;
-    margin-bottom: 24px;
-  }
-
-  .section-head p {
-    margin-top: 8px;
-    color: var(--sn-muted);
-  }
-
-  h2 {
-    font-size: clamp(32px, 4vw, 52px);
-    text-wrap: balance;
-  }
-
-  .subject-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(14px, 1.6vw, 22px);
-  }
-
-  .exam {
-    padding-bottom: clamp(42px, 6vw, 78px);
-  }
-
-  .exam-band {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    padding: clamp(24px, 3.6vw, 44px);
-    border: 1px solid var(--sn-ink);
-    background:
-      linear-gradient(rgba(218, 217, 211, 0.4) 1px, transparent 1px) 0 0 / 100% 32px,
-      var(--sn-paper);
-  }
-
-  .exam-band h2 {
-    margin: 8px 0;
-    font-size: clamp(28px, 3.6vw, 44px);
-  }
-
-  .exam-band p:not(.sn-label) {
-    max-width: 44ch;
-    color: var(--sn-muted);
-    font-size: 14px;
-    line-height: 1.5;
-  }
-
-  .exam-btn {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    padding: clamp(20px, 2.6vw, 30px) clamp(24px, 3vw, 40px);
-    border: 0;
-    background: var(--sn-orange);
-    color: #fff;
-    font-family: var(--sn-display);
-    font-size: clamp(18px, 2vw, 24px);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s var(--sn-ease);
-  }
-
-  .exam-btn:hover {
-    background: var(--sn-orange-ink);
-    transform: translateY(-2px);
-  }
-
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .tool {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 18px;
-    border: 1px solid var(--sn-grid);
-    background: var(--sn-white);
-    color: var(--sn-ink);
-    transition: border-color 0.2s, transform 0.2s var(--sn-ease);
-  }
-
-  .tool:hover {
-    border-color: var(--sn-orange-ink);
-    transform: translateY(-1px);
-  }
-
-  .tool-tag {
-    font-family: var(--sn-mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--sn-dim);
-  }
-
-  .tool strong {
-    font-size: 17px;
-    letter-spacing: -0.02em;
-  }
-
-  .tool span:not(.tool-tag) {
-    color: var(--sn-muted);
-    font-size: 13px;
-    line-height: 1.45;
-  }
-
-  .tool-go {
-    margin-top: auto;
-    padding-top: 12px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--sn-orange-ink);
-  }
-
-
-  @media (max-width: 900px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .tools-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  @media (max-width: 760px) {
-    .art {
-      width: min(100%, 520px);
-    }
-
-    .illustration {
-      transform: scale(1.04);
-    }
-
-    .facts-grid,
-    .subject-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .facts-grid > div {
-      padding: 14px 0;
-      border-left: 0;
-      border-top: 1px solid var(--sn-grid);
-    }
-
-    .facts-grid > div:first-child {
-      border-top: 0;
-    }
-
-    .exam-band {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .exam-btn {
-      width: 100%;
-      justify-content: space-between;
-    }
-
-    .tools-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 450px) {
-    h1 {
-      font-size: clamp(43px, 12.8vw, 56px);
-      margin-block: 16px;
-    }
-
-    .actions {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 4px;
-      margin-top: 20px;
-    }
+  .practice a,.practice button {
+    background:none;
+    border:0;
+    padding:4px 0;
+    text-decoration:underline;
+    text-underline-offset:4px;
+    cursor:pointer;
   }
 </style>

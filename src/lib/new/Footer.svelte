@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PanelMascot from "./PanelMascot.svelte";
   import { href } from '../router.svelte';
   import Logo from './Logo.svelte';
 
@@ -7,6 +8,7 @@
 </script>
 
 <footer class="sn-footer">
+  <PanelMascot seated />
   <div class="sn-container">
     <div class="top">
       <div class="brand">

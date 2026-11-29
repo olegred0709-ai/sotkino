@@ -1,6 +1,7 @@
 <script lang="ts">
+  import PanelMascot from "./PanelMascot.svelte";
   import { onMount } from 'svelte';
-  import { href } from '../router.svelte';
+  import { href, showHomeSection } from '../router.svelte';
   import Logo from './Logo.svelte';
 
   let { onvariant, onsearch }: { onvariant: () => void; onsearch: () => void } = $props();
@@ -53,12 +54,12 @@
   <div class="sn-container bar">
     <Logo onclick={close} />
 
+    <nav aria-label="Учёба">
+      <button onclick={() => showHomeSection('subjects')}>Предметы</button>
+      <a href={href('/theory')}>Вебинары</a>
+    </nav>
     <div class="right">
-      <a class="icon-btn account" href={href('/dashboard')} aria-label="Личный кабинет" title="Личный кабинет">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="8.5" r="3.6" stroke="currentColor" stroke-width="1.7" />
-          <path d="M5 20c1.2-3.4 3.7-5 7-5s5.8 1.6 7 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-        </svg>
+      <a class="icon-btn account" href={href('/dashboard')} aria-label="Личный кабинет" title="Личный кабинет">Кабинет
       </a>
 
       <details class="menu sn-drop" open={open} ontoggle={(e) => (open = e.currentTarget.open)}>
@@ -85,6 +86,7 @@
 
           <div class="group">
             <span class="group-label">Учёба</span>
+            <a href={href('/theory')} onclick={close}>Вебинары</a>
             <a href={href('/theory')} onclick={close}>Теория</a>
             <a href={href('/notes')} onclick={close}>Конспекты</a>
             <a href={href('/trainer')} onclick={close}>Тренажёр</a>
@@ -101,9 +103,21 @@
       </details>
     </div>
   </div>
+  <PanelMascot />
 </header>
 
 <style>
+  .sn-header {
+    position:relative;
+    z-index:5;
+    box-shadow:inset 0 -1px 0 rgb(0 0 0 / 58%);
+  }
+  nav {display:flex; align-items:center; gap:clamp(20px,4vw,64px)}
+  nav button,nav a {background:none; border:0; font-weight:550; padding:8px 0; cursor:pointer}
+  nav :is(button,a):hover {text-decoration:underline; text-underline-offset:4px}
+  .right .account {width:auto; height:36px; border:1px solid currentColor; padding-inline:14px}
+  @media (max-width:680px){nav{display:none}}
+
   .bar {
     display: flex;
     align-items: center;
