@@ -16,6 +16,7 @@
   import Button from '../lib/new/Button.svelte';
   import Ring from '../lib/new/Ring.svelte';
   import StreakCalendar from '../lib/new/StreakCalendar.svelte';
+  import Flame from '../lib/new/Flame.svelte';
   import { href, type SubjectId } from '../lib/router.svelte';
 
   let { onvariant }: { onvariant: () => void } = $props();
@@ -100,7 +101,7 @@
             <div class="goals">
               <div><span class="sn-mono">решено</span><strong>{overall.solved}<small>/{overall.total}</small></strong></div>
               <div><span class="sn-mono">точность</span><strong>{overall.accuracy}<small>%</small></strong></div>
-              <div><span class="sn-mono">серия</span><strong>{streak}<small>дн.</small></strong></div>
+              <div><span class="sn-mono">серия</span><strong><Flame streak={streak} size={20} />{streak}<small>дн.</small></strong></div>
             </div>
           </div>
           <div class="hero-art">
@@ -113,7 +114,7 @@
         <div><span class="sn-mono">решено</span><strong>{overall.solved} <small>из {overall.total}</small></strong><em>{overall.percent}% банка</em></div>
         <div><span class="sn-mono">точность</span><strong>{overall.accuracy} <small>%</small></strong><em>{overall.attempts} попыток</em></div>
         <div><span class="sn-mono">время</span><strong>{formatSeconds(overall.seconds)}</strong><em>за всё время</em></div>
-        <div><span class="sn-mono">серия</span><strong>{streak} <small>дн.</small></strong><em>{streak >= 3 ? 'так держать' : 'цель — 3 дня'}</em></div>
+        <div><span class="sn-mono">серия</span><strong><Flame streak={streak} size={20} />{streak} <small>дн.</small></strong><em>{streak >= 3 ? 'так держать' : 'цель — 3 дня'}</em></div>
       </div>
     </div>
   </section>
