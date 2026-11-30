@@ -326,7 +326,7 @@
   .bubble::after {
     content: '';
     position: absolute;
-    right: 26px;
+    left: 66px;
     bottom: -5px;
     width: 8px;
     height: 8px;
