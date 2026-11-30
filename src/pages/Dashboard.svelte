@@ -378,7 +378,7 @@
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
     min-height: 270px;
-    border: 1px solid var(--sn-ink);
+    border: 1px solid var(--sn-grid);
     background:
       linear-gradient(rgba(218, 217, 211, 0.4) 1px, transparent 1px) 0 0 / 100% 32px,
       var(--sn-paper);

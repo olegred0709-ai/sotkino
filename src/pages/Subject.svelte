@@ -9,7 +9,7 @@
   import Ring from '../lib/new/Ring.svelte';
   import Crumbs from '../lib/new/Crumbs.svelte';
   import SceneMotionToggle from '../lib/new/SceneMotionToggle.svelte';
-  import SubjectScene from '../lib/new/SubjectScene.svelte';
+  import CardScene from '../lib/new/CardScene.svelte';
 
   let { id }: { id: SubjectId } = $props();
 
@@ -66,7 +66,7 @@
 
         <div class="art">
           <div class="frame">
-            <SubjectScene {id} label={`Иллюстрация: ${subject.name}`} />
+            <CardScene {id} variant={0} label={`Иллюстрация: ${subject.name}`} />
           </div>
           <div class="art-foot">
             <Ring value={stats.percent} size={44} />

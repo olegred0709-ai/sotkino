@@ -54,10 +54,6 @@
   <div class="sn-container bar">
     <Logo onclick={close} />
 
-    <nav aria-label="Учёба">
-      <button onclick={() => showHomeSection('subjects')}>Предметы</button>
-      <a href={href('/theory')}>Вебинары</a>
-    </nav>
     <div class="right">
       <a class="icon-btn account" href={href('/dashboard')} aria-label="Личный кабинет" title="Личный кабинет">Кабинет
       </a>
@@ -78,7 +74,7 @@
           </a>
 
           <div class="group">
-            <span class="group-label">Предметы</span>
+            <button type="button" onclick={() => { close(); void showHomeSection('subjects'); }}>Предметы</button>
             <a href={href('/math')} onclick={close}>Математика</a>
             <a href={href('/physics')} onclick={close}>Физика</a>
             <a href={href('/cs')} onclick={close}>Информатика</a>
@@ -112,11 +108,7 @@
     z-index:5;
     box-shadow:inset 0 -1px 0 rgb(0 0 0 / 58%);
   }
-  nav {display:flex; align-items:center; gap:clamp(20px,4vw,64px)}
-  nav button,nav a {background:none; border:0; font-weight:550; padding:8px 0; cursor:pointer}
-  nav :is(button,a):hover {text-decoration:underline; text-underline-offset:4px}
   .right .account {width:auto; height:36px; border:1px solid currentColor; padding-inline:14px}
-  @media (max-width:680px){nav{display:none}}
 
   .bar {
     display: flex;
