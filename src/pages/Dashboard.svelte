@@ -1,6 +1,5 @@
 <script lang="ts">
   import { SUBJECTS, subjectById } from '../lib/data';
-  import { articlesBySubject } from '../lib/learning/theory';
   import {
     overallStats,
     currentStreak,
@@ -10,14 +9,14 @@
     records,
     heatmap,
     nextTask,
-    wrongTasks,
     resetProgress,
     formatVariant,
     progress,
   } from '../lib/learning/progress.svelte';
   import Button from '../lib/new/Button.svelte';
   import Ring from '../lib/new/Ring.svelte';
-  import StreakCalendar from '../lib/new/StreakCalendar.svelte';  import { href, type SubjectId } from '../lib/router.svelte';
+  import StreakCalendar from '../lib/new/StreakCalendar.svelte';
+  import { href, type SubjectId } from '../lib/router.svelte';
 
   let { onvariant }: { onvariant: () => void } = $props();
 
@@ -28,7 +27,6 @@
   const days = $derived(recentDays(7));
   const maxMinutes = $derived(Math.max(1, ...days.map((day) => day.minutes)));
   const weekMinutes = $derived(days.reduce((sum, day) => sum + day.minutes, 0));
-  const todayTasks = $derived(days[days.length - 1]?.tasks ?? 0);
   const subjects = $derived(SUBJECTS.map((subject) => ({ ...subject, stats: subjectStats(subject.id) })));
   const next = $derived(nextTask(progress.lastSubject));
   const nextSubject = $derived(subjectById(next.subject));
@@ -37,9 +35,6 @@
       ? `/trainer/${next.subject}/${Math.max(0, nextSubject.topicsList.findIndex((t) => t.title === next.topic))}`
       : `/trainer/${next.subject}`,
   );
-  const lastInfo = $derived(subjectById(progress.lastSubject));
-  const lastWrong = $derived(wrongTasks(progress.lastSubject));
-  const lastArticle = $derived(articlesBySubject(progress.lastSubject)[0]);
   const ach = $derived(achievements());
   const doneAch = $derived(ach.filter((item) => item.done).length);
   const rec = $derived(records());
@@ -109,62 +104,8 @@
             </div>
           </div>
           <div class="hero-art">
-            <StreakCalendar streak={streak} label="Календарь серии: дни подряд отмечены галочками, каждый пятый — флажком, сегодняшний день отмечен штампом" />
+            <StreakCalendar streak={streak} label="Календарь серии: дни подряд отмечены галочками, каждый пятый — флажком, сегодняшний день перечёркнут маркером" />
           </div>
-        </div>
-
-        <div class="today">
-          <div class="between">
-            <div>
-              <h3>План на сегодня</h3>
-              <p class="sn-mono">{todayTasks} заданий уже сделано</p>
-            </div>
-            <Ring value={overall.percent} size={48} stroke={4} />
-          </div>
-
-          <div class="today-list">
-            <a class="today-row" href={href(nextHref)}>
-              <span class="num sn-mono">01</span>
-              <div><strong>{overall.attempts === 0 ? 'Начать первую тему' : `Продолжить: ${next.topic}`}</strong><span>{nextSubject?.name} · {next.minutes} мин</span></div>
-              <span class="state">→</span>
-            </a>
-
-            {#if lastWrong.length > 0}
-              <a class="today-row" href={href(`/trainer/${progress.lastSubject}/review`)}>
-                <span class="num sn-mono">02</span>
-                <div><strong>Разобрать ошибки</strong><span>{lastInfo?.name} · {lastWrong.length} заданий</span></div>
-                <span class="state">→</span>
-              </a>
-            {:else}
-              <a class="today-row" href={href(`/trainer/${progress.lastSubject}`)}>
-                <span class="num sn-mono">02</span>
-                <div><strong>Повторить предмет</strong><span>{lastInfo?.name} · все темы</span></div>
-                <span class="state">→</span>
-              </a>
-            {/if}
-
-            <a class="today-row" href={href(lastArticle ? `/theory/${lastArticle.subject}/${lastArticle.slug}` : `/theory/${progress.lastSubject}`)}>
-              <span class="num sn-mono">03</span>
-              <div><strong>{lastArticle?.title ?? 'Конспекты по предмету'}</strong><span>Теория · {lastArticle?.read ?? '10 мин'}</span></div>
-              <span class="state">→</span>
-            </a>
-
-            {#if variantHref}
-              <a class="today-row" href={href(variantHref)}>
-                <span class="num sn-mono">04</span>
-                <div><strong>Вариант № {formatVariant(progress.variant)}</strong><span>Пробник · 8 заданий</span></div>
-                <span class="state">→</span>
-              </a>
-            {:else}
-              <button class="today-row" onclick={onvariant}>
-                <span class="num sn-mono">04</span>
-                <div><strong>Собрать пробник</strong><span>По номеру варианта</span></div>
-                <span class="state">→</span>
-              </button>
-            {/if}
-          </div>
-
-          <Button size="sm" variant="ghost" arrow onclick={() => (location.hash = '#/trainer')}>Открыть тренажёр</Button>
         </div>
       </div>
 
@@ -368,14 +309,14 @@
 
   .top-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: 1fr;
     gap: 10px;
     margin-bottom: 10px;
   }
 
   .hero-card {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1fr 1fr;
     min-height: 270px;
     border: 1px solid var(--sn-grid);
     background:
@@ -385,6 +326,9 @@
   }
 
   .hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     padding: 26px;
   }
 
@@ -440,19 +384,10 @@
   }
 
   .hero-art :global(.sn-streak-calendar) {
-    width: min(100%, 360px);
+    width: min(100%, 420px);
     height: auto;
   }
 
-  .today {
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-    border: 1px solid var(--sn-grid);
-    background: var(--sn-white);
-  }
-
-  .today h3,
   .card h3 {
     font-family: var(--sn-body);
     font-size: 15px;
@@ -460,63 +395,9 @@
     letter-spacing: -0.02em;
   }
 
-  .today .sn-mono,
   .card .sn-mono {
     font-size: var(--sn-small);
     color: var(--sn-dim);
-  }
-
-  .today-list {
-    flex: 1;
-    margin: 12px 0;
-  }
-
-  .today-row {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    width: 100%;
-    padding: 8px 0;
-    border: 0;
-    border-bottom: 1px dashed var(--sn-grid);
-    background: none;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  .today-row:last-child {
-    border-bottom: 0;
-  }
-
-  .today-row:hover strong {
-    color: var(--sn-orange-ink);
-  }
-
-  .today-row .num {
-    flex: none;
-    color: var(--sn-dim);
-  }
-
-  .today-row div {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .today-row strong {
-    display: block;
-    font-size: var(--sn-small);
-    line-height: 1.3;
-    transition: color 0.2s;
-  }
-
-  .today-row div span {
-    font-size: var(--sn-small);
-    color: var(--sn-dim);
-  }
-
-  .today-row .state {
-    flex: none;
-    color: var(--sn-orange-ink);
   }
 
   .stats {
@@ -991,7 +872,7 @@
     }
 
     .hero-art :global(.sn-streak-calendar) {
-      width: min(100%, 260px);
+      width: 100%;
     }
 
     .ach-grid {
