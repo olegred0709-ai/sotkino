@@ -28,9 +28,14 @@
   const ROWS = 6;
 
   const FLOOR = 324;
-  const HIP_Y = 270;
+  const HIP_Y = 250;
   const START_X = 328;
   const WALK_SPEED = 92;
+
+  /** высоты лестницы: ступени и площадка */
+  const LADDER_TOP = 244;
+  const LADDER_STEPS = [300, 280, 260, 244];
+  const CLIMB_STEPS = [FLOOR, ...LADDER_STEPS];
 
   const now = new Date();
   const year = now.getFullYear();
@@ -59,7 +64,6 @@
         future: diff < 0,
         flag: inStreak && streakIndex > 0 && streakIndex % 5 === 0,
         ahead: !inStreak && diff < 0 && (streak - diff) % 5 === 0,
-        order: inStreak ? streakIndex - 1 : 0,
       });
     }
     return list;
@@ -68,26 +72,29 @@
   const todayCell = $derived(cells.find((cell) => cell.today) ?? { x: GRID_X, y: GRID_Y + 5 * CELL_H });
   const toFlag = $derived(5 - (streak % 5));
 
-  const targetHip = $derived(Math.min(START_X, todayCell.x + CELL_W + 30));
-  const walkDist = $derived(START_X - targetHip);
-  const walkDur = $derived(walkDist / WALK_SPEED);
-  const steps = $derived(Math.max(2, 2 * Math.round(walkDist / 76)));
-  const stepLen = $derived(walkDist / steps);
-
-  const T0 = 0.45;
-  const T1 = $derived(T0 + walkDur);
-  const T2 = $derived(T1 + 0.5);
-  const T3 = $derived(T2 + 0.9);
-  const T4 = $derived(T3 + 0.4);
-  const T5 = $derived(T4 + 0.4);
-  const T6 = $derived(T5 + walkDur);
-
-  const lineStart = $derived({ x: todayCell.x + 7, y: todayCell.y + 7 });
-  const lineCtrl = $derived({ x: todayCell.x + 22, y: todayCell.y + 16 });
-  const lineEnd = $derived({ x: todayCell.x + 37, y: todayCell.y + 23 });
-  const crossPath = $derived(
-    `M${lineStart.x} ${lineStart.y}Q${lineCtrl.x} ${lineCtrl.y} ${lineEnd.x} ${lineEnd.y}`,
+  /** отметить нужно дни серии; если серии нет — хотя бы сегодняшний */
+  const marked = $derived(
+    (() => {
+      const list = cells.filter((cell) => cell.inStreak).map((cell) => ({
+        day: cell.day,
+        x: cell.x,
+        y: cell.y,
+        row: Math.floor((cell.y - GRID_Y) / CELL_H),
+      }));
+      if (list.length === 0) {
+        return [{ day: todayDay, x: todayCell.x, y: todayCell.y, row: Math.floor((todayCell.y - GRID_Y) / CELL_H) }];
+      }
+      return list;
+    })(),
   );
+
+  const animated = $derived.by(() => {
+    const top = marked.filter((m) => m.row <= 1).slice(-3);
+    const lower = marked.filter((m) => m.row > 1).slice(-3);
+    const days = new Set([...top, ...lower].map((m) => m.day));
+    return marked.filter((m) => days.has(m.day));
+  });
+  const animatedDays = $derived(new Set(animated.map((m) => m.day)));
 
   const clamp = (n: number, min: number, max: number) => (n < min ? min : n > max ? max : n);
   const ease = (q: number) => q * q * (3 - 2 * q);
@@ -96,7 +103,6 @@
 
   type Pt = { x: number; y: number };
 
-  /** две кости: начало → сустав → конец */
   function ik(a: Pt, b: Pt, l1: number, l2: number, bend: number): Pt {
     let dx = b.x - a.x;
     let dy = b.y - a.y;
@@ -128,7 +134,6 @@
   const path = (a: Pt, b: Pt, c: Pt) => `M${f(a.x)} ${f(a.y)}L${f(b.x)} ${f(b.y)}L${f(c.x)} ${f(c.y)}`;
   const line = (a: Pt, b: Pt) => `M${f(a.x)} ${f(a.y)}L${f(b.x)} ${f(b.y)}`;
 
-  /** шаг: стопа стоит, уезжает назад, затем переносится вперёд (локальные координаты) */
   function footPhase(p: number, len: number) {
     const half = len * 0.55;
     const stance = 0.55;
@@ -147,201 +152,252 @@
     t: number,
     from: number,
     to: number,
-    face: number,
-    phase0: number,
     tStart: number,
-    ramp: number,
+    dur: number,
+    phase0: number,
   ) {
-    const wp = clamp((t - tStart) / walkDur, 0, 1);
-    const dist = Math.abs(to - from) * wp;
-    const hipX = from + face * dist;
-    const cycle = phase0 + dist / (2 * stepLen);
+    const face = to >= from ? 1 : -1;
+    const wp = clamp((t - tStart) / dur, 0, 1);
+    const dist = Math.abs(to - from);
+    const steps = Math.max(2, 2 * Math.round(dist / 80));
+    const stepLen = dist / steps;
+    const moved = dist * wp;
+    const hipX = from + face * moved;
+    const cycle = phase0 + moved / (2 * stepLen);
     const hipY = HIP_Y + 2 * Math.cos(4 * Math.PI * cycle);
     const fl = footPhase(cycle % 1, stepLen);
     const fr = footPhase((cycle + 0.5) % 1, stepLen);
     const swing = Math.cos(2 * Math.PI * cycle);
-    const sidesL = hipX - 15;
-    const sidesR = hipX + 15;
+    const ramp = Math.min(1, (t - tStart) / 0.2);
     const walkL = hipX - 17 + face * (-7 * swing);
     const walkR = hipX + 17 + face * (10 * swing);
     return {
+      face,
       hipX,
       hipY,
-      leftFoot: { x: hipX + face * fl.dx, y: FLOOR - fl.lift },
-      rightFoot: { x: hipX + face * fr.dx, y: FLOOR - fr.lift },
-      handL: { x: lerp(sidesL, walkL, ramp), y: hipY - 4 },
-      handR: { x: lerp(sidesR, walkR, ramp), y: hipY - 4 },
+      leftFoot: { x: hipX + face * fl.dx, y: FLOOR - fl.lift } as Foot,
+      rightFoot: { x: hipX + face * fr.dx, y: FLOOR - fr.lift } as Foot,
+      handL: { x: lerp(hipX - 15, walkL, ramp), y: hipY - 6 },
+      handR: { x: lerp(hipX + 15, walkR, ramp), y: hipY - 6 },
     };
   }
 
-  function poseAt(t: number) {
-    let hipX = START_X;
-    let hipY = HIP_Y;
-    let leftFoot: Foot = { x: hipX - 22, y: FLOOR };
-    let rightFoot: Foot = { x: hipX + 22, y: FLOOR };
-    let handL: Pt = { x: hipX - 15, y: hipY - 4 };
-    let handR: Pt = { x: hipX + 15, y: hipY - 4 };
-    let face = -1;
-    let look = 0;
-    let crossP = 0;
+  type MarkTiming = {
+    day: number;
+    x: number;
+    y: number;
+    row: number;
+    target: number;
+    walkT: number;
+    climbT: number;
+    start: number;
+    approachEnd: number;
+    crossEnd: number;
+    end: number;
+    fromX: number;
+  };
 
-    if (t < T0) {
-      hipX = START_X;
-      hipY = HIP_Y + 0.35 * Math.sin(t * 1.3);
-      const fl = footPhase(0, stepLen);
-      const fr = footPhase(0.5, stepLen);
-      leftFoot = { x: hipX - fl.dx, y: FLOOR };
-      rightFoot = { x: hipX - fr.dx, y: FLOOR };
-      handL = { x: hipX - 15, y: hipY - 4 };
-      handR = { x: hipX + 15, y: hipY - 4 };
-      face = -1;
-    } else if (t < T1) {
-      const ramp = Math.min(1, (t - T0) / 0.2);
-      const st = walkState(t, START_X, targetHip, -1, 0, T0, ramp);
-      hipX = st.hipX;
-      hipY = st.hipY;
-      leftFoot = st.leftFoot;
-      rightFoot = st.rightFoot;
-      handL = st.handL;
-      handR = st.handR;
-      face = -1;
-    } else if (t < T2) {
-      const q = ease((t - T1) / (T2 - T1));
-      hipX = targetHip;
-      hipY = HIP_Y;
-      const fl = footPhase(0, stepLen);
-      const fr = footPhase(0.5, stepLen);
-      leftFoot = { x: hipX - fl.dx, y: FLOOR };
-      rightFoot = { x: hipX - fr.dx, y: FLOOR };
-      const walkL = hipX - 17 + 7;
-      const walkR = hipX + 17 - 10;
-      handL = { x: lerp(walkL, lineStart.x + 9, q), y: lerp(HIP_Y - 4, lineStart.y - 8, q) };
-      handR = { x: lerp(walkR, hipX + 15, q), y: HIP_Y - 4 };
-      face = -1;
-      look = q;
-    } else if (t < T3) {
-      const e = ease((t - T2) / (T3 - T2));
-      crossP = e;
-      hipX = targetHip;
-      hipY = HIP_Y;
-      const fl = footPhase(0, stepLen);
-      const fr = footPhase(0.5, stepLen);
-      leftFoot = { x: hipX - fl.dx, y: FLOOR };
-      rightFoot = { x: hipX - fr.dx, y: FLOOR };
-      const tip = {
-        x: (1 - e) * (1 - e) * lineStart.x + 2 * (1 - e) * e * lineCtrl.x + e * e * lineEnd.x,
-        y: (1 - e) * (1 - e) * lineStart.y + 2 * (1 - e) * e * lineCtrl.y + e * e * lineEnd.y,
-      };
-      handL = { x: tip.x + 9, y: tip.y - 8 };
-      handR = { x: hipX + 15, y: HIP_Y - 4 };
-      face = -1;
-      look = 1;
-    } else if (t < T4) {
-      const q = ease((t - T3) / (T4 - T3));
-      hipX = targetHip;
-      hipY = HIP_Y;
-      const fl = footPhase(0, stepLen);
-      const fr = footPhase(0.5, stepLen);
-      leftFoot = { x: hipX - fl.dx, y: FLOOR };
-      rightFoot = { x: hipX - fr.dx, y: FLOOR };
-      const endL = { x: lineEnd.x + 9, y: lineEnd.y - 8 };
-      handL = { x: lerp(endL.x, hipX - 15, q), y: lerp(endL.y, HIP_Y - 4, q) };
-      handR = { x: hipX + 15, y: HIP_Y - 4 };
-      face = -1;
-      look = 1 - q;
-      crossP = 1;
-    } else if (t < T5) {
-      const q = ease((t - T4) / (T5 - T4));
-      hipX = targetHip;
-      hipY = HIP_Y;
-      face = lerp(-1, 1, q);
-      const fl = footPhase(0, stepLen);
-      const fr = footPhase(0.5, stepLen);
-      const lift = 1.2 * Math.sin(Math.PI * q);
-      leftFoot = { x: lerp(hipX - fl.dx, hipX + fr.dx, q), y: FLOOR - lift };
-      rightFoot = { x: lerp(hipX - fr.dx, hipX + fl.dx, q), y: FLOOR - lift };
-      handL = { x: lerp(hipX - 15, hipX - 17 + 7, q), y: HIP_Y - 4 };
-      handR = { x: lerp(hipX + 15, hipX + 17 - 10, q), y: HIP_Y - 4 };
-      look = 0;
-      crossP = 1;
-    } else if (t < T6) {
-      const st = walkState(t, targetHip, START_X, 1, 0.5, T5, 1);
-      hipX = st.hipX;
-      hipY = st.hipY;
-      leftFoot = st.leftFoot;
-      rightFoot = st.rightFoot;
-      handL = st.handL;
-      handR = st.handR;
-      face = 1;
-      crossP = 1;
-    } else {
-      hipX = START_X;
-      hipY = HIP_Y + 0.35 * Math.sin(t * 1.3);
-      const fl = footPhase(0.5, stepLen);
-      const fr = footPhase(0, stepLen);
-      leftFoot = { x: hipX + fl.dx, y: FLOOR };
-      rightFoot = { x: hipX + fr.dx, y: FLOOR };
-      const settle = clamp((t - T6) / 0.3, 0, 1);
-      handL = { x: lerp(hipX - 10, hipX - 15, settle), y: hipY - 4 };
-      handR = { x: lerp(hipX + 7, hipX + 15, settle), y: hipY - 4 };
-      face = 1;
-      look = 0;
-      crossP = 1;
+  const timeline = $derived.by(() => {
+    const list: MarkTiming[] = [];
+    let cursor = 0.45;
+    let prevX = START_X;
+    for (const m of animated) {
+      const target = Math.min(START_X, m.x + CELL_W + 30);
+      const walkT = Math.abs(target - prevX) / WALK_SPEED;
+      const climbT = m.row <= 1 ? 0.9 : 0;
+      const start = cursor;
+      const approachEnd = start + walkT + climbT;
+      const crossEnd = approachEnd + 0.8;
+      const end = crossEnd + (m.row <= 1 ? 0.7 : 0.12);
+      list.push({ ...m, target, walkT, climbT, start, approachEnd, crossEnd, end, fromX: prevX });
+      prevX = target;
+      cursor = end;
     }
+    const returnStart = cursor;
+    const returnT = Math.abs(START_X - prevX) / WALK_SPEED;
+    return { list, returnStart, returnT, end: returnStart + returnT };
+  });
 
-    const neck: Pt = { x: hipX + face - look * 1.5, y: hipY - 46 };
-    const head: Pt = { x: hipX + face * 4 - look * 2, y: hipY - 60 + look };
-    const shoulderL: Pt = { x: hipX - 17, y: hipY - 46 };
-    const shoulderR: Pt = { x: hipX + 17, y: hipY - 48 };
+  const lineStart = (x: number, y: number) => ({ x: x + 19, y: y + 5 });
+  const lineCtrl = (x: number, y: number) => ({ x: x + 29.5, y: y + 15.5 });
+  const lineEnd = (x: number, y: number) => ({ x: x + 40, y: y + 26 });
+  const cross2Start = (x: number, y: number) => ({ x: x + 40, y: y + 5 });
+  const cross2Ctrl = (x: number, y: number) => ({ x: x + 29.5, y: y + 15.5 });
+  const cross2End = (x: number, y: number) => ({ x: x + 19, y: y + 26 });
+
+  const qPoint = (a: Pt, c: Pt, b: Pt, p: number): Pt => ({
+    x: (1 - p) * (1 - p) * a.x + 2 * (1 - p) * p * c.x + p * p * b.x,
+    y: (1 - p) * (1 - p) * a.y + 2 * (1 - p) * p * c.y + p * p * b.y,
+  });
+
+  type Pose = {
+    headX: number;
+    headY: number;
+    paths: Record<string, string>;
+    ladder: { x: number; visible: boolean };
+    fills: number[];
+    strokes: { s1: number; s2: number }[];
+  };
+
+  function idlePose(t: number, atStart: boolean, fills: number[], strokes: { s1: number; s2: number }[]): Pose {
+    const hipX = START_X;
+    const hipY = HIP_Y + 0.35 * Math.sin(t * 1.3);
+    const face = atStart ? -1 : 1;
+    const fl = footPhase(0, 40);
+    const fr = footPhase(0.5, 40);
+    return buildPose(hipX, hipY, { x: hipX - fl.dx, y: FLOOR }, { x: hipX - fr.dx, y: FLOOR }, { x: hipX - 15, y: hipY - 6 }, { x: hipX + 15, y: hipY - 6 }, face, 0, false, fills, strokes);
+  }
+
+  function buildPose(
+    hipX: number,
+    hipY: number,
+    leftFoot: Foot,
+    rightFoot: Foot,
+    handL: Pt,
+    handR: Pt,
+    face: number,
+    look: number,
+    ladderVisible: boolean,
+    fills: number[],
+    strokes: { s1: number; s2: number }[],
+  ): Pose {
+    const neck: Pt = { x: hipX + face - look * 1.5, y: hipY - 50 };
+    const head: Pt = { x: hipX + face * 4 - look * 2, y: hipY - 72 + look };
+    const shoulderL: Pt = { x: hipX - 17, y: hipY - 50 };
+    const shoulderR: Pt = { x: hipX + 17, y: hipY - 52 };
     const hipL: Pt = { x: hipX - 6, y: hipY };
     const hipR: Pt = { x: hipX + 6, y: hipY };
-
-    const kneeL = ik(hipL, leftFoot, 30, 30, -face);
-    const kneeR = ik(hipR, rightFoot, 30, 30, -face);
-    const elbowL = ik(shoulderL, handL, 22, 22, -1);
-    const elbowR = ik(shoulderR, handR, 22, 22, 1);
-
+    const kneeL = ik(hipL, leftFoot, 39, 39, -face);
+    const kneeR = ik(hipR, rightFoot, 39, 39, -face);
+    const elbowL = ik(shoulderL, handL, 30, 30, -1);
+    const elbowR = ik(shoulderR, handR, 30, 30, 1);
     const tip: Pt = { x: handL.x - 9, y: handL.y + 8 };
     const mdx = tip.x - handL.x;
     const mdy = tip.y - handL.y;
     const mlen = Math.hypot(mdx, mdy) || 1;
     const mux = mdx / mlen;
     const muy = mdy / mlen;
-    const tipBase: Pt = { x: tip.x - mux * 4, y: tip.y - muy * 4 };
-    const grip: Pt = { x: -muy * 4.5, y: mux * 4.5 };
-
+    const tipBase: Pt = { x: tip.x - mux * 4.5, y: tip.y - muy * 4.5 };
+    const grip: Pt = { x: -muy * 5, y: mux * 5 };
     const handAngle = Math.atan2(handR.y - elbowR.y, handR.x - elbowR.x);
-    const palm = { x: Math.cos(handAngle + Math.PI / 2) * 3.5, y: Math.sin(handAngle + Math.PI / 2) * 3.5 };
-
+    const palm = { x: Math.cos(handAngle + Math.PI / 2) * 4, y: Math.sin(handAngle + Math.PI / 2) * 4 };
     return {
       headX: head.x,
       headY: head.y,
+      ladder: { x: hipX, visible: ladderVisible },
+      fills,
+      strokes,
       paths: {
         leftLeg: path(hipL, kneeL, leftFoot),
-        leftFoot: line(leftFoot, { x: leftFoot.x + face * 9, y: leftFoot.y }),
+        leftFoot: line(leftFoot, { x: leftFoot.x + face * 10, y: leftFoot.y }),
         rightLeg: path(hipR, kneeR, rightFoot),
-        rightFoot: line(rightFoot, { x: rightFoot.x + face * 9, y: rightFoot.y }),
+        rightFoot: line(rightFoot, { x: rightFoot.x + face * 10, y: rightFoot.y }),
         pelvis: line(hipL, hipR),
         spine: line(neck, { x: hipX, y: hipY }),
         shoulders: line(shoulderL, shoulderR),
         leftArm: path(shoulderL, elbowL, handL),
-        leftHand: line(
-          { x: handL.x - grip.x, y: handL.y - grip.y },
-          { x: handL.x + grip.x, y: handL.y + grip.y },
-        ),
+        leftHand: line({ x: handL.x - grip.x, y: handL.y - grip.y }, { x: handL.x + grip.x, y: handL.y + grip.y }),
         rightArm: path(shoulderR, elbowR, handR),
-        rightHand: line(
-          { x: handR.x - palm.x, y: handR.y - palm.y },
-          { x: handR.x + palm.x, y: handR.y + palm.y },
-        ),
+        rightHand: line({ x: handR.x - palm.x, y: handR.y - palm.y }, { x: handR.x + palm.x, y: handR.y + palm.y }),
         markerBody: line(handL, tipBase),
         markerTip: line(tipBase, tip),
       },
-      crossOffset: 100 * (1 - crossP),
     };
   }
 
-  const pose = $derived(poseAt(reduced || subjectMotion.paused ? T6 + 0.6 : clock));
+  function poseAt(t: number): Pose {
+    const T = timeline;
+    const fills = marked.map((m) => (animatedDays.has(m.day) ? 0 : 1));
+    const strokes = marked.map((m) => (animatedDays.has(m.day) ? { s1: 100, s2: 100 } : { s1: 0, s2: 0 }));
+
+    if (t < 0.45) return idlePose(t, true, fills, strokes);
+
+    for (let i = 0; i < T.list.length; i += 1) {
+      const m = T.list[i];
+      const index = marked.findIndex((x) => x.day === m.day);
+      if (t < m.start) break;
+      if (t >= m.end) {
+        fills[index] = 1;
+        strokes[index] = { s1: 0, s2: 0 };
+        continue;
+      }
+
+      const onLadder = m.row <= 1;
+      const platform = onLadder ? LADDER_TOP : FLOOR;
+      const hipY = onLadder ? platform - 78 : HIP_Y;
+      const face = -1;
+
+      if (t < m.start + m.walkT) {
+        const ws = walkState(t, m.fromX, m.target, m.start, m.walkT, 0);
+        return buildPose(ws.hipX, ws.hipY, ws.leftFoot, ws.rightFoot, ws.handL, ws.handR, ws.face, 0, false, fills, strokes);
+      }
+
+      if (t < m.approachEnd) {
+        const q = m.climbT > 0 ? clamp((t - m.start - m.walkT) / m.climbT, 0, 1) : 1;
+        const stepY = CLIMB_STEPS[clamp(Math.round(q * (CLIMB_STEPS.length - 1)), 0, CLIMB_STEPS.length - 1)];
+        const hip = stepY - 78 + 1.5 * Math.sin(Math.PI * q);
+        const leftFoot = { x: m.target - 8, y: stepY };
+        const rightFoot = { x: m.target + 8, y: stepY };
+        const handL = { x: m.target - 14, y: hip - 50 + 6 + 5 * Math.sin(2 * Math.PI * q) };
+        const handR = { x: m.target + 14, y: hip - 50 + 6 - 5 * Math.sin(2 * Math.PI * q) };
+        return buildPose(m.target, hip, leftFoot, rightFoot, handL, handR, face, 0, onLadder, fills, strokes);
+      }
+
+      if (t < m.crossEnd) {
+        const p1 = clamp((t - m.approachEnd) / 0.35, 0, 1);
+        const p2 = clamp((t - m.approachEnd - 0.4) / 0.35, 0, 1);
+        fills[index] = 1;
+        strokes[index] = { s1: 100 * (1 - p1), s2: 100 * (1 - p2) };
+        const a = lineStart(m.x, m.y);
+        const c = lineCtrl(m.x, m.y);
+        const b = lineEnd(m.x, m.y);
+        const a2 = cross2Start(m.x, m.y);
+        const c2 = cross2Ctrl(m.x, m.y);
+        const b2 = cross2End(m.x, m.y);
+        let hand: Pt;
+        if (p1 < 1) {
+          const tip = qPoint(a, c, b, ease(p1));
+          hand = { x: tip.x + 9, y: tip.y - 8 };
+        } else if (p2 < 1) {
+          const lift = Math.sin(Math.PI * clamp((t - m.approachEnd - 0.35) / 0.1, 0, 1));
+          const tip = qPoint(a2, c2, b2, ease(p2));
+          hand = { x: tip.x + 9, y: tip.y - 8 - lift * 3 };
+        } else {
+          hand = { x: b2.x + 9, y: b2.y - 8 };
+        }
+        const leftFoot = onLadder ? { x: m.target - 8, y: LADDER_TOP } : { x: m.target - 22, y: FLOOR };
+        const rightFoot = onLadder ? { x: m.target + 8, y: LADDER_TOP } : { x: m.target + 22, y: FLOOR };
+        const handR = onLadder ? { x: m.target + 14, y: hipY - 50 + 6 } : { x: m.target + 15, y: hipY - 6 };
+        return buildPose(m.target, hipY, leftFoot, rightFoot, hand, handR, face, 1, onLadder, fills, strokes);
+      }
+
+      const q = clamp((t - m.crossEnd) / Math.max(0.001, m.end - m.crossEnd), 0, 1);
+      if (onLadder) {
+        const stepY = CLIMB_STEPS[clamp(CLIMB_STEPS.length - 1 - Math.round(q * (CLIMB_STEPS.length - 1)), 0, CLIMB_STEPS.length - 1)];
+        const hip = stepY - 78 + 1.5 * Math.sin(Math.PI * q);
+        const leftFoot = { x: m.target - 8, y: stepY };
+        const rightFoot = { x: m.target + 8, y: stepY };
+        const handL = { x: m.target - 14, y: hip - 50 + 6 - 5 * Math.sin(2 * Math.PI * q) };
+        const handR = { x: m.target + 14, y: hip - 50 + 6 + 5 * Math.sin(2 * Math.PI * q) };
+        return buildPose(m.target, hip, leftFoot, rightFoot, handL, handR, face, 0, true, fills, strokes);
+      }
+      const leftFoot = { x: m.target - 22, y: FLOOR };
+      const rightFoot = { x: m.target + 22, y: FLOOR };
+      const handL = { x: m.target - 15, y: HIP_Y - 6 };
+      const handR = { x: m.target + 15, y: HIP_Y - 6 };
+      return buildPose(m.target, HIP_Y, leftFoot, rightFoot, handL, handR, face, 0, false, fills, strokes);
+    }
+
+    const last = T.list[T.list.length - 1];
+    if (last && t < T.returnStart + T.returnT) {
+      const ws = walkState(t, last.target, START_X, T.returnStart, T.returnT, 0.5);
+      return buildPose(ws.hipX, ws.hipY, ws.leftFoot, ws.rightFoot, ws.handL, ws.handR, ws.face, 0, false, fills, strokes);
+    }
+
+    return idlePose(t, false, fills, strokes);
+  }
+
+  const pose = $derived(poseAt(reduced || subjectMotion.paused ? timeline.end + 0.6 : clock));
 
   onMount(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)');
@@ -350,12 +406,10 @@
     };
     sync();
     media.addEventListener('change', sync);
-
     const observer = new IntersectionObserver(([entry]) => {
       visible = !!entry?.isIntersecting;
     });
     observer.observe(host);
-
     return () => {
       media.removeEventListener('change', sync);
       observer.disconnect();
@@ -384,7 +438,7 @@
     viewBox="0 0 360 340"
     fill="none"
     role="img"
-    aria-label={label || `Календарь серии: отмечено ${streak} дней, стикмен перечёркивает сегодняшнюю дату маркером.`}
+    aria-label={label || `Календарь серии: отмечено ${streak} дней, стикмен перечёркивает даты крестиками.`}
   >
     <!-- календарь -->
     <g class="sheet">
@@ -403,26 +457,41 @@
       {/each}
 
       {#each cells as cell (cell.day)}
-        <text
-          class="day"
-          class:dim={cell.future}
-          x={cell.x + 4}
-          y={cell.y + 13}
-        >{cell.day}</text>
-
+        <text class="day" class:dim={cell.future} x={cell.x + 4} y={cell.y + 13}>{cell.day}</text>
         {#if cell.today}
           <rect class="today" x={cell.x + 0.8} y={cell.y + 0.8} width={CELL_W - 1.6} height={CELL_H - 1.6} />
-        {:else if cell.inStreak}
-          <g transform={`translate(${f(cell.x + 7)} ${f(cell.y + 22)})`}>
-            <g class="check" style="animation-delay: {Math.min(1.3, 0.1 + cell.order * 0.05)}s">
-              <path d="M0 0l3 3 6-8" />
-            </g>
-          </g>
         {/if}
+      {/each}
 
+      {#each marked as mark, i (mark.day)}
+        <rect
+          class="mark-fill"
+          x={mark.x + 1.5}
+          y={mark.y + 1.5}
+          width={CELL_W - 3}
+          height={CELL_H - 3}
+          opacity={pose.fills[i] * 0.22}
+        />
+        <path
+          class="mark-stroke"
+          d={`M${mark.x + 19} ${mark.y + 5}Q${mark.x + 29.5} ${mark.y + 15.5} ${mark.x + 40} ${mark.y + 26}`}
+          pathLength="100"
+          stroke-dasharray="100"
+          stroke-dashoffset={pose.strokes[i].s1}
+        />
+        <path
+          class="mark-stroke"
+          d={`M${mark.x + 40} ${mark.y + 5}Q${mark.x + 29.5} ${mark.y + 15.5} ${mark.x + 19} ${mark.y + 26}`}
+          pathLength="100"
+          stroke-dasharray="100"
+          stroke-dashoffset={pose.strokes[i].s2}
+        />
+      {/each}
+
+      {#each cells as cell (cell.day)}
         {#if cell.flag}
           <g transform={`translate(${cell.x} ${cell.y})`}>
-            <g class="flag" style="animation-delay: {Math.min(1.3, 0.1 + cell.order * 0.05) + 0.08}s">
+            <g class="flag" style="animation-delay: {Math.min(1.3, 0.1 + (cell.day % 5) * 0.05)}s">
               <path class="pole" d="M35 3V10" />
               <path class="pennant" d="M35 3L42 6.5 35 10Z" />
             </g>
@@ -438,14 +507,15 @@
       {/each}
     </g>
 
-    <!-- перечёркнутая дата -->
-    <path
-      class="cross-line"
-      d={crossPath}
-      pathLength="100"
-      stroke-dasharray="100"
-      stroke-dashoffset={pose.crossOffset}
-    />
+    <!-- лестница -->
+    {#if pose.ladder.visible}
+      <g class="ladder" transform={`translate(${f(pose.ladder.x)} 0)`}>
+        <path class="ladder-rail" d="M-14 324V244M14 324V244" />
+        <path class="ladder-step" d="M-14 300H14M-14 280H14M-14 260H14" />
+        <path class="ladder-top" d="M-17 244H17" />
+        <path class="ladder-back" d="M-14 324L-5 250M14 324L5 250" />
+      </g>
+    {/if}
 
     <!-- пол -->
     <path class="floor" d="M20 324H340" />
@@ -465,7 +535,7 @@
       <path class="limb" d={pose.paths.shoulders} />
       <path class="limb" d={pose.paths.rightArm} />
       <path class="limb" d={pose.paths.rightHand} />
-      <circle class="head" cx={pose.headX} cy={pose.headY} r="11" />
+      <circle class="head" cx={pose.headX} cy={pose.headY} r="12" />
     </g>
   </svg>
 </div>
@@ -542,18 +612,21 @@
     stroke-width: 1.6;
   }
 
-  .check path {
-    fill: none;
+  .mark-fill {
+    fill: var(--sn-lime);
+  }
+
+  .mark-stroke {
     stroke: var(--sn-ink);
-    stroke-width: 2;
+    stroke-width: 2.8;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
-  .check,
   .flag {
     transform-box: fill-box;
     transform-origin: center;
+    animation: flag-in 0.3s both;
   }
 
   .flag .pole {
@@ -583,24 +656,34 @@
     stroke-width: 1;
   }
 
-  .check {
-    animation: check-in 0.28s both;
-  }
-
-  .flag {
-    animation: flag-in 0.3s both;
-  }
-
-  .still .check,
   .still .flag {
     animation: none !important;
   }
 
-  .cross-line {
+  .ladder-rail,
+  .ladder-step,
+  .ladder-top,
+  .ladder-back {
     stroke: var(--sn-ink);
-    stroke-width: 2.6;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  .ladder-rail {
+    stroke-width: 3;
+  }
+
+  .ladder-step {
+    stroke-width: 2.6;
+  }
+
+  .ladder-top {
+    stroke-width: 3.6;
+  }
+
+  .ladder-back {
+    stroke: var(--sn-grid-strong);
+    stroke-width: 2.4;
   }
 
   .floor {
@@ -638,21 +721,6 @@
     stroke: var(--sn-ink);
     stroke-width: 2.4;
     stroke-linecap: round;
-  }
-
-  @keyframes check-in {
-    0% {
-      opacity: 0;
-      transform: scale(0.4);
-    }
-    70% {
-      opacity: 1;
-      transform: scale(1.15);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
   }
 
   @keyframes flag-in {
