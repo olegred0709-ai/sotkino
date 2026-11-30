@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1980" viewBox="0 0 1400 1980" role="img" aria-labelledby="title desc">
+  <title id="title">Конспект: алгоритмы, структуры данных, графы</title>
+  <desc id="desc">Визуальная шпаргалка: сложность, поиск и сортировка, рекурсия, массивы, строки, графы и динамическое программирование.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#E2E0D8" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1400" height="1980" fill="#F7F6F2"/>
+  <rect width="1400" height="1980" fill="url(#grid)" opacity="0.55"/>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="80" y="88" font-size="28" font-weight="800" letter-spacing="1.5" fill="#171717">СОТКИНО</text>
+    <rect x="260" y="66" width="13" height="13" fill="#FF6036"/>
+    <text x="1320" y="86" text-anchor="end" font-size="15" letter-spacing="3" fill="#6F6D66">КОНСПЕКТ · 06 / 06</text>
+
+    <g opacity="0.12" fill="none" stroke="#171717" stroke-width="2">
+      <path d="M1040 230L1130 150L1220 230L1310 150"/>
+      <path d="M1040 230L1130 310L1220 230L1310 310"/>
+      <path d="M1130 150V310M1220 230V310" stroke-dasharray="5 6"/>
+      <circle cx="1040" cy="230" r="10" fill="#FF6036" stroke="none"/>
+      <circle cx="1130" cy="150" r="10" fill="#FF6036" stroke="none"/>
+      <circle cx="1220" cy="230" r="10" fill="#FF6036" stroke="none"/>
+      <circle cx="1310" cy="150" r="10" fill="#FF6036" stroke="none"/>
+    </g>
+
+    <text x="80" y="190" font-size="62" font-weight="900" letter-spacing="-2.5" fill="#171717">Алгоритмы, структуры</text>
+    <text x="80" y="256" font-size="62" font-weight="900" letter-spacing="-2.5" fill="#171717">данных, графы</text>
+    <text x="80" y="304" font-size="20" fill="#605E57">Сложность · поиск · сортировки · рекурсия · массивы · графы · динамическое программирование</text>
+    <line x1="80" y1="340" x2="1320" y2="340" stroke="#171717" stroke-width="2"/>
+  </g>
+
+  <!-- 01 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="376" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="376" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="414" font-size="13" letter-spacing="2.4" fill="#C7471E">01 · СЛОЖНОСТЬ</text>
+    <text x="104" y="454" font-size="27" font-weight="700" fill="#171717">Оценка алгоритма</text>
+    <line x1="104" y1="474" x2="656" y2="474" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="17" fill="#171717">
+      <text x="104" y="512">O(1) — доступ к элементу</text>
+      <text x="104" y="545">O(log n) — бинарный поиск</text>
+      <text x="104" y="578">O(n) — линейный поиск</text>
+      <text x="104" y="611">O(n log n) — сортировки</text>
+      <text x="104" y="644">O(n²) — двойной цикл</text>
+      <text x="104" y="677">O(2ⁿ) — перебор подмножеств</text>
+    </g>
+    <text x="104" y="719" font-size="14" fill="#6F6D66">O-нотация игнорирует константы: O(3n) = O(n).</text>
+    <g fill="none" stroke="#171717" stroke-width="1.5">
+      <path d="M500 740H640M500 740V690" stroke="#DAD9D3"/>
+      <path d="M500 740 C540 735, 580 700, 640 690" stroke="#FF6036" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- 02 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="376" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="376" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="414" font-size="13" letter-spacing="2.4" fill="#C7471E">02 · ПОИСК И СОРТИРОВКА</text>
+    <text x="744" y="454" font-size="27" font-weight="700" fill="#171717">Быстро найти и упорядочить</text>
+    <line x1="744" y1="474" x2="1296" y2="474" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="17" fill="#171717">
+      <text x="744" y="512">линейный поиск: O(n)</text>
+      <text x="744" y="545">бинарный поиск: O(log n)</text>
+      <text x="744" y="578">массив должен быть отсортирован</text>
+      <text x="744" y="611">слиянием: O(n log n), память O(n)</text>
+      <text x="744" y="644">быстрая: в среднем O(n log n)</text>
+      <text x="744" y="677">пузырёк: O(n²)</text>
+    </g>
+    <text x="744" y="719" font-size="14" fill="#6F6D66">mid = (left + right) // 2</text>
+    <g fill="none" stroke="#171717" stroke-width="1.5">
+      <rect x="1100" y="716" width="28" height="28" fill="#F7F6F2"/>
+      <rect x="1128" y="716" width="28" height="28" fill="#F7F6F2"/>
+      <rect x="1156" y="716" width="28" height="28" fill="#FF6036"/>
+      <rect x="1184" y="716" width="28" height="28" fill="#F7F6F2"/>
+      <rect x="1212" y="716" width="28" height="28" fill="#F7F6F2"/>
+      <rect x="1240" y="716" width="28" height="28" fill="#F7F6F2"/>
+    </g>
+  </g>
+
+  <!-- 03 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="798" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="798" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="836" font-size="13" letter-spacing="2.4" fill="#C7471E">03 · РЕКУРСИЯ</text>
+    <text x="104" y="876" font-size="27" font-weight="700" fill="#171717">Функция, которая зовёт себя</text>
+    <line x1="104" y1="896" x2="656" y2="896" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="17" fill="#171717">
+      <text x="104" y="934">fact(n) = n · fact(n − 1)</text>
+      <text x="104" y="967">fact(0) = 1</text>
+      <text x="104" y="1000">fib(n) = fib(n − 1) + fib(n − 2)</text>
+      <text x="104" y="1033">глубина стека = число вызовов</text>
+      <text x="104" y="1066">Python: предел ≈ 1000</text>
+      <text x="104" y="1099">мемоизация: O(n) вместо O(2ⁿ)</text>
+    </g>
+    <text x="104" y="1141" font-size="14" fill="#6F6D66">Нужны базовый случай и шаг к нему.</text>
+    <g fill="none" stroke="#171717" stroke-width="1.5">
+      <rect x="520" y="1070" width="80" height="70" fill="#F7F6F2"/>
+      <path d="M500 1150H620" stroke="#FF6036" stroke-width="3"/>
+      <path d="M560 1070V1040M540 1050L560 1035L580 1050" stroke="#FF6036" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- 04 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="798" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="798" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="836" font-size="13" letter-spacing="2.4" fill="#C7471E">04 · МАССИВЫ И СТРОКИ</text>
+    <text x="744" y="876" font-size="27" font-weight="700" fill="#171717">Типовые операции</text>
+    <line x1="744" y1="896" x2="1296" y2="896" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="17" fill="#171717">
+      <text x="744" y="934">сумма · минимум · максимум — O(n)</text>
+      <text x="744" y="967">частоты — словарь или массив</text>
+      <text x="744" y="1000">разворот строки: s[::-1]</text>
+      <text x="744" y="1033">поиск подстроки: s.find(t)</text>
+      <text x="744" y="1066">сортировка: sorted(a, key=...)</text>
+      <text x="744" y="1099">срез: a[start:stop:step]</text>
+    </g>
+    <text x="744" y="1141" font-size="14" fill="#6F6D66">Один проход лучше двух: храни промежуточные значения.</text>
+    <g font-family="'Courier New', monospace" font-size="13" fill="#6F6D66">
+      <text x="744" y="1172">[0, 1, 2, 3, 4, 5] → a[1:5] = [1, 2, 3, 4]</text>
+    </g>
+  </g>
+
+  <!-- 05 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="1220" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="1220" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="1258" font-size="13" letter-spacing="2.4" fill="#C7471E">05 · ГРАФЫ</text>
+    <text x="104" y="1298" font-size="27" font-weight="700" fill="#171717">Обход и пути</text>
+    <line x1="104" y1="1318" x2="656" y2="1318" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="16" fill="#171717">
+      <text x="104" y="1356">матрица смежности: O(n²)</text>
+      <text x="104" y="1389">список смежности: O(n + m)</text>
+      <text x="104" y="1422">BFS — очередь, путь по рёбрам</text>
+      <text x="104" y="1455">DFS — стек или рекурсия</text>
+      <text x="104" y="1488">Дейкстра — веса ≥ 0</text>
+      <text x="104" y="1521">f(v) = Σ f(u) в DAG</text>
+    </g>
+    <text x="104" y="1563" font-size="13" fill="#6F6D66">BFS и DFS работают за O(n + m).</text>
+    <g fill="none" stroke="#171717" stroke-width="2">
+      <circle cx="500" cy="1520" r="14" fill="#FF6036" stroke="none"/>
+      <circle cx="560" cy="1470" r="14" fill="#F7F6F2"/>
+      <circle cx="560" cy="1570" r="14" fill="#F7F6F2"/>
+      <circle cx="620" cy="1520" r="14" fill="#F7F6F2"/>
+      <path d="M512 1512L548 1478M512 1528L548 1562M572 1478L608 1512M572 1562L608 1528" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- 06 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="1220" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="1220" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="1258" font-size="13" letter-spacing="2.4" fill="#C7471E">06 · ДИНАМИЧЕСКОЕ ПРОГРАММИРОВАНИЕ</text>
+    <text x="744" y="1298" font-size="27" font-weight="700" fill="#171717">Сохранить промежуточные</text>
+    <line x1="744" y1="1318" x2="1296" y2="1318" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="16" fill="#171717">
+      <text x="744" y="1356">dp[i] = dp[i−1] + dp[i−2]</text>
+      <text x="744" y="1389">dp[i][j] = dp[i−1][j] + dp[i][j−1]</text>
+      <text x="744" y="1422">рюкзак: max(dp[i−1][w],</text>
+      <text x="744" y="1452">           dp[i−1][w−wᵢ] + vᵢ)</text>
+    </g>
+    <text x="744" y="1494" font-size="14" fill="#6F6D66">1. Состояние. 2. Переход. 3. База. 4. Порядок.</text>
+    <text x="744" y="1520" font-size="14" fill="#6F6D66">5. Проверка на маленьком примере.</text>
+    <g fill="none" stroke="#DAD9D3">
+      <rect x="1050" y="1430" width="40" height="40" fill="#F7F6F2"/>
+      <rect x="1090" y="1430" width="40" height="40" fill="#F7F6F2"/>
+      <rect x="1130" y="1430" width="40" height="40" fill="#FF6036" opacity="0.85"/>
+      <rect x="1050" y="1470" width="40" height="40" fill="#F7F6F2"/>
+      <rect x="1090" y="1470" width="40" height="40" fill="#FF6036" opacity="0.55"/>
+      <rect x="1130" y="1470" width="40" height="40" fill="#FF6036" opacity="0.85"/>
+    </g>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <line x1="80" y1="1690" x2="1320" y2="1690" stroke="#171717" stroke-width="2"/>
+    <text x="80" y="1734" font-size="15" font-weight="700" fill="#171717">СОТКИНО · КОНСПЕКТЫ</text>
+    <text x="80" y="1762" font-size="13" fill="#6F6D66">По материалам навигатора ФИПИ-2026 и школьной программы. Проверяй формулы по учебнику.</text>
+    <text x="1320" y="1734" text-anchor="end" font-size="13" fill="#6F6D66">Алгоритмы · 06 / 06</text>
+    <rect x="1260" y="1748" width="60" height="6" fill="#FF6036"/>
+  </g>
+</svg>

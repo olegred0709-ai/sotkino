@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1980" viewBox="0 0 1400 1980" role="img" aria-labelledby="title desc">
+  <title id="title">Конспект по механике: движение, силы, сохранения</title>
+  <desc id="desc">Визуальная шпаргалка: кинематика, динамика, законы сохранения, статика, гидростатика и движение по окружности.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#E2E0D8" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1400" height="1980" fill="#F7F6F2"/>
+  <rect width="1400" height="1980" fill="url(#grid)" opacity="0.55"/>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="80" y="88" font-size="28" font-weight="800" letter-spacing="1.5" fill="#171717">СОТКИНО</text>
+    <rect x="260" y="66" width="13" height="13" fill="#FF6036"/>
+    <text x="1320" y="86" text-anchor="end" font-size="15" letter-spacing="3" fill="#6F6D66">КОНСПЕКТ · 03 / 06</text>
+
+    <g opacity="0.10" fill="none" stroke="#171717" stroke-width="3">
+      <path d="M1030 310 C1110 90, 1230 90, 1310 310" stroke-dasharray="6 8"/>
+      <path d="M1030 310H1320"/>
+      <path d="M1130 210 L1180 150" stroke="#FF6036" stroke-width="6"/>
+      <path d="M1180 150 L1230 190" stroke="#FF6036" stroke-width="6"/>
+      <circle cx="1180" cy="150" r="8" fill="#171717" stroke="none"/>
+    </g>
+
+    <text x="80" y="190" font-size="62" font-weight="900" letter-spacing="-2.5" fill="#171717">Механика: движение,</text>
+    <text x="80" y="256" font-size="62" font-weight="900" letter-spacing="-2.5" fill="#171717">силы, сохранения</text>
+    <text x="80" y="304" font-size="20" fill="#605E57">Кинематика · динамика · импульс и энергия · статика · гидростатика · окружность</text>
+    <line x1="80" y1="340" x2="1320" y2="340" stroke="#171717" stroke-width="2"/>
+  </g>
+
+  <!-- 01 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="376" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="376" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="414" font-size="13" letter-spacing="2.4" fill="#C7471E">01 · КИНЕМАТИКА</text>
+    <text x="104" y="454" font-size="27" font-weight="700" fill="#171717">Движение</text>
+    <line x1="104" y1="474" x2="656" y2="474" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="18" fill="#171717">
+      <text x="104" y="512">v = v₀ + at</text>
+      <text x="104" y="546">s = v₀t + at² / 2</text>
+      <text x="104" y="580">s = (v² − v₀²) / (2a)</text>
+      <text x="104" y="614">x = x₀ + v₀t + at² / 2</text>
+      <text x="104" y="648">v = gt · h = gt² / 2</text>
+    </g>
+    <text x="104" y="690" font-size="14" fill="#6F6D66">Средняя скорость = весь путь / всё время.</text>
+    <g fill="none" stroke="#171717" stroke-width="1.5">
+      <path d="M104 738H360" stroke="#DAD9D3"/>
+      <path d="M104 738V700" stroke="#DAD9D3"/>
+      <path d="M120 738 C180 680, 280 690, 360 738" stroke="#FF6036" stroke-width="3"/>
+    </g>
+    <text x="112" y="758" font-size="11" fill="#6F6D66">t</text>
+    <text x="368" y="742" font-size="11" fill="#6F6D66">t</text>
+  </g>
+
+  <!-- 02 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="376" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="376" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="414" font-size="13" letter-spacing="2.4" fill="#C7471E">02 · ДИНАМИКА</text>
+    <text x="744" y="454" font-size="27" font-weight="700" fill="#171717">Силы</text>
+    <line x1="744" y1="474" x2="1296" y2="474" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="18" fill="#171717">
+      <text x="744" y="512">F = ma</text>
+      <text x="744" y="546">F тяжести = mg</text>
+      <text x="744" y="580">F упругости = kx</text>
+      <text x="744" y="614">F трения = μN</text>
+      <text x="744" y="648">N = mg cos α — наклонная</text>
+      <text x="744" y="682">aц = v² / r</text>
+    </g>
+    <text x="744" y="724" font-size="13" fill="#6F6D66">Силы рисуем из одной точки, затем проецируем на оси.</text>
+    <g stroke="#171717" stroke-width="2" fill="none">
+      <rect x="1120" y="700" width="120" height="60" fill="#F7F6F2"/>
+      <path d="M1180 700V660" stroke="#FF6036" stroke-width="3"/>
+      <path d="M1170 670L1180 656L1190 670" stroke="#FF6036" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- 03 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="798" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="798" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="836" font-size="13" letter-spacing="2.4" fill="#C7471E">03 · СОХРАНЕНИЯ</text>
+    <text x="104" y="876" font-size="27" font-weight="700" fill="#171717">Импульс и энергия</text>
+    <line x1="104" y1="896" x2="656" y2="896" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="18" fill="#171717">
+      <text x="104" y="934">p = mv</text>
+      <text x="104" y="968">p₁ + p₂ = p₁′ + p₂′</text>
+      <text x="104" y="1002">Eк = mv² / 2</text>
+      <text x="104" y="1036">Eп = mgh</text>
+      <text x="104" y="1070">Eп = kx² / 2</text>
+      <text x="104" y="1104">Eк₁ + Eп₁ = Eк₂ + Eп₂</text>
+    </g>
+    <text x="104" y="1146" font-size="14" fill="#6F6D66">Закон сохранения энергии — только без трения.</text>
+    <text x="104" y="1172" font-size="14" fill="#6F6D66">Импульс сохраняется в замкнутой системе.</text>
+  </g>
+
+  <!-- 04 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="798" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="798" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="836" font-size="13" letter-spacing="2.4" fill="#C7471E">04 · СТАТИКА</text>
+    <text x="744" y="876" font-size="27" font-weight="700" fill="#171717">Статика и гидростатика</text>
+    <line x1="744" y1="896" x2="1296" y2="896" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="17" fill="#171717">
+      <text x="744" y="934">M = F · l — момент силы</text>
+      <text x="744" y="967">ΣM = 0 — равновесие</text>
+      <text x="744" y="1000">p = F / S — давление</text>
+      <text x="744" y="1033">p = ρgh</text>
+      <text x="744" y="1066">Fарх = ρж · g · Vпогр</text>
+      <text x="744" y="1099">плавает: Fарх = mg</text>
+    </g>
+    <text x="744" y="1141" font-size="13" fill="#6F6D66">Если ρтела &lt; ρжидкости — тело всплывает.</text>
+    <g fill="none" stroke="#171717" stroke-width="2">
+      <path d="M1120 1130H1280" stroke="#6F6D66"/>
+      <rect x="1180" y="1080" width="50" height="50" fill="#FF6036" opacity="0.85"/>
+      <path d="M1120 1130V1170M1280 1130V1170" stroke="#171717"/>
+    </g>
+  </g>
+
+  <!-- 05 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="1220" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="1220" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="1258" font-size="13" letter-spacing="2.4" fill="#C7471E">05 · ОКРУЖНОСТЬ</text>
+    <text x="104" y="1298" font-size="27" font-weight="700" fill="#171717">Движение по окружности</text>
+    <line x1="104" y1="1318" x2="656" y2="1318" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="18" fill="#171717">
+      <text x="104" y="1356">aц = v² / r = ω²r</text>
+      <text x="104" y="1390">Fц = m · v² / r</text>
+      <text x="104" y="1424">T = 2πr / v</text>
+      <text x="104" y="1458">ω = 2π / T</text>
+      <text x="104" y="1492">v = ωr</text>
+    </g>
+    <text x="104" y="1534" font-size="14" fill="#6F6D66">Скорость направлена по касательной, ускорение — к центру.</text>
+    <g fill="none" stroke="#171717" stroke-width="2">
+      <circle cx="540" cy="1490" r="46"/>
+      <circle cx="540" cy="1490" r="4" fill="#FF6036" stroke="none"/>
+      <path d="M540 1490L586 1490" stroke="#FF6036" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- 06 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="1220" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="1220" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="1258" font-size="13" letter-spacing="2.4" fill="#C7471E">06 · АЛГОРИТМ</text>
+    <text x="744" y="1298" font-size="27" font-weight="700" fill="#171717">Как решать задачи</text>
+    <line x1="744" y1="1318" x2="1296" y2="1318" stroke="#DAD9D3"/>
+    <g font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#171717">
+      <text x="744" y="1356">01  Рисунок и выбор осей</text>
+      <text x="744" y="1390">02  Все силы — из одной точки</text>
+      <text x="744" y="1424">03  Второй закон Ньютона</text>
+      <text x="744" y="1458">04  Проекции на Ox и Oy</text>
+      <text x="744" y="1492">05  Решить систему уравнений</text>
+      <text x="744" y="1526">06  Проверить размерность и знак</text>
+    </g>
+    <text x="744" y="1568" font-size="13" fill="#6F6D66">Ox — вдоль движения, Oy — перпендикулярно.</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <line x1="80" y1="1690" x2="1320" y2="1690" stroke="#171717" stroke-width="2"/>
+    <text x="80" y="1734" font-size="15" font-weight="700" fill="#171717">СОТКИНО · КОНСПЕКТЫ</text>
+    <text x="80" y="1762" font-size="13" fill="#6F6D66">По материалам навигатора ФИПИ-2026 и школьной программы. Проверяй формулы по учебнику.</text>
+    <text x="1320" y="1734" text-anchor="end" font-size="13" fill="#6F6D66">Механика · 03 / 06</text>
+    <rect x="1260" y="1748" width="60" height="6" fill="#FF6036"/>
+  </g>
+</svg>

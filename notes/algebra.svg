@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1980" viewBox="0 0 1400 1980" role="img" aria-labelledby="title desc">
+  <title id="title">Конспект по алгебре: числа, уравнения, логарифмы</title>
+  <desc id="desc">Визуальная шпаргалка: проценты, степени, квадратные уравнения, неравенства, логарифмы и прогрессии.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#E2E0D8" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1400" height="1980" fill="#F7F6F2"/>
+  <rect width="1400" height="1980" fill="url(#grid)" opacity="0.55"/>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="80" y="88" font-size="28" font-weight="800" letter-spacing="1.5" fill="#171717">СОТКИНО</text>
+    <rect x="260" y="66" width="13" height="13" fill="#FF6036"/>
+    <text x="1320" y="86" text-anchor="end" font-size="15" letter-spacing="3" fill="#6F6D66">КОНСПЕКТ · 01 / 06</text>
+
+    <g opacity="0.10" fill="none" stroke="#171717" stroke-width="4">
+      <path d="M1010 300 C1080 110, 1240 110, 1320 300"/>
+      <path d="M1010 300 H1320" stroke-width="2"/>
+      <path d="M1165 300 V150" stroke-width="2"/>
+      <path d="M1020 210 C1080 160, 1250 160, 1310 210" stroke-width="2"/>
+    </g>
+
+    <text x="80" y="190" font-size="62" font-weight="900" letter-spacing="-2.5" fill="#171717">Алгебра: числа, уравнения,</text>
+    <text x="80" y="256" font-size="62" font-weight="900" letter-spacing="-2.5" fill="#171717">логарифмы</text>
+    <text x="80" y="304" font-size="20" fill="#605E57">Проценты · степени · квадратные уравнения · неравенства · логарифмы · прогрессии</text>
+    <line x1="80" y1="340" x2="1320" y2="340" stroke="#171717" stroke-width="2"/>
+  </g>
+
+  <!-- 01 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="376" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="376" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="414" font-size="13" letter-spacing="2.4" fill="#C7471E">01 · ЧИСЛА</text>
+    <text x="104" y="454" font-size="27" font-weight="700" fill="#171717">Проценты и доли</text>
+    <line x1="104" y1="474" x2="656" y2="474" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="19" fill="#171717">
+      <text x="104" y="512">a% от b = b · a / 100</text>
+      <text x="104" y="546">часть = целое · доля</text>
+      <text x="104" y="580">прирост: b · (1 + p/100)</text>
+      <text x="104" y="614">скидка: b · (1 − p/100)</text>
+      <text x="104" y="648">среднее = сумма / количество</text>
+    </g>
+    <text x="104" y="700" font-size="14" fill="#6F6D66">15% от 1200 = 1200 · 0,85 = 1020</text>
+    <rect x="104" y="722" width="480" height="12" fill="#EFEDE6" stroke="#DAD9D3"/>
+    <rect x="104" y="722" width="408" height="12" fill="#FF6036"/>
+    <text x="600" y="734" text-anchor="end" font-size="12" fill="#6F6D66">85%</text>
+  </g>
+
+  <!-- 02 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="376" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="376" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="414" font-size="13" letter-spacing="2.4" fill="#C7471E">02 · СТЕПЕНИ</text>
+    <text x="744" y="454" font-size="27" font-weight="700" fill="#171717">Степени и корни</text>
+    <line x1="744" y1="474" x2="1296" y2="474" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="18" fill="#171717">
+      <text x="744" y="512">aᵐ · aⁿ = aᵐ⁺ⁿ</text>
+      <text x="744" y="545">aᵐ / aⁿ = aᵐ⁻ⁿ</text>
+      <text x="744" y="578">(aᵐ)ⁿ = aᵐⁿ</text>
+      <text x="744" y="611">a⁻ⁿ = 1 / aⁿ</text>
+      <text x="744" y="644">a^(1/n) = ⁿ√a</text>
+      <text x="744" y="677">√(a²) = |a|</text>
+      <text x="744" y="710">√(ab) = √a · √b</text>
+    </g>
+    <text x="744" y="750" font-size="13" fill="#6F6D66">Под корнем чётной степени — только неотрицательное число.</text>
+  </g>
+
+  <!-- 03 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="798" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="798" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="836" font-size="13" letter-spacing="2.4" fill="#C7471E">03 · УРАВНЕНИЯ</text>
+    <text x="104" y="876" font-size="27" font-weight="700" fill="#171717">Квадратное уравнение</text>
+    <line x1="104" y1="896" x2="656" y2="896" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="18" fill="#171717">
+      <text x="104" y="934">ax² + bx + c = 0, a ≠ 0</text>
+      <text x="104" y="968">D = b² − 4ac</text>
+      <text x="104" y="1002">x₁,₂ = (−b ± √D) / (2a)</text>
+      <text x="104" y="1036">D &gt; 0 · D = 0 · D &lt; 0</text>
+      <text x="104" y="1070">2 корня · 1 корень · нет корней</text>
+      <text x="104" y="1104">x₁ + x₂ = −b/a</text>
+      <text x="104" y="1138">x₁ · x₂ = c/a</text>
+    </g>
+    <text x="104" y="1174" font-size="14" fill="#6F6D66">ax² + bx + c = a(x − x₁)(x − x₂)</text>
+  </g>
+
+  <!-- 04 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="798" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="798" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="836" font-size="13" letter-spacing="2.4" fill="#C7471E">04 · НЕРАВЕНСТВА</text>
+    <text x="744" y="876" font-size="27" font-weight="700" fill="#171717">Метод интервалов</text>
+    <line x1="744" y1="896" x2="1296" y2="896" stroke="#DAD9D3"/>
+    <text x="744" y="928" font-size="14" fill="#6F6D66">1. Всё в одну сторону.  2. Нули.  3. Знаки.  4. Ответ.</text>
+    <g font-family="'Courier New', monospace" font-size="18" fill="#171717">
+      <text x="744" y="970">x² − 5x + 6 &lt; 0</text>
+      <text x="744" y="1004">⇔ x ∈ (2; 3)</text>
+      <text x="744" y="1038">f(x) &gt; 0 или f(x) &lt; 0</text>
+      <text x="744" y="1072">знаменатель ≠ 0 — точка выколота</text>
+      <text x="744" y="1106">умножили на (−1) — знак меняется</text>
+    </g>
+    <line x1="764" y1="1148" x2="1244" y2="1148" stroke="#171717" stroke-width="2"/>
+    <circle cx="884" cy="1148" r="6" fill="#F7F6F2" stroke="#171717" stroke-width="2"/>
+    <circle cx="1124" cy="1148" r="6" fill="#F7F6F2" stroke="#171717" stroke-width="2"/>
+    <text x="884" y="1132" text-anchor="middle" font-size="13" fill="#6F6D66">2</text>
+    <text x="1124" y="1132" text-anchor="middle" font-size="13" fill="#6F6D66">3</text>
+    <text x="1004" y="1178" text-anchor="middle" font-size="13" fill="#C7471E">−</text>
+  </g>
+
+  <!-- 05 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="1220" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="80" y="1220" width="4" height="400" fill="#FF6036"/>
+    <text x="104" y="1258" font-size="13" letter-spacing="2.4" fill="#C7471E">05 · ЛОГАРИФМЫ</text>
+    <text x="104" y="1298" font-size="27" font-weight="700" fill="#171717">Логарифм и его свойства</text>
+    <line x1="104" y1="1318" x2="656" y2="1318" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="17" fill="#171717">
+      <text x="104" y="1356">logₐ b = c ⇔ aᶜ = b</text>
+      <text x="104" y="1389">logₐ(xy) = logₐx + logₐy</text>
+      <text x="104" y="1422">logₐ(x/y) = logₐx − logₐy</text>
+      <text x="104" y="1455">logₐ xᵖ = p · logₐ x</text>
+      <text x="104" y="1488">logₐ x = log_c x / log_c a</text>
+      <text x="104" y="1521">a^(logₐ x) = x</text>
+      <text x="104" y="1554">logₐ a = 1 · logₐ 1 = 0</text>
+    </g>
+    <text x="104" y="1590" font-size="13" fill="#6F6D66">ОДЗ: a &gt; 0, a ≠ 1, x &gt; 0.</text>
+  </g>
+
+  <!-- 06 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="720" y="1220" width="600" height="400" fill="#FFFFFF" stroke="#DAD9D3"/>
+    <rect x="720" y="1220" width="4" height="400" fill="#FF6036"/>
+    <text x="744" y="1258" font-size="13" letter-spacing="2.4" fill="#C7471E">06 · ПРОГРЕССИИ</text>
+    <text x="744" y="1298" font-size="27" font-weight="700" fill="#171717">Прогрессии и проценты</text>
+    <line x1="744" y1="1318" x2="1296" y2="1318" stroke="#DAD9D3"/>
+    <g font-family="'Courier New', monospace" font-size="17" fill="#171717">
+      <text x="744" y="1356">aₙ = a₁ + (n − 1)d</text>
+      <text x="744" y="1389">Sₙ = (a₁ + aₙ) · n / 2</text>
+      <text x="744" y="1422">bₙ = b₁ · qⁿ⁻¹</text>
+      <text x="744" y="1455">Sₙ = b₁(qⁿ − 1) / (q − 1)</text>
+      <text x="744" y="1488">S = S₀ · (1 + p/100)ⁿ</text>
+    </g>
+    <g fill="#FF6036">
+      <circle cx="772" cy="1544" r="5"/><circle cx="824" cy="1544" r="5"/><circle cx="876" cy="1544" r="5"/>
+      <circle cx="928" cy="1544" r="5"/><circle cx="980" cy="1544" r="5"/>
+    </g>
+    <g fill="none" stroke="#171717" stroke-width="1.5">
+      <path d="M772 1544h52M824 1544h52M876 1544h52M928 1544h52"/>
+    </g>
+    <text x="744" y="1588" font-size="13" fill="#6F6D66">d — разность, q — знаменатель, q ≠ 1.</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <line x1="80" y1="1690" x2="1320" y2="1690" stroke="#171717" stroke-width="2"/>
+    <text x="80" y="1734" font-size="15" font-weight="700" fill="#171717">СОТКИНО · КОНСПЕКТЫ</text>
+    <text x="80" y="1762" font-size="13" fill="#6F6D66">По материалам навигатора ФИПИ-2026 и школьной программы. Проверяй формулы по учебнику.</text>
+    <text x="1320" y="1734" text-anchor="end" font-size="13" fill="#6F6D66">Алгебра · 01 / 06</text>
+    <rect x="1260" y="1748" width="60" height="6" fill="#FF6036"/>
+  </g>
+</svg>
