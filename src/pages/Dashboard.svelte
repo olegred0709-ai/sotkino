@@ -17,8 +17,7 @@
   } from '../lib/learning/progress.svelte';
   import Button from '../lib/new/Button.svelte';
   import Ring from '../lib/new/Ring.svelte';
-  import DeskWriter from '../lib/new/DeskWriter.svelte';
-  import { href, type SubjectId } from '../lib/router.svelte';
+  import LadderClimber from '../lib/new/LadderClimber.svelte';  import { href, type SubjectId } from '../lib/router.svelte';
 
   let { onvariant }: { onvariant: () => void } = $props();
 
@@ -110,7 +109,7 @@
             </div>
           </div>
           <div class="hero-art">
-            <DeskWriter label="Персонаж Соткино сидит за столом и пишет в тетради" />
+            <LadderClimber streak={streak} label="Стикмен поднимается по лестнице: каждая ступенька — день серии, флажки — каждые пять дней" />
           </div>
         </div>
 
@@ -440,7 +439,7 @@
     min-height: 240px;
   }
 
-  .hero-art :global(.sn-desk-writer) {
+  .hero-art :global(.sn-ladder-climber) {
     width: min(100%, 360px);
     height: auto;
   }
@@ -991,7 +990,7 @@
       min-height: 190px;
     }
 
-    .hero-art :global(.sn-desk-writer) {
+    .hero-art :global(.sn-ladder-climber) {
       width: min(100%, 260px);
     }
 
